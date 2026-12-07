@@ -21,7 +21,8 @@
     "e2e:self-hosted": "node e2e/run.mjs --mode=self-hosted",
     "e2e:hosted": "node e2e/run.mjs --mode=hosted",
     "e2e": "node e2e/run.mjs",
-    "e2e:agent": "node e2e/agent.mjs"
+    "e2e:agent": "node e2e/agent.mjs",
+    "e2e:hosted:login": "node e2e/hosted-login.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

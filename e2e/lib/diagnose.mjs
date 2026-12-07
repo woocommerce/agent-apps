@@ -77,7 +77,8 @@ export function diagnose( mode, result ) {
 			return 'sign-in';
 		}
 		if ( status === 403 ) {
-			return 'account';
+			// Signed out, a connected store answers 401. A 403 `unauthorized` means the address is not a connected store.
+			return code === 'unauthorized' ? 'not-a-connected-store' : 'account';
 		}
 	}
 	return 'unknown';

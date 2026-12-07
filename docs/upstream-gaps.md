@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 00:15
+Last updated: 2026-12-07 00:55
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
 
@@ -21,15 +21,15 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 **Ask.** One fixed address (for example an account-level endpoint that resolves the store from the signed-in user, with a store picker when there are several), next to the per-store one.
 
-## 2. Hosted: signed-out requests should get a 401 challenge
+## 2. Hosted: a mistyped store address looks like a permissions error
 
 **Where:** WooCommerce AI hosted service.
 
-**Observed.** A signed-out `initialize` request to the per-store address for a site that is not a connected store answered `403 unauthorized`, without a `WWW-Authenticate` header. The protected resource metadata and authorization server metadata are published correctly.
+**Observed.** A connected store answers a signed-out request correctly: `401` with `WWW-Authenticate: Bearer resource_metadata=...`, whether its MCP server is on or off. An address that is not a connected store (a typo, or a store that lost its WordPress.com connection) answers `403 unauthorized` with no challenge.
 
-**Why it matters.** MCP clients start sign-in from a `401` with `WWW-Authenticate: Bearer resource_metadata=...`. A `403` reads as "signed in, not allowed", and a client may show an error instead of the sign-in page.
+**Why it matters.** The client never shows a sign-in page and reports "forbidden", which reads as a permissions problem rather than a wrong address. The connect skill covers it, but a `404` with a message naming the cause would let any client explain it.
 
-**Not verified.** Whether a connected store answers `401`. `pnpm e2e:hosted` reports this as a warning until it has been run against one.
+**Also.** Because a signed-out request gets `401` even when the store's MCP server is turned off, "the server is off" can only be told apart after sign-in.
 
 ## 3. Hosted: one tool per operation, with read and write hints
 

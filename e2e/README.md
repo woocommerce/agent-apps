@@ -39,9 +39,9 @@ E2E_HOSTED_TOKEN="<OAuth access token for that site>" \
 pnpm e2e:hosted
 ```
 
-Without those two variables the run still checks what needs no store (sign-in discovery, the shape of every hosted package's URL) and reports the rest as `NOT RUN`. Add `-- --require-hosted` to fail instead.
+Without those two variables the run still checks what needs no store (sign-in discovery, the shape of every hosted package's URL) and reports the rest as `NOT RUN`. With only `E2E_HOSTED_MCP_URL` it also checks the signed-out half of onboarding: the store answers `401` and tells the client where to sign in. Add `-- --require-hosted` to fail instead.
 
-The staging store needs WooCommerce AI with its MCP server turned on, at least one product and one order. The token is what an assistant platform holds after the merchant approves the WordPress.com screen; get one by completing that sign-in with any MCP client and copying the access token it stored. Keep both values in your shell or in CI secrets (`E2E_HOSTED_MCP_URL`, `E2E_HOSTED_TOKEN`). Never commit them.
+The staging store needs WooCommerce AI with its MCP server turned on, at least one product and one order. The token is what an assistant platform holds after the merchant approves the WordPress.com screen; get one with `pnpm e2e:hosted:login "$E2E_HOSTED_MCP_URL" ~/.woo-e2e-token`, which opens the approval page in your browser and saves the token to that file (then `export E2E_HOSTED_TOKEN="$(cat ~/.woo-e2e-token)"`). Keep both values in your shell or in CI secrets (`E2E_HOSTED_MCP_URL`, `E2E_HOSTED_TOKEN`). Never commit them.
 
 The browser approval itself cannot be automated here. The run checks everything on either side of it: that a signed-out client is told where to sign in, and that a signed-in client can verify, list, read and prepare a write.
 

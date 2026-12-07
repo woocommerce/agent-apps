@@ -119,13 +119,7 @@ async function hosted() {
 		}
 		return `authorization server ${ issuer }`;
 	} );
-	const unauth = await probe( server.urlExample );
-	const step = diagnose( mode, unauth );
-	if ( step === 'sign-in' && /resource_metadata/.test( unauth.challenge ) ) {
-		record( mode, 'Signed-out request is challenged with 401 and a pointer to sign-in', 'PASS', `HTTP ${ unauth.status }` );
-	} else {
-		record( mode, 'Signed-out request is challenged with 401 and a pointer to sign-in', 'WARN', `Got HTTP ${ unauth.status } ${ unauth.code } on ${ server.urlExample } (diagnosed as "${ step }"). Clients that start sign-in only from a 401 challenge may not prompt; confirm against a real connected store.` );
-	}
+	await expectStep( mode, 'An address that is not a connected store: diagnosis points at the URL', server.urlExample, {}, 'not-a-connected-store' );
 	await check( mode, 'Every hosted package takes a URL of the documented shape', () => {
 		const sample = connections( config, mode, { mcp_url: server.urlExample, token: 'x' } );
 		for ( const connection of sample ) {
@@ -142,7 +136,7 @@ async function hosted() {
 	console.log( '\n== Hosted: onboarding and store checks against a staging store ==' );
 	const url = process.env.E2E_HOSTED_MCP_URL;
 	const token = process.env.E2E_HOSTED_TOKEN;
-	if ( ! url || ! token ) {
+	if ( ! url ) {
 		record( mode, 'Onboarding, list products, read an order, dry-run a write', requireHosted ? 'FAIL' : 'NOT RUN', 'Set E2E_HOSTED_MCP_URL (the store connection URL of a WordPress.com-connected staging store) and E2E_HOSTED_TOKEN (an OAuth access token for it). See e2e/README.md.' );
 		return;
 	}
@@ -150,8 +144,19 @@ async function hosted() {
 		record( mode, 'E2E_HOSTED_MCP_URL has the documented shape', 'FAIL', url );
 		return;
 	}
-	await expectStep( mode, 'Not signed in: diagnosis points at sign-in', url, {}, [ 'sign-in', 'account' ] );
-	await expectStep( mode, 'MCP server turned off or wrong URL: diagnosis points at the store setting', url.replace( /\/sites\/[^/]+\//, '/sites/not-a-real-store.invalid/' ), { Authorization: `Bearer ${ token }` }, [ 'mcp-server-off', 'account' ] );
+	// Signed out: the store must send the client to sign in. This needs the URL only.
+	await check( mode, 'Not signed in: the store answers 401 and says where to sign in', async () => {
+		const result = await probe( url );
+		if ( diagnose( mode, result ) !== 'sign-in' || ! /resource_metadata=/.test( result.challenge ) ) {
+			throw new Error( `HTTP ${ result.status } ${ result.code }, challenge: ${ result.challenge || 'none' }` );
+		}
+		return `HTTP 401 ${ result.code }, WWW-Authenticate points at the protected resource metadata`;
+	} );
+	await expectStep( mode, 'A token that is not valid: diagnosis points at sign-in', url, { Authorization: 'Bearer not-a-token' }, 'sign-in' );
+	if ( ! token ) {
+		record( mode, 'Signed in: verify, list products, read an order, dry-run a write', requireHosted ? 'FAIL' : 'NOT RUN', 'Set E2E_HOSTED_TOKEN to an OAuth access token for the staging store (approve the WordPress.com screen once with any MCP client). See e2e/README.md.' );
+		return;
+	}
 	await expectStep( mode, 'Signed in: connected', url, { Authorization: `Bearer ${ token }` }, 'connected' );
 	for ( const connection of connections( config, mode, { mcp_url: url, token } ) ) {
 		await scenario( mode, connection );
