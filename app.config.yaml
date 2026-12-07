@@ -139,7 +139,7 @@ skills:
   - reports
 
 # Research date for every `sources` list below.
-researched: 2026-12-06
+researched: 2026-12-07
 
 # Status values:
 #   ready    a package is generated here and passes the platform's validator
@@ -558,45 +558,52 @@ platforms:
     surfaces: Muse consumer agent
     status: blocked
     modes:
-      hosted: Unknown.
-      self-hosted: No evident path.
-    format: No file format. A connector is described in a web form that requires a Meta business login.
-    auth: The public guidelines mention "OAuth client credentials or an API key" and nothing else.
-    limits: None published.
-    validator: None.
+      hosted: Would be the store's own `/.well-known/poppy.json` naming the hosted server, once that server accepts Muse's sign-in.
+      self-hosted: Would be the same file naming the store's own server, once the store can run an OAuth sign-in. Application passwords are not accepted.
+    format: "Two routes, neither a package. (1) Personal Agent Protocol (\"Poppy\") 1.0: the store publishes `https://{domain}/.well-known/poppy.json` with `protocol_version`, `organization` and an `apis` entry of type `mcp`; Muse reads it (\"Poppy is now on for everyone who uses Muse\", checked 2026-12-07). (2) Muse Connector Platform: a listing entered in a web form behind a Meta business login."
+    auth: "Poppy: OAuth 2.0 authorization code with PKCE (or the device grant). The agent's `client_id` is an HTTPS Client ID Metadata Document and it authenticates with a signed client assertion; no dynamic registration, API key or Basic auth appears in the part of the spec that was read. Connector Platform: \"OAuth client credentials or an API key\"."
+    limits: None published for either route.
+    validator: "Poppy: the company kit at https://personalagentprotocol.org/kit/company (Node). Connector Platform: none."
     submission:
       url: https://platform.muse.ai/login?return_to=%2Fsubmission
-      how: Logged-in form with business verification, a test account and a demo.
+      how: "Poppy needs no submission; the file is served by the store. The Connector Platform is a logged-in form with business verification, a test account without MFA and a three-stage review."
     sources:
-      - https://platform.muse.ai/
+      - https://personalagentprotocol.org/docs/1.0/spec.md
+      - https://sierra.ai/blog/releasing-poppy
       - https://platform.muse.ai/docs
       - https://platform.muse.ai/policies
     unverified:
-      - Everything behind the login.
+      - The Connector Platform's form fields, MCP transport, redirect URI, and whether one listing can serve a per-store URL (all behind the login).
+      - Sections of the Poppy spec past its first quarter were read from a summary, not verbatim (transport and MCP version, skills index, DPoP).
     blockers:
-      - "No public spec. Missing: the submission form's fields and limits, accepted MCP transport and auth, the OAuth redirect URI, whether one listing can serve a per-store URL, logo specs, and any skills mechanism."
+      - "A store has to serve `poppy.json` on its own domain and offer an OAuth sign-in that accepts Client ID Metadata Documents and signed client assertions. Neither WooCommerce nor the MCP Adapter does that today, and the hosted server signs in through dynamic registration. This belongs in WooCommerce core or the hosted service, not here; see gap 13 in docs/upstream-gaps.md."
+      - "The Connector Platform route needs one endpoint entered in a form, and the hosted server has one URL per store (gap 1)."
 
   instinct:
     name: Instinct
-    vendor: Instinct AI
-    surfaces: Instinct personal assistant
+    vendor: Spear Street Technology (instinct.com)
+    surfaces: Instinct personal assistant (text and phone, invite only)
     status: blocked
     modes:
-      hosted: Unknown.
-      self-hosted: Unknown.
-    format: None published.
-    auth: None published.
+      hosted: Unknown. Would follow the Personal Agent Protocol if Instinct reads it.
+      self-hosted: Unknown. Would follow the Personal Agent Protocol if Instinct reads it.
+    format: "Instinct publishes no plugin, connector or app format of its own. It is a named design partner of the Personal Agent Protocol (\"Poppy\"), where a company publishes `/.well-known/poppy.json` on its own domain; see Muse above for that format."
+    auth: None published by Instinct. The Personal Agent Protocol uses OAuth with a Client ID Metadata Document.
     limits: None published.
-    validator: None.
+    validator: None from Instinct.
     submission:
       url: ""
-      how: None published. The only contact on the site is support@instinct.com.
+      how: None published. instinct.com has no developer pages (its sitemap lists home, privacy, terms, acceptable use, status and an empty blog).
     sources:
       - https://instinct.com
+      - https://instinct.com/terms
+      - https://sierra.ai/blog/releasing-poppy
+      - https://personalagentprotocol.org/docs/1.0/spec.md
     unverified:
-      - The identification itself. The name matches an invite-only assistant with no developer documentation.
+      - Whether Instinct reads `poppy.json` today. The only source names it a design partner; only Muse is stated as live.
+      - The PACT protocol Instinct co-developed (openpactprotocol.org) was not read.
     blockers:
-      - "No public spec. Missing: everything (package format, a way to register an MCP server, auth model, skills support, limits, validator, submission channel)."
+      - "No statement that Instinct consumes any public spec yet. If it reads the Personal Agent Protocol, the blocker is the same as for Muse: the store has to serve `poppy.json` and an OAuth sign-in (gap 13 in docs/upstream-gaps.md)."
 
   mcp-registry:
     name: MCP Registry
