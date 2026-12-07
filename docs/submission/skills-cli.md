@@ -11,7 +11,7 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `skills`
 - **Validate first:** `pnpm validate` (runs: skills-ref validate <skill-dir> (from github.com/agentskills/agentskills))
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/skills-cli.md
-- **Hosted is BLOCKED since 2026-12-07:** do not submit or advertise Hosted until it is lifted. Remove the Hosted claims from the listing copy below when you submit, and do not submit at all where Hosted is the only mode. See docs/platforms.md.
+- **Hosted is limited since 2026-12-07:** it connects and reads, but changes nothing, and on WooCommerce 11.3 or newer it only shows reports. Say so in the listing wherever Hosted is mentioned. See docs/platforms.md.
 
 ## Listing copy
 

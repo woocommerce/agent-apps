@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 18:10
+Last updated: 2026-12-07 19:30
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. Gaps 10 and 11 have been filed; the rest have not.
 
@@ -125,3 +125,13 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 **Status:** withdrawn on 2026-12-07. This was a mistake in the check, not a gap.
 
 The check turned off an option the hosted server does not read. With the right one (`wcai_mcp_progressive_enabled`, which is what the switch in **WooCommerce AI > Advanced** sets), the store's MCP route disappears and comes back as expected. Signed out, the hosted address answers the same `401` challenge whether the switch is on or off, so the switch can only be observed after sign-in.
+
+## 13. Personal agents (Muse, and possibly Instinct) need a file and a sign-in the store does not have
+
+**Where:** WooCommerce core or the hosted WooCommerce AI service. Found on 2026-12-07.
+
+**Problem.** Meta's Muse reads the Personal Agent Protocol ("Poppy") 1.0: a company publishes `https://{domain}/.well-known/poppy.json`, which can name a remote MCP server, and the agent signs the person in with OAuth, identifying itself with a Client ID Metadata Document and a signed client assertion. A WooCommerce store serves no such file. A self-hosted store has no OAuth sign-in at all (application passwords only), and the hosted server registers clients dynamically instead. So a merchant's store cannot be reached from Muse, and this repository has nothing to package: the file has to come from the store's own domain.
+
+**Ask.** Serve `poppy.json` from the store (listing the store's MCP endpoint and, where it applies, the protocol's commerce extension), and accept Client ID Metadata Documents on the sign-in that protects that endpoint.
+
+**Not verified.** Whether Instinct reads the file yet; it is named only as a design partner of the protocol.

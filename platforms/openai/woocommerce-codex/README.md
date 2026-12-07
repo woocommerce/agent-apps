@@ -46,7 +46,7 @@ For any WooCommerce store. Uses your store address and a WordPress application p
 
 **ChatGPT**
 
-Not available. ChatGPT can only sign in to a store through WordPress.com; it has no place to enter an application password. Use Codex, which works with Self-hosted. Hosted in ChatGPT can only read for now (see the note at the top).
+Not available. ChatGPT can only sign in to a store through WordPress.com; it has no place to enter an application password. ChatGPT uses Hosted, which can only read for now (see the note at the top). To change things, use Codex with Self-hosted.
 
 **Codex** (needs Node.js 18 or newer)
 

@@ -1,71 +1,97 @@
 # WooCommerce agent apps
 
-Official WooCommerce apps for AI agent platforms, all generated from one manifest.
+WooCommerce apps for AI assistants: Claude, ChatGPT and Codex, Cursor, Gemini CLI, GitHub Copilot and others. Every package in this repository is generated from one manifest, `app.config.yaml`.
 
-A merchant installs the app for the assistant they already use (Claude, ChatGPT, Cursor and Grok Bot, Gemini CLI, Copilot and more), connects their store once, and can then ask about orders, products, stock, coupons, customers and reports. The assistant reads by default. Before it changes anything it names the store, shows the change and waits for a yes.
+With the app installed and a store connected, a merchant can ask their assistant about orders, products, stock, coupons, customers and sales reports. The assistant reads by default. Before it changes anything it names the store, shows the change and waits for a yes.
 
-Merchants: start with the guide for your assistant in [docs/connect](docs/connect). Everything else on this page is for contributors.
+## Status
 
-## How it fits together
+- **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
+- **Self-hosted** connections work on every platform that has a package. They are checked end to end in CI.
+- **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
 
-Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/abilities-api/) that WooCommerce registers. They reach an assistant over MCP through one of two servers, and this repository never defines or forks an ability:
+## For merchants
+
+Open the guide for your assistant in [docs/connect](docs/connect). Each guide walks through installing the app, getting the store ready and checking that the connection works. You do not need to be technical.
+
+If your assistant is not listed, [docs/connect/custom-connector.md](docs/connect/custom-connector.md) covers assistants that accept a custom MCP connector.
+
+## Two ways to connect
+
+Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/abilities-api/) that WooCommerce registers. An assistant reaches them over [MCP](https://modelcontextprotocol.io) through one of two servers. This repository does not define or change any ability.
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
-| **Hosted** (BLOCKED for now, see below) | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
-| **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server` ([MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin) | WordPress application password for a dedicated Shop manager user |
+| **Hosted** | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
+| **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server`, from the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin | A WordPress application password for a dedicated Shop manager user |
 
-Hosted is blocked since 2026-12-07: the hosted server offers no tool that changes anything, and on WooCommerce 11.3 or newer it offers only sales and stock reports. The packages keep their Hosted configuration, and the guides and the connect skill send merchants to Self-hosted until that is fixed upstream (gaps 10 and 11 in [docs/upstream-gaps.md](docs/upstream-gaps.md)).
+What Hosted can do today is less than Self-hosted:
 
-Clients that can only start local servers reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
+- It has no tool that changes anything.
+- On WooCommerce 11.3 or newer it needs the MCP Adapter plugin, and then offers sales and stock reports only: no product, order, customer or coupon lookups.
 
-What this repository adds is the part around the connection:
+Both are reported to the WooCommerce AI team ([docs/upstream-gaps.md](docs/upstream-gaps.md), gaps 10 and 11). The guides and the connect skill tell merchants this before they choose a mode.
 
-```text
-app.config.yaml        the ONE source manifest: app copy, the two modes, every platform
-skills/                shared Agent Skills: connect-store, orders, products, inventory,
-                       coupons, customers, reports
-src/templates/         per-platform connect steps, written for merchants
-src/generators/        one thin adapter per package format
-platforms/<name>/      generated packages (do not edit)
-docs/platforms.md      generated: every target, its status, modes and sources
-docs/connect/          generated: one merchant guide per platform
-docs/submission/       generated: listing copy, assets checklist, privacy notes, where to submit
-docs/upstream-gaps.md  what other projects would need to change for a fuller listing
-e2e/                   end-to-end checks against a staging store, per mode
-```
+Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 
 ## Platforms
 
-[docs/platforms.md](docs/platforms.md) is the full list with status, modes, limits and the official documentation each entry was built from. In short:
+[docs/platforms.md](docs/platforms.md) lists every target with its status, what each mode looks like there, its limits, where to submit, and the official documentation the entry was built from.
 
-- **Packages generated here:** Claude (Code, Cowork, chat), Claude Desktop extension, Cursor and Grok Bot, Grok Build terminal, ChatGPT and Codex, Gemini CLI, Antigravity, Agent Plugins (Copilot, VS Code, Kiro and others), Muse Code, the MCP Registry, and the plain skills folder for `npx skills add`.
-- **Covered by another package:** Claude Duet, OpenAI dots, GitHub Copilot, VS Code, Kiro.
-- **Guide only:** assistants that take a custom MCP connector and have nothing to package.
-- **Blocked:** platforms with no public spec, or with a rule we cannot meet today. Each says exactly what is missing. Nothing is guessed.
+| Status | Platforms |
+| --- | --- |
+| Package generated here | Claude (Code, Cowork, chat), Claude Desktop extension, Cursor and Grok Bot, Grok Build terminal, ChatGPT and Codex, Gemini CLI, Antigravity, Agent Plugins, Muse Code, MCP Registry, Agent Skills installers |
+| Covered by one of those packages | Claude Duet, OpenAI dots, GitHub Copilot, VS Code, Kiro |
+| Guide only | Assistants that take a custom MCP connector and have nothing to package |
+| Blocked | Claude connectors directory, Microsoft 365 Copilot, Docker MCP Catalog, Muse, Instinct |
 
-## Commands
+A blocked entry says what is missing and who would have to change it. Nothing in the list is guessed: a claim without an official source is marked unverified.
+
+## What is in the repository
+
+```text
+app.config.yaml        the source manifest: app copy, the two modes, every platform
+skills/                Agent Skills shared by all packages: connect-store, orders, products,
+                       inventory, coupons, customers, reports
+src/templates/         per-platform connect steps, written for merchants
+src/generators/        one adapter per package format
+platforms/<name>/      generated packages (do not edit by hand)
+docs/platforms.md      generated: every target, its status, modes and sources
+docs/connect/          generated: one merchant guide per platform
+docs/submission/       generated: listing copy, assets checklist, privacy notes, where to submit
+docs/upstream-gaps.md  what other projects would need to change
+e2e/                   end-to-end checks against a real store, per mode
+validators/            schemas for the formats that have no official validator CLI
+```
+
+## Working on it
+
+Requires Node 20 or newer (CI runs 22) and pnpm.
 
 ```sh
 pnpm install
 pnpm build:all        # regenerate every package and document from app.config.yaml
 pnpm check:generated  # fail if the committed output is stale
 pnpm test             # unit tests
-pnpm validate         # official validators for every package
+pnpm validate         # run each platform's validator; a validator that is not installed is skipped
 pnpm pack:all         # dist/*.mcpb and dist/*.zip for upload forms
-
-pnpm e2e:store:start  # local staging store (Docker), then:
-pnpm e2e:self-hosted  # onboarding from zero, list products, read an order, dry-run a write
-pnpm e2e:hosted       # same against a WordPress.com-connected staging store (see e2e/README.md)
 ```
 
-To change anything, edit `app.config.yaml`, a skill in `skills/`, or a template in `src/templates/`, then run `pnpm build:all` and commit the result with your change. See [CONTRIBUTING.md](CONTRIBUTING.md).
+End-to-end checks need Docker for the local store:
+
+```sh
+pnpm e2e:store:start  # start a local WooCommerce store
+pnpm e2e:self-hosted  # onboarding from zero, list products, read an order, prepare a write without sending it
+pnpm e2e:hosted       # the same against a WordPress.com-connected store; see e2e/README.md
+```
+
+To change anything, edit `app.config.yaml`, a skill in `skills/` or a template in `src/templates/`, run `pnpm build:all`, and commit the generated output with your change. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
 
 ## Rules the apps follow
 
-- **Read-only by default.** A write needs an explicit yes to that exact change, after the assistant has read the record, named the store and shown before and after.
-- **Minimal customer data.** Counts and order numbers before names and emails; no bulk exports into the conversation.
-- **No secrets here.** Passwords are typed into the platform's own secret field, never into a chat and never into this repository. CI scans the output for anything credential-shaped.
+- **Read-only by default.** A write needs a yes to that exact change, after the assistant has read the record, named the store and shown the before and after.
+- **Minimal customer data.** Counts and order numbers before names and emails. No bulk exports into the conversation.
+- **No secrets in the repository.** Passwords go into the platform's own secret field, never into a chat. CI scans the generated output for anything that looks like a credential.
 - **Nothing is submitted from here.** The submission kits are for a person to use.
 
 ## License

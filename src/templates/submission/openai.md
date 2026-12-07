@@ -1,6 +1,6 @@
 ## OpenAI review material
 
-ChatGPT is Hosted only. While Hosted is blocked (see docs/platforms.md), do not submit: case 5 needs a write, which Hosted does not offer, and cases 1, 2 and 4 need product and order tools it does not offer on WooCommerce 11.3 or newer.
+ChatGPT is Hosted only, and Hosted is read-only for now (see docs/platforms.md). The cases below cannot all pass until that changes: case 5 needs a write, and cases 1, 2 and 4 need product and order tools that Hosted does not offer on WooCommerce 11.3 or newer. Wait for the upstream release before sending this to review.
 
 The portal asks for exactly five positive and three negative test cases, a demo recording, and a demo account without multi-factor authentication. Suggested cases, to run against the reviewer test store:
 
