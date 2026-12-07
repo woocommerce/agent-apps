@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help with your store
+    url: https://woocommerce.com/contact-us/
+    about: Questions about WooCommerce itself, your orders or your account.
+  - name: Report a security problem
+    url: https://hackerone.com/automattic
+    about: Please do not open a public issue for a security problem.

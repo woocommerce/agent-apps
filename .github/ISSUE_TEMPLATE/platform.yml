@@ -1,0 +1,21 @@
+name: New or changed platform
+description: An assistant that is missing, or one whose package format or rules have changed.
+labels: [platform]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official documentation
+      description: Links to the vendor's own pages for the package format, sign-in and submission. Entries without an official source are not added.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change here
