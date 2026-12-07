@@ -16,6 +16,14 @@ The work is in two phases. Phase 1 is everything above: the merchant gives the s
 
 Open the guide for your assistant in [docs/connect](docs/connect). Each guide walks through installing the app, getting the store ready and checking that the connection works. You do not need to be technical.
 
+For example, in Claude Code a self-hosted store starts with one line, and the assistant walks you through the rest:
+
+```text
+/plugin install woocommerce-self-hosted --marketplace woocommerce/agent-apps
+```
+
+Then say "Connect my WooCommerce store."
+
 If your assistant is not listed, [docs/connect/custom-connector.md](docs/connect/custom-connector.md) covers assistants that accept a custom MCP connector.
 
 ## Two ways to connect
@@ -70,7 +78,7 @@ validators/            schemas for the formats that have no official validator C
 
 ## Working on it
 
-Requires Node 20 or newer (CI runs 22) and pnpm.
+Requires Node 20 or newer (CI runs 22) and pnpm 12; `corepack enable` picks up the exact version pinned in `package.json`.
 
 ```sh
 pnpm install
@@ -98,6 +106,12 @@ To change anything, edit `app.config.yaml`, a skill in `skills/` or a template i
 - **No secrets in the repository.** Passwords go into the platform's own secret field, never into a chat. CI scans the generated output for anything that looks like a credential.
 - **Nothing is submitted from here.** The submission kits are for a person to use.
 
+## Help and security
+
+- A guide is wrong, or a package does not install or connect: [open an issue](https://github.com/woocommerce/agent-apps/issues). Never paste a password, token or customer data into an issue.
+- Help with your store itself: [WooCommerce support](https://woocommerce.com/contact-us/).
+- A security problem: do not open an issue. See [SECURITY.md](SECURITY.md).
+
 ## License
 
-[GPL-3.0-or-later](LICENSE).
+[GPL-3.0-or-later](LICENSE). The licence covers the code. WooCommerce and Woo are trademarks: a fork must use its own name and icon (see [docs/brand.md](docs/brand.md)).
