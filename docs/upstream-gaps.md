@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 00:55
+Last updated: 2026-12-07 13:40
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
 
@@ -25,7 +25,7 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 **Where:** WooCommerce AI hosted service.
 
-**Observed.** A connected store answers a signed-out request correctly: `401` with `WWW-Authenticate: Bearer resource_metadata=...`, whether its MCP server is on or off. An address that is not a connected store (a typo, or a store that lost its WordPress.com connection) answers `403 unauthorized` with no challenge.
+**Observed.** A connected store answers a signed-out request correctly: `401` with `WWW-Authenticate: Bearer resource_metadata=...`, whether its MCP server is on or off. Other addresses were not consistent between two days of checks (2026-12-06 and 2026-12-07): an existing site that is not a connected store answered `403 unauthorized` with no challenge on the first day and the same `401` challenge as a real store on the second; a name WordPress.com does not know answers `404 invalid_site`. After sign-in, a token used on another store's address answers `403 rest_forbidden` ("Token is not scoped to this site").
 
 **Why it matters.** The client never shows a sign-in page and reports "forbidden", which reads as a permissions problem rather than a wrong address. The connect skill covers it, but a `404` with a message naming the cause would let any client explain it.
 
@@ -88,3 +88,46 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 **Problem.** Web assistants cannot start a local bridge. They can only send a header, and none can build HTTP Basic from a username and a password, so the merchant has to base64-encode the pair on their own computer.
 
 **Ask.** OAuth on the adapter's default server (WordPress already has the application password approval screen to build on), so a self-hosted store can be connected with a sign-in click.
+
+## 10. Hosted: WooCommerce 11.3 leaves the hosted server without its store tools
+
+**Status:** filed with the WooCommerce AI team on 2026-12-07.
+
+**Where:** WooCommerce AI (hosted server), with WooCommerce 11.3.0 or newer.
+
+**Seen on:** a staging store with WooCommerce AI 0.9.0, 2026-12-07.
+
+- WooCommerce 11.3.1, no MCP Adapter plugin: after sign-in every request answers `404 rest_no_route`. The settings screen still shows the MCP server as on and still shows the connection URL.
+- WooCommerce 11.3.1 with the MCP Adapter plugin active: the connection works, but `load-provider` and `execute-tool` list no tools. Only the report tools are offered, so an assistant cannot list products or read an order.
+- That second result is with everything switched on: the MCP Adapter plugin (0.7.2) active, the WooCommerce AI abilities master switch enabled, no ability disabled, and the MCP server on. The store itself has the abilities (`woocommerce/products-query`, `woocommerce/get-order`, `woocommerce/product-update` are registered and work through the MCP Adapter's own endpoint, which is the Self-hosted mode). They are just not offered through the hosted address.
+- WooCommerce 11.2.2, same store, no MCP Adapter plugin: the connection works and the product, order, coupon and settings tools are all listed.
+
+**Why it matters:** a merchant on current WooCommerce follows the Hosted steps exactly and gets "not found", or a connection that cannot do the basics. The connect-store skill now tells them to install the MCP Adapter plugin and offers Self-hosted for product and order work, but that is a workaround.
+
+**To reproduce:** connect a store on WooCommerce 11.3.1 with WooCommerce AI 0.9.0 to WordPress.com, turn the MCP server on, sign in from any MCP client with the URL from Setup, and list tools. Then activate the MCP Adapter plugin and list tools again. Then install WooCommerce 11.2.2 and list tools a third time.
+
+**Ask:** make the hosted server work on WooCommerce 11.3 and newer without a second plugin, and keep its product, order, customer and coupon tools there.
+
+## 11. Hosted: no tool changes anything
+
+**Status:** filed with the WooCommerce AI team on 2026-12-07.
+
+**Where:** WooCommerce AI (hosted server).
+
+**Seen on:** the same store on WooCommerce 11.2.2. The tool list has list and get tools and reports, and nothing that creates or updates. The store's own tool catalog lists no write tool either.
+
+**Why it matters:** the two modes are meant to reach the same abilities. Today Hosted is read-only, so "update this price" or "create a coupon" only works Self-hosted. The skills say so when no write tool is offered.
+
+**Ask:** expose the confirm-before-write tools over the hosted server, or document that Hosted is read-only.
+
+## 12. Hosted: turning the MCP server off did not stop it
+
+**Status:** filed with the WooCommerce AI team on 2026-12-07.
+
+**Where:** WooCommerce AI (hosted server).
+
+**Seen on:** the same store. With the MCP server option set to off, a signed-in `initialize` still answered `200` with the server's details. Deactivating the plugin did stop it (`404 rest_no_route`). This was one check made right after changing the option, so a short-lived cache is possible.
+
+**Why it matters:** the connect guides tell merchants that turning the MCP server off disconnects assistants.
+
+**Ask:** confirm whether the switch is meant to stop requests, and how long it takes.
