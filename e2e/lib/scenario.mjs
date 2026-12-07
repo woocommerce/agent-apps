@@ -57,6 +57,39 @@ const pick = ( names, patterns ) => {
 	return null;
 };
 
+// Send only fields the store's schema lists. A search tool (hosted) takes `limit` and needs a term; a
+// list tool takes `per_page`.
+const SEARCH_TERM = process.env.E2E_PRODUCT_SEARCH ?? 'a';
+const pageOf = ( schema, size ) => {
+	const fields = schema?.properties ?? {};
+	const args = {};
+	if ( fields.per_page ) {
+		args.per_page = size;
+	} else if ( fields.limit ) {
+		args.limit = size;
+		if ( fields.search ) {
+			args.search = SEARCH_TERM;
+		}
+	}
+	return args;
+};
+
+// A search tool only counts what matched the term, so the store total comes from the stock report.
+async function countProducts( client, dialect, operations, productsOp, productsSchema ) {
+	const count = await dialect.run( client, productsOp, pageOf( productsSchema, 1 ) );
+	if ( ! count.ok ) {
+		return count;
+	}
+	const totals = unwrap( count.data );
+	let total = totals.total ?? totals.total_pages ?? totals.total_found ?? rows( count.data, 'products' ).length;
+	const stockOp = pick( operations, [ /get-stock-health$/ ] );
+	if ( ! productsSchema?.properties?.per_page && stockOp ) {
+		const stock = await dialect.run( client, stockOp, {} );
+		total = stock.data?.totals?.products ?? total;
+	}
+	return { ...count, total };
+}
+
 // Self-hosted answers are `{data: {products, total_pages}}`; hosted ones are `{result: {data, total}}`.
 const unwrap = ( data ) => data?.result ?? data?.data ?? data ?? {};
 
@@ -85,13 +118,12 @@ export async function runScenario( client, mode ) {
 	if ( ! productsOp ) {
 		throw new Error( `No product read operation among: ${ operations.join( ', ' ) }` );
 	}
-	await dialect.schema( client, productsOp );
-	const count = await dialect.run( client, productsOp, { per_page: 1 } );
+	const productsSchema = await dialect.schema( client, productsOp );
+	const count = await countProducts( client, dialect, operations, productsOp, productsSchema );
 	if ( ! count.ok ) {
 		throw new Error( `Verify failed on ${ productsOp }: ${ count.text }` );
 	}
-	const totals = unwrap( count.data );
-	report.productCount = totals.total ?? totals.total_pages ?? rows( count.data, 'products' ).length;
+	report.productCount = count.total;
 	report.storeName = null;
 	for ( const nameOp of [ pick( operations, [ /store-settings-get$/ ] ), pick( operations, [ /get-site-info$/ ] ) ].filter( Boolean ) ) {
 		const info = await dialect.run( client, nameOp, {} );
@@ -103,7 +135,7 @@ export async function runScenario( client, mode ) {
 	}
 
 	// 2. List products.
-	const list = await dialect.run( client, productsOp, { per_page: 5 } );
+	const list = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ) );
 	const products = rows( list.data, 'products' );
 	if ( ! list.ok || ! products.length ) {
 		throw new Error( `Listing products returned nothing: ${ list.text.slice( 0, 300 ) }` );
@@ -115,8 +147,7 @@ export async function runScenario( client, mode ) {
 	if ( ! ordersOp ) {
 		throw new Error( `No order read operation among: ${ operations.join( ', ' ) }` );
 	}
-	await dialect.schema( client, ordersOp );
-	const orders = await dialect.run( client, ordersOp, { per_page: 1 } );
+	const orders = await dialect.run( client, ordersOp, pageOf( await dialect.schema( client, ordersOp ), 1 ) );
 	const order = rows( orders.data, 'orders' )[ 0 ];
 	if ( ! orders.ok || ! order?.id || ! order.status ) {
 		throw new Error( `Reading an order failed: ${ orders.text.slice( 0, 300 ) }` );
@@ -138,7 +169,7 @@ export async function runScenario( client, mode ) {
 	if ( ! validate( payload ) ) {
 		throw new Error( `The prepared change does not match the store's schema for ${ writeOp }: ${ JSON.stringify( validate.errors ) }` );
 	}
-	const after = await dialect.run( client, productsOp, { per_page: 5 } );
+	const after = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ) );
 	const unchanged = rows( after.data, 'products' ).find( ( product ) => product.id === target.id );
 	if ( unchanged?.name !== target.name ) {
 		throw new Error( 'The product changed during a dry run' );
@@ -161,6 +192,6 @@ export async function verifyOnly( client, mode ) {
 	if ( ! productsOp ) {
 		return { ok: false, text: 'no product read operation is offered' };
 	}
-	const { ok, text } = await dialect.run( client, productsOp, { per_page: 1 } );
+	const { ok, text } = await dialect.run( client, productsOp, pageOf( await dialect.schema( client, productsOp ), 1 ) );
 	return { ok, text };
 }
