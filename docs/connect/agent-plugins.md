@@ -17,6 +17,8 @@ Your assistant can only read your store until you ask it to change something, an
 
 ## Step 1. Add WooCommerce to Agent Plugins (portable)
 
+If adding it asks for your store's details, do Step 2 first and come back: Step 2 is where you get them.
+
 Install the package from this repository in your app. It is in `platforms/agent-plugins/woocommerce`. This adds the WooCommerce skills; the store itself is added in your app's MCP settings.
 
 ## Step 2. Get your store ready
@@ -65,6 +67,8 @@ Start a new chat and ask:
 Your assistant checks the connection by reading your store's name and counting your products. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
+
+It may show your store's address instead of its name.
 
 It only reads at this point. Nothing in your store is changed.
 

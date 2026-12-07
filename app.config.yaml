@@ -124,7 +124,7 @@ modes:
         title: Application password
         description: >-
           The application password WordPress generated for that user (Users >
-          Profile > Application Passwords). Not the account password.
+          edit that user > Application Passwords). Not the account password.
         secret: true
 
 skills:

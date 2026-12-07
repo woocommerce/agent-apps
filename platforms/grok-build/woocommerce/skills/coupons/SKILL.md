@@ -20,7 +20,7 @@ Read `references/store-tools.md` first: it explains how to call store tools on e
 | Create a coupon | `woocommerce/coupon-create` | Yes |
 | Change or expire a coupon | `woocommerce/coupon-update` | Yes |
 
-Coupon abilities arrived after orders and products. If discovery shows none, tell the merchant that this store's WooCommerce version does not offer coupons to assistants yet, that updating WooCommerce adds them, and that they can manage coupons under **Marketing > Coupons** meanwhile.
+Coupon abilities arrived after orders and products. If discovery shows none, tell the merchant that this store's WooCommerce version does not offer coupons to assistants yet, that a later WooCommerce version adds them, and that they can manage coupons under **Marketing > Coupons** meanwhile.
 
 ## Reading
 

@@ -11,6 +11,7 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `platforms/openai/woocommerce`, `platforms/openai/woocommerce-codex`
 - **Validate first:** `pnpm validate` (runs: JSON Schemas from agent-plugins.org (vendored in validators/schemas/agent-plugins), checked with ajv, plus the documented portal limits.)
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/openai.md
+- **Hosted is BLOCKED since 2026-12-07:** do not submit or advertise Hosted until it is lifted. Remove the Hosted claims from the listing copy below when you submit, and do not submit at all where Hosted is the only mode. See docs/platforms.md.
 - **Also covers:** OpenAI dots
 
 ## Listing copy
@@ -67,6 +68,8 @@ Name up to 64 characters. Display name and short description up to 30. Long desc
 Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
 
 ## OpenAI review material
+
+ChatGPT is Hosted only. While Hosted is blocked (see docs/platforms.md), do not submit: case 5 needs a write, which Hosted does not offer, and cases 1, 2 and 4 need product and order tools it does not offer on WooCommerce 11.3 or newer.
 
 The portal asks for exactly five positive and three negative test cases, a demo recording, and a demo account without multi-factor authentication. Suggested cases, to run against the reviewer test store:
 

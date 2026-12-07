@@ -17,6 +17,8 @@ Your assistant can only read your store until you ask it to change something, an
 
 ## Step 1. Add WooCommerce to OpenAI dots
 
+If adding it asks for your store's details, do Step 2 first and come back: Step 2 is where you get them.
+
 Dots use the plugins installed and switched on in your ChatGPT account. Set up WooCommerce in ChatGPT first (see `docs/connect/openai.md`), then allow your dot to use it in ChatGPT's app controls.
 
 ## Step 2. Get your store ready
@@ -47,7 +49,7 @@ In ChatGPT, turn on the WooCommerce plugin, paste the URL you copied from your s
 
 ### Self-hosted
 
-Not available. Dots sign in the same way ChatGPT does, through WordPress.com only.
+Not available. Dots sign in the same way ChatGPT does, through WordPress.com only, so for now a dot can only read (see the note at the top). For changes, use an assistant that offers Self-hosted.
 
 OpenAI has not said which plugins count as "supported" for dots. If your dot does not see the store, use ChatGPT itself, where the same plugin works.
 
@@ -60,6 +62,8 @@ Start a new chat and ask:
 Your assistant checks the connection by reading your store's name and counting your products. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
+
+It may show your store's address instead of its name.
 
 It only reads at this point. Nothing in your store is changed.
 

@@ -47,7 +47,7 @@
     "app_password": {
       "type": "string",
       "title": "Application password",
-      "description": "The application password WordPress generated for that user (Users > Profile > Application Passwords). Not the account password.",
+      "description": "The application password WordPress generated for that user (Users > edit that user > Application Passwords). Not the account password.",
       "required": true,
       "sensitive": true
     }

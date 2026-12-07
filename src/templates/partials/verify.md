@@ -6,4 +6,6 @@ Your assistant checks the connection by reading your store's name and counting y
 
 > Connected to **Example Store**: 42 products.
 
+It may show your store's address instead of its name.
+
 It only reads at this point. Nothing in your store is changed.

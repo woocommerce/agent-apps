@@ -29,7 +29,7 @@ Only assistants that let you add a request header can use an application passwor
 
 {{> basic-header}}
 
-Grok, the Gemini app, Notion, Manus and Lovable only document sign-in, so use Hosted there.
+Grok, the Gemini app, Notion, Manus and Lovable only document sign-in, so only Hosted works there, and for now that means reading only (see the note at the top).
 
 <!-- section: notes -->
 These assistants do not load the WooCommerce skills. They can still use the store, but without the step-by-step guidance and the confirm-before-writing habits the skills add, so check each change they propose with extra care.

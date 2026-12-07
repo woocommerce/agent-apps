@@ -1,6 +1,6 @@
 # End-to-end checks
 
-`pnpm e2e` runs the same four checks in each mode, against a real store, through the same connection settings each generated package ships:
+`pnpm e2e` runs the same four checks in each mode (Hosted is on hold, see the Hosted section), against a real store, through the same connection settings each generated package ships:
 
 1. **Onboarding from zero.** The connect-store skill's steps, in order, with a check after each that a merchant who stopped there gets pointed at the right step.
 2. **List products.**
@@ -32,6 +32,8 @@ It then connects once per package, with the placeholders in that package's own M
 To run against another store, set `E2E_STORE_URL`. The onboarding part needs WP-CLI access through wp-env, so it only works with the local store.
 
 ## Hosted
+
+Hosted is on hold (see `docs/platforms.md`): it has no write tools, so the write check is skipped, and on WooCommerce 11.3 or newer it has no product or order tools, so the signed-in checks pass only on a store running an older WooCommerce.
 
 ```sh
 E2E_HOSTED_MCP_URL="https://public-api.wordpress.com/wpcom/v2/sites/<site>/woocommerce-ai-mcp/v1" \
