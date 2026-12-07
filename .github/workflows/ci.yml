@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [trunk]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, validate, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v5
+      - run: pnpm install --frozen-lockfile
+      - name: Generated files are up to date
+        run: pnpm check:generated
+      - name: Unit tests
+        run: pnpm test
+      - name: Install validators
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+      # The Grok Build, Antigravity and Muse Code CLIs have no documented CI install, so their
+      # validators run where the CLI is installed (see CONTRIBUTING.md) and are skipped here.
+      - name: Platform validators
+        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref
+      - name: Packages build
+        run: pnpm pack:all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            dist/*.mcpb
+            dist/*.zip
+
+  e2e-self-hosted:
+    name: E2E, self-hosted store
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start the staging store
+        run: pnpm e2e:store:start
+      - name: Onboarding from zero, list products, read an order, dry-run a write
+        run: pnpm e2e:self-hosted
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-self-hosted
+          path: e2e/.results/
+
+  e2e-hosted:
+    name: E2E, hosted store
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Without the two secrets only the checks that need no store run, and the rest is reported as NOT RUN.
+      - name: Sign-in discovery, then the store checks when a staging store is configured
+        run: pnpm e2e:hosted
+        env:
+          E2E_HOSTED_MCP_URL: ${{ secrets.E2E_HOSTED_MCP_URL }}
+          E2E_HOSTED_TOKEN: ${{ secrets.E2E_HOSTED_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-hosted
+          path: e2e/.results/
