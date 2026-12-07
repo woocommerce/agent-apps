@@ -1,0 +1,3 @@
+- **Store connection URL**: your store address followed by `{{selfHosted.endpointPath}}`
+- **WordPress username**: the user you created for the assistant
+- **Application password**: the one WordPress showed you for that user

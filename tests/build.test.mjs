@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { build, generateAll } from '../src/build.mjs';
+import { loadConfig, pluginName } from '../src/lib/config.mjs';
+import { checkPinnedLaunchers, scanSecrets } from '../src/lib/checks.mjs';
+
+const config = loadConfig();
+const files = await generateAll( config );
+const json = ( rel ) => JSON.parse( files.get( rel ).toString() );
+
+test( 'the committed output matches what the manifest generates', async () => {
+	const { diffs } = await build( true );
+	assert.deepEqual( diffs, [], 'run `pnpm build:all` and commit the result' );
+} );
+
+test( 'generation is deterministic', async () => {
+	const again = await generateAll( config );
+	assert.deepEqual( [ ...again.keys() ], [ ...files.keys() ] );
+	for ( const [ rel, content ] of files ) {
+		assert.equal( again.get( rel ).toString(), content.toString(), rel );
+	}
+} );
+
+test( 'every ready platform has a package, a connect guide and a submission kit', () => {
+	for ( const [ id, platform ] of Object.entries( config.platforms ) ) {
+		if ( platform.status === 'ready' ) {
+			assert.ok( [ ...files.keys() ].some( ( rel ) => rel.startsWith( platform.package ) ), `${ id } generated nothing` );
+			assert.ok( files.has( `docs/submission/${ id }.md` ), id );
+		}
+		assert.equal( files.has( `docs/connect/${ id }.md` ), platform.status !== 'blocked', id );
+	}
+} );
+
+test( 'docs/platforms.md lists every target with its status', () => {
+	const doc = files.get( 'docs/platforms.md' );
+	for ( const platform of Object.values( config.platforms ) ) {
+		assert.ok( doc.includes( `## ${ platform.name }` ), platform.name );
+	}
+	assert.match( doc, /BLOCKED/ );
+} );
+
+test( 'no generated file carries a credential, and every launcher is pinned', () => {
+	assert.deepEqual( scanSecrets( files ), [] );
+	for ( const [ rel, content ] of files ) {
+		if ( rel.endsWith( '.json' ) ) {
+			assert.deepEqual( checkPinnedLaunchers( JSON.parse( content.toString() ) ), [], rel );
+		}
+	}
+} );
+
+test( 'both modes point at the same two servers everywhere, never at a fork', () => {
+	const hosted = config.modes.hosted.server;
+	const endpoint = config.modes[ 'self-hosted' ].server.endpointPath;
+	for ( const [ rel, content ] of files ) {
+		const text = content.toString();
+		for ( const url of text.match( /https:\/\/public-api\.wordpress\.com\/wpcom\/v2\/[^\s"'`)]+/g ) ?? [] ) {
+			assert.ok( url.replace( /\/sites\/[^/]+\//, '/sites/{site}/' ).startsWith( hosted.urlTemplate ) , `${ rel }: ${ url }` );
+		}
+		for ( const path of text.match( /\/wp-json\/mcp\/[\w-]+/g ) ?? [] ) {
+			assert.equal( path, endpoint, rel );
+		}
+	}
+} );
+
+test( 'secrets are collected through each platform\'s secret field', () => {
+	const name = pluginName( config, 'self-hosted' );
+	assert.equal( json( `platforms/claude/${ name }/.claude-plugin/plugin.json` ).userConfig.app_password.sensitive, true );
+	assert.equal( json( `platforms/claude-desktop/${ name }/manifest.json` ).user_config.app_password.sensitive, true );
+	assert.equal( json( `platforms/cursor/${ name }/.cursor-plugin/plugin.json` ).variables.properties.WP_API_PASSWORD.format, 'password' );
+	assert.equal( json( `platforms/gemini-cli/${ name }/gemini-extension.json` ).settings.find( ( s ) => s.envVar === 'WP_API_PASSWORD' ).sensitive, true );
+} );
+
+test( 'every package carries all the skills, with its own connect steps', () => {
+	const roots = new Set( [ ...files.keys() ].filter( ( rel ) => rel.includes( '/skills/connect-store/SKILL.md' ) && rel.startsWith( 'platforms/' ) ).map( ( rel ) => rel.replace( '/connect-store/SKILL.md', '' ) ) );
+	assert.ok( roots.size >= 10 );
+	for ( const root of roots ) {
+		for ( const skill of config.skills ) {
+			assert.ok( files.has( `${ root }/${ skill }/SKILL.md` ), `${ root }/${ skill }` );
+			assert.ok( files.has( `${ root }/${ skill }/references/store-tools.md` ), `${ root }/${ skill }` );
+		}
+		const steps = files.get( `${ root }/connect-store/references/this-platform.md` ).toString();
+		assert.match( steps, /Hosted/ );
+		assert.match( steps, /Self-hosted/ );
+		assert.doesNotMatch( steps, /general one/, `${ root } still has the generic connect steps` );
+	}
+} );
