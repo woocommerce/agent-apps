@@ -135,6 +135,35 @@ const hostedCell = ( config, platform ) => {
 	return config.modes.hosted.limited && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `Read-only for now. ${ text }` : text;
 };
 
+// The two delivery phases, and which blocked platforms belong to neither.
+function phasesSection( config ) {
+	if ( ! config.phases ) {
+		return [];
+	}
+	const platforms = Object.entries( config.platforms );
+	const gains = platforms.filter( ( [ , platform ] ) => platform.phase_2 );
+	const neither = platforms.filter( ( [ , platform ] ) => platform.status === 'blocked' && ! platform.phase_2 );
+	return [
+		'## Phases',
+		'',
+		`**Phase 1, now.** ${ config.phases.one }`,
+		'',
+		`**Phase 2, later.** ${ config.phases.two.summary } It waits on:`,
+		'',
+		...config.phases.two.waits_on.map( ( item ) => `- ${ item }` ),
+		'',
+		'What phase 2 adds:',
+		'',
+		...gains.map( ( [ id, platform ] ) => `- ${ link( platform.name, `#${ id }` ) }: ${ platform.phase_2 }` ),
+		'',
+		...( neither.length
+			? [ `**In neither phase:** ${ neither.map( ( [ id, platform ] ) => link( platform.name, `#${ id }` ) ).join( ', ' ) }. Their blockers are not part of the hosted work above; see each entry.`, '' ]
+			: [] ),
+		'## All platforms',
+		'',
+	];
+}
+
 export function platformsDoc( config, files ) {
 	const out = [
 		'# Platforms',
@@ -159,6 +188,7 @@ export function platformsDoc( config, files ) {
 					'',
 			  ]
 			: [] ),
+		...phasesSection( config ),
 		'| Platform | Status | Hosted | Self-hosted | Package | Connect guide | Submission |',
 		'| --- | --- | --- | --- | --- | --- | --- |',
 	];

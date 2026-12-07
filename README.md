@@ -10,6 +10,8 @@ With the app installed and a store connected, a merchant can ask their assistant
 - **Self-hosted** connections work on every platform that has a package. They are checked end to end in CI.
 - **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
 
+The work is in two phases. Phase 1 is everything above: the merchant gives the store's address once during setup. Phase 2 adds one-click listings in the directories that accept only one server address for all stores, and it waits on the WooCommerce AI hosted service. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
+
 ## For merchants
 
 Open the guide for your assistant in [docs/connect](docs/connect). Each guide walks through installing the app, getting the store ready and checking that the connection works. You do not need to be technical.

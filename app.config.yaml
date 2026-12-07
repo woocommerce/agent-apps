@@ -138,6 +138,25 @@ skills:
   - customers
   - reports
 
+# Delivery phases. Phase 1 is what ships with the servers as they are today.
+# Phase 2 is what a platform gains once the hosted work in `waits_on` is live;
+# a platform says what it gains in its own `phase_2` line. Delete `waits_on`
+# entries as they ship, and the whole key once phase 2 is done.
+phases:
+  one: >-
+    Everything marked Ready, Covered or Guide only. The merchant gives the
+    store's address once, while setting up the app. Self-hosted is complete.
+    Hosted connects and reads, within the limits above. Nothing in this phase
+    waits on another team.
+  two:
+    summary: >-
+      Listings that need more from the WooCommerce AI hosted service than it
+      offers today.
+    waits_on:
+      - One fixed hosted address for all stores (gap 1 in docs/upstream-gaps.md).
+      - One tool per operation, with read and write hints (gap 3).
+      - Tools that change the store, and the full tool set on WooCommerce 11.3 or newer (gaps 10 and 11).
+
 # Research date for every `sources` list below.
 researched: 2026-12-07
 
@@ -152,6 +171,7 @@ platforms:
     vendor: Anthropic
     surfaces: Claude Code, Claude Cowork, claude.ai chat, Claude Desktop
     status: ready
+    phase_2: "One-click Hosted connection in chat, Cowork and Desktop, through the connectors directory listing, in place of a custom connector added by hand."
     generator: claude
     package: platforms/claude
     modes:
@@ -187,6 +207,7 @@ platforms:
     vendor: Anthropic
     surfaces: claude.ai, Claude Desktop, Claude mobile, Cowork, Duet
     status: blocked
+    phase_2: "The listing itself: one address for every store, each operation its own tool. Refund tools still need a policy check."
     modes:
       hosted: Would be a directory connector with a per-store URL pattern.
       self-hosted: Not possible in the directory (OAuth only, and the server domain must be the publisher's).
@@ -319,6 +340,7 @@ platforms:
     vendor: OpenAI
     surfaces: ChatGPT (web, desktop, mobile), Codex CLI, Codex in the ChatGPT desktop app
     status: ready
+    phase_2: "A directory listing with one address, with no need for plugin-template access from OpenAI."
     generator: openai
     package: platforms/openai
     modes:
@@ -430,6 +452,7 @@ platforms:
     vendor: agent-plugins.org
     surfaces: GitHub Copilot CLI and app, VS Code, Kiro, Devin, Perplexity Computer, OpenHands, OpenClaw, Hermes Agent
     status: ready
+    phase_2: "A bundled Hosted connection in the package, in place of an entry added by hand."
     generator: agent-plugins
     package: platforms/agent-plugins
     modes:
@@ -610,6 +633,7 @@ platforms:
     vendor: Model Context Protocol
     surfaces: Official MCP Registry; read by the GitHub MCP Registry, VS Code, Devin and Zed
     status: ready
+    phase_2: "A Hosted entry with no URL variable to fill in."
     generator: mcp-registry
     package: platforms/mcp-registry
     modes:
@@ -635,6 +659,7 @@ platforms:
     vendor: Microsoft
     surfaces: Microsoft 365 Copilot, Copilot Cowork, Copilot Studio
     status: blocked
+    phase_2: "A Hosted package becomes possible: the fixed address goes in the app package."
     modes:
       hosted: Needs one fixed MCP URL for all stores.
       self-hosted: Not possible (no Basic or API-key auth for MCP, no per-user URL).
@@ -660,6 +685,7 @@ platforms:
     vendor: Docker
     surfaces: Docker Desktop MCP Toolkit
     status: blocked
+    phase_2: "A Hosted remote entry becomes possible. Self-hosted stays blocked by the license rule."
     modes:
       hosted: Needs one fixed MCP URL for all stores.
       self-hosted: Would be a containerized local server, which the catalog accepts only under a permissive license.

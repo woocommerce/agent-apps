@@ -51,6 +51,23 @@ test( 'the Hosted limits show in the guides and kits only while they are set', a
 	}
 } );
 
+test( 'the phases section lists what phase 2 adds, and goes away with the key', async () => {
+	const doc = files.get( 'docs/platforms.md' ).toString();
+	assert.match( doc, /## Phases/ );
+	for ( const platform of Object.values( config.platforms ) ) {
+		if ( platform.phase_2 ) {
+			assert.ok( doc.includes( platform.phase_2 ), platform.name );
+		}
+	}
+	assert.match( doc, /In neither phase:\*\* .*Muse.*Instinct/ );
+	const done = structuredClone( config );
+	delete done.phases;
+	for ( const platform of Object.values( done.platforms ) ) {
+		delete platform.phase_2;
+	}
+	assert.doesNotMatch( ( await generateAll( done ) ).get( 'docs/platforms.md' ).toString(), /## Phases|Phase 2/ );
+} );
+
 test( 'no generated file carries a credential, and every launcher is pinned', () => {
 	assert.deepEqual( scanSecrets( files ), [] );
 	for ( const [ rel, content ] of files ) {
