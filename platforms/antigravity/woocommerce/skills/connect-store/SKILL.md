@@ -32,7 +32,7 @@ Ask one question:
 ## 3. Hosted setup
 
 1. In your store's dashboard go to **WooCommerce > Settings > WooCommerce AI**.
-2. Open **Advanced**, then **MCP server**, and turn it on.
+2. Open **Advanced**, then **MCP server**, and turn it on. If the store runs WooCommerce 11.3 or newer, also install and activate the **MCP Adapter** plugin (**Plugins > Add New**); without it the connection answers "not found".
 3. Under **Setup**, copy the URL. It starts with `https://public-api.wordpress.com/`.
 4. Add that URL to this app. `references/this-platform.md` says exactly where; give the merchant those steps.
 5. A WordPress.com page opens asking to approve access. Check that it shows your store, then choose **Approve**.
@@ -59,7 +59,7 @@ Then go to step 5.
 
 Follow `references/store-tools.md` to call the store.
 
-1. **Count products.** Query products with one result per page (`woocommerce/products-query` with `per_page: 1` on a self-hosted store; the product search tool on a hosted store). The number of products is `total_pages`, or the total the tool reports.
+1. **Count products.** Query products with one result per page (`woocommerce/products-query` with `per_page: 1` on a self-hosted store; `woocommerce-ai/products-list` with `per_page: 1` on a hosted store). The number of products is `total_pages`, or the `total` the tool reports. If a hosted store offers no product tool at all, see the last hosted row of the table in step 6; the connection itself is working.
 2. **Get the store name.** Try `woocommerce/store-settings-get`, then `core/get-site-info`. If neither is offered or allowed, use the store address the merchant gave. Do not treat a missing store name as a failed connection.
 
 If the product call succeeds, confirm in one line, for example:
@@ -85,9 +85,10 @@ Match what you got against this table, tell the merchant which step it is, and g
 | "Permission denied" on one thing only | Not a connection problem | That role cannot do that one thing; say so and carry on |
 | `410` and a message about `woocommerce/mcp` | The old address is in use | Replace the URL with the one ending `/wp-json/mcp/mcp-adapter-default-server` |
 | Hosted: sign-in page never opened, or `401` | Hosted step 5 | Start the sign-in again from this app and choose **Approve** while logged in to the WordPress.com account that owns the store |
-| Hosted: `404` | Hosted steps 2 and 3 | Check the MCP server is turned on in **WooCommerce AI > Advanced**, and copy the URL again |
-| Hosted: `403` with `unauthorized`, before any sign-in page appears | Hosted step 3: the URL does not point at a store connected to WordPress.com | Copy the URL again from **WooCommerce AI > Advanced > MCP server > Setup**. If it is correct, the store has lost its WordPress.com connection; reconnect it under **Jetpack** in the dashboard |
-| Hosted: `403` after signing in | The WordPress.com account | Sign in with an account that is an administrator or shop manager of that store |
+| Hosted: `404` with `rest_no_route` | Hosted step 2: the store's MCP server is not running | Check **WooCommerce AI** is active and the MCP server is turned on in **WooCommerce AI > Advanced**. On WooCommerce 11.3 or newer, install and activate the **MCP Adapter** plugin |
+| Hosted: `404` with `invalid_site`, or `403` with `unauthorized` before any sign-in page appears | Hosted step 3: the URL does not point at a store connected to WordPress.com | Copy the URL again from **WooCommerce AI > Advanced > MCP server > Setup**. If it is correct, the store has lost its WordPress.com connection; reconnect it under **Jetpack** in the store's dashboard |
+| Hosted: `403` after signing in ("Token is not scoped to this site" or similar) | The sign-in was for a different store, or the account has no access to this one | Remove the connection, add it again with this store's URL, and approve while logged in to a WordPress.com account that is an administrator or shop manager of the store |
+| Hosted: connected, but no product, order, customer or coupon tools are offered (only sales and stock reports) | The store's WooCommerce version; seen on WooCommerce 11.3 with WooCommerce AI 0.9 | Say the connection works and which reports are available. For product, order, customer and coupon work, offer **Self-hosted** setup (step 4) on the same store |
 | Timeout, "could not connect", or a certificate error | The store cannot be reached from this app | Check the address opens in a browser from another network; a store on a private network or with an expired certificate cannot be connected |
 
 If nothing matches, show the exact error text and say which step you last confirmed as working.

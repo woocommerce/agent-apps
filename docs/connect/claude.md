@@ -38,7 +38,7 @@ The first is for Hosted, the second for Self-hosted.
 ### Hosted
 
 1. In your store's dashboard go to **WooCommerce > Settings > WooCommerce AI**.
-2. Open **Advanced**, then **MCP server**, and turn it on.
+2. Open **Advanced**, then **MCP server**, and turn it on. If your store runs WooCommerce 11.3 or newer, also install and activate the **MCP Adapter** plugin under **Plugins > Add New**.
 3. Under **Setup**, copy the URL. It starts with `https://public-api.wordpress.com/`. This is your **store connection URL**.
 
 ### Self-hosted
@@ -120,7 +120,7 @@ Ask your assistant "Why can't you reach my store?" and it will work out which st
 | What you see | What to do |
 | --- | --- |
 | The assistant says it has no WooCommerce tools | The connection was not saved, or the app needs a restart or a new chat. Repeat step 3. |
-| "Not found" (404) | Hosted: check the MCP server is turned on and copy the URL again. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
+| "Not found" (404) | Hosted: check the MCP server is turned on (and, on WooCommerce 11.3 or newer, that the MCP Adapter plugin is active), then copy the URL again. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
 | "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that owns the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
 | "Permission denied" (403) | The user's role is too low. Set the assistant's user to **Shop manager**. |
 | "Application passwords are not available" | The store needs `https://`, or a security plugin has turned application passwords off. |

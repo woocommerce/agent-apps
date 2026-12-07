@@ -12,6 +12,8 @@ A store is connected in one of two ways. Find out which by looking at the tool n
 | `load-provider`, `execute-tool`, and often more tools with plain names | Hosted (WooCommerce AI through WordPress.com) | 1. The tool IDs are the allowed values of the `tool` argument. 2. `load-provider` with `tool` returns what it does and its input schema. 3. `execute-tool` with `tool` and `params` runs it. Tools listed on their own are called directly. |
 | Neither | Not connected | Use the `connect-store` skill. |
 
+On a hosted store the tool IDs look like `woocommerce-ai/products-list` and `woocommerce-ai/orders-get`, results come back under `result` (rows in `result.data`, the count in `result.total`), and sales and stock reports are tools of their own (`get-store-kpis`, `get-low-stock-report` and others). A hosted store may offer no tool that changes anything; then the connection is read-only, so say that instead of looking for a workaround.
+
 Operations are WordPress abilities with IDs such as `woocommerce/products-query`. The skills name the abilities to look for. Names on the hosted server can differ (for example a search tool instead of a query tool): choose by the description, never guess an ID that is not in the list.
 
 A store only offers what its WooCommerce version and the connected user's role allow. If the operation you need is not in the list, say so plainly, say what the store can do instead, and stop. Do not work around it with another tool that was not meant for the job.
