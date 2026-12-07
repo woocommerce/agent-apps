@@ -1,0 +1,39 @@
+name: Release
+
+# Builds the downloadable packages for a version tag. It publishes files to this repository
+# only; it never submits anything to a marketplace or directory.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:generated
+      - run: pnpm test
+      - run: pnpm pack:all
+      - name: Attach packages to the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Gemini CLI installs an extension from the root of a git ref, so each extension gets a branch of its own.
+      - name: Publish the Gemini CLI extension branches
+        run: |
+          for dir in platforms/gemini-cli/*/; do
+            name="$(basename "$dir")"
+            git subtree split --prefix="platforms/gemini-cli/$name" --branch "gemini-$name"
+            git push --force origin "gemini-$name"
+          done
