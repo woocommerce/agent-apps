@@ -89,7 +89,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Without the two secrets only the checks that need no store run, and the rest is reported as NOT RUN.
+      # The token lasts an hour and cannot renew itself (see e2e/README.md), so CI has the URL only:
+      # it runs the signed-out checks and reports the signed-in ones as NOT RUN.
       - name: Sign-in discovery, then the store checks when a staging store is configured
         run: pnpm e2e:hosted
         env:
