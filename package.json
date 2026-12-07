@@ -2,7 +2,7 @@
   "name": "@woocommerce/agent-apps",
   "version": "0.1.0",
   "private": true,
-  "description": "Official WooCommerce apps for AI agent platforms, generated from one manifest.",
+  "description": "WooCommerce apps for AI agent platforms, generated from one manifest.",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "engines": {
