@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Workflow actions are pinned to commit hashes; this keeps the hashes current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # Build and test tooling only. Nothing from node_modules ships in a package.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-dependencies:
+        patterns: ['*']

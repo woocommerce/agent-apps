@@ -31,7 +31,7 @@ jobs:
         run: pnpm test
       - name: Install validators
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/
       # Vendor installers, as documented by xAI, Google and Meta. Only Grok Build's takes a
       # version; the other two install their current release. This job has no secrets.
