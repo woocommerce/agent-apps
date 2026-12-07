@@ -41,9 +41,9 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 			errors.push( `modes.${ mode } is required` );
 		}
 	}
-	const blocked = config.modes?.hosted?.blocked;
-	if ( blocked !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof blocked?.[ key ] === 'string' && blocked[ key ].trim() ) ) {
-		errors.push( 'modes.hosted.blocked needs since, reason and merchant as text; delete the key to lift the block' );
+	const limited = config.modes?.hosted?.limited;
+	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
+		errors.push( 'modes.hosted.limited needs since, reason and merchant as text; delete the key when Hosted has caught up' );
 	}
 	const proxy = config.modes?.[ 'self-hosted' ]?.server?.proxy;
 	if ( ! /^\d+\.\d+\.\d+$/.test( proxy?.version ?? '' ) ) {

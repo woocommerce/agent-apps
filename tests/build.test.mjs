@@ -38,16 +38,16 @@ test( 'docs/platforms.md lists every target with its status', () => {
 	}
 } );
 
-test( 'the Hosted block shows in the guides and kits only while it is set', async () => {
-	const blocked = structuredClone( config );
-	blocked.modes.hosted.blocked = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.' };
+test( 'the Hosted limits show in the guides and kits only while they are set', async () => {
+	const limited = structuredClone( config );
+	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.' };
 	const lifted = structuredClone( config );
-	delete lifted.modes.hosted.blocked;
-	const on = await generateAll( blocked );
+	delete lifted.modes.hosted.limited;
+	const on = await generateAll( limited );
 	const off = await generateAll( lifted );
 	for ( const rel of [ 'docs/platforms.md', 'docs/connect/cursor.md', 'docs/submission/cursor.md' ] ) {
-		assert.match( on.get( rel ).toString(), /BLOCKED since 2026-01-01|is on hold/, rel );
-		assert.doesNotMatch( off.get( rel ).toString(), /BLOCKED since|is on hold|BLOCKED for now/, rel );
+		assert.match( on.get( rel ).toString(), /limited since 2026-01-01|has limits today/, rel );
+		assert.doesNotMatch( off.get( rel ).toString(), /limited since|has limits today|Read-only for now/, rel );
 	}
 } );
 

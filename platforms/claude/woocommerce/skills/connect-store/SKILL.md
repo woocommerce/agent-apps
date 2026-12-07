@@ -26,7 +26,7 @@ Ask one question:
 
 > Is your store connected to WordPress.com? If you see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard, it is. If you don't see it, or you're not sure, we'll use the other way, which works with any store.
 
-- They see **WooCommerce AI** in settings: **Hosted** is possible, but it is on hold for now. Today it can only read, and on WooCommerce 11.3 or newer it only offers sales and stock reports. Say so in one sentence and recommend **Self-hosted**, step 4. Use **Hosted**, step 3, only if the merchant still wants it after hearing that.
+- They see **WooCommerce AI** in settings: **Hosted**, step 3. Before you start, say in one sentence what it can do today: it only reads, and on WooCommerce 11.3 or newer it only shows sales and stock reports. If the merchant wants to change things, or to look up products and orders on a newer WooCommerce, use **Self-hosted**, step 4, instead.
 - They don't, or they prefer not to use WordPress.com: **Self-hosted**, step 4.
 
 ## 3. Hosted setup

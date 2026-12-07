@@ -71,8 +71,8 @@ export function connectGuide( config, id ) {
 		`| **${ hosted.label }** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |`,
 		`| **${ selfHosted.label }** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |`,
 		'',
-		hosted.blocked
-			? `**${ hosted.label } is on hold.** ${ hosted.blocked.merchant } The ${ hosted.label } steps below are kept for when that changes.`
+		hosted.limited
+			? `**${ hosted.label } has limits today.** ${ hosted.limited.merchant }`
 			: 'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
@@ -129,10 +129,10 @@ export function connectGuide( config, id ) {
  * @param {Map<string, Buffer|string>} files  Everything the generators produced.
  * @return {string} Markdown.
  */
-// While Hosted is blocked, say so in every cell that would otherwise promise it.
+// While Hosted is limited, say so in every cell that offers it.
 const hostedCell = ( config, platform ) => {
 	const text = cell( platform.modes.hosted );
-	return config.modes.hosted.blocked && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `BLOCKED for now. When lifted: ${ text }` : text;
+	return config.modes.hosted.limited && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `Read-only for now. ${ text }` : text;
 };
 
 export function platformsDoc( config, files ) {
@@ -153,9 +153,9 @@ export function platformsDoc( config, files ) {
 		`- **${ config.modes.hosted.label }.** ${ config.modes.hosted.summary }`,
 		`- **${ config.modes[ 'self-hosted' ].label }.** ${ config.modes[ 'self-hosted' ].summary }`,
 		'',
-		...( config.modes.hosted.blocked
+		...( config.modes.hosted.limited
 			? [
-					`**${ config.modes.hosted.label } mode is BLOCKED since ${ config.modes.hosted.blocked.since }.** ${ config.modes.hosted.blocked.reason } The packages still carry their ${ config.modes.hosted.label } configuration and it still passes the validators, but do not submit or advertise ${ config.modes.hosted.label } until this is lifted. The ${ config.modes.hosted.label } column below says what each platform will offer then.`,
+					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Merchants can connect with ${ config.modes.hosted.label } and read. Any listing that mentions ${ config.modes.hosted.label } has to say it is read-only for now.`,
 					'',
 			  ]
 			: [] ),
@@ -229,8 +229,8 @@ export function submissionKit( config, id, files ) {
 		`- **Validate first:** \`pnpm validate\` (runs: ${ platform.validator })`,
 		`- **Connect guide to link from the listing:** ${ app.repository }/blob/trunk/docs/connect/${ id }.md`,
 	];
-	if ( config.modes.hosted.blocked ) {
-		out.push( `- **${ config.modes.hosted.label } is BLOCKED since ${ config.modes.hosted.blocked.since }:** do not submit or advertise ${ config.modes.hosted.label } until it is lifted. Remove the ${ config.modes.hosted.label } claims from the listing copy below when you submit, and do not submit at all where ${ config.modes.hosted.label } is the only mode. See docs/platforms.md.` );
+	if ( config.modes.hosted.limited ) {
+		out.push( `- **${ config.modes.hosted.label } is limited since ${ config.modes.hosted.limited.since }:** it connects and reads, but changes nothing, and on WooCommerce 11.3 or newer it only shows reports. Say so in the listing wherever ${ config.modes.hosted.label } is mentioned. See docs/platforms.md.` );
 	}
 	if ( covered.length ) {
 		out.push( `- **Also covers:** ${ covered.map( ( [ , p ] ) => p.name ).join( ', ' ) }` );
