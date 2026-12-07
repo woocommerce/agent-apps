@@ -48,3 +48,12 @@ test( 'every target the goal names is listed with a status and both modes', () =
 		assert.ok( platforms[ id ].modes.hosted && platforms[ id ].modes[ 'self-hosted' ] );
 	}
 } );
+
+test( 'listing copy is held to the wording the stores accept', () => {
+	assert.throws( () => loadEdited( ( config ) => ( config.app.tagline = 'The official WooCommerce app.' ) ), /app\.tagline must not contain "official"/ );
+	assert.throws( () => loadEdited( ( config ) => ( config.app.description = 'A WooCommerce MCP server.' ) ), /"MCP"/ );
+	assert.throws( () => loadEdited( ( config ) => ( config.app.longDescription = 'Run your store from ChatGPT.' ) ), /name of an assistant/ );
+	assert.throws( () => loadEdited( ( config ) => ( config.app.shortDescription = 'The best store manager' ) ), /superlative/ );
+	assert.throws( () => loadEdited( ( config ) => ( config.app.starterPrompts[ 0 ] = 'x'.repeat( 129 ) ) ), /starterPrompts\[0\] must be 128 characters/ );
+	assert.throws( () => loadEdited( ( config ) => ( config.app.displayName = 'x'.repeat( 31 ) ) ), /displayName must be 30 characters/ );
+} );

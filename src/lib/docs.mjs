@@ -302,6 +302,7 @@ export function submissionKit( config, id, files ) {
 		`- [ ] Icon, 512x512 PNG: \`${ app.icon.png }\``,
 		`- [ ] Brand color: \`${ app.brandColor }\``,
 		'- [ ] Brand team has approved the icon and the name for this listing',
+		'- [ ] Listing copy follows [docs/brand.md](../brand.md) (`pnpm build:all` checks the wording and lengths)',
 		'- [ ] Screenshots or a demo recording, if the form asks for them (none are stored here)',
 		'- [ ] Website, support, privacy and terms URLs confirmed with Legal and Marketing',
 		'',

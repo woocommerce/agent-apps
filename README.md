@@ -40,6 +40,8 @@ Assistants that can only start a local server reach a self-hosted store through 
 
 [docs/platforms.md](docs/platforms.md) lists every target with its status, what each mode looks like there, its limits, where to submit, and the official documentation the entry was built from.
 
+[docs/brand.md](docs/brand.md) has the name, icon and colour every listing uses, and the wording rules the build enforces on listing copy.
+
 | Status | Platforms |
 | --- | --- |
 | Package generated here | Claude (Code, Cowork, chat), Claude Desktop extension, Cursor and Grok Bot, Grok Build terminal, ChatGPT and Codex, Gemini CLI, Antigravity, Agent Plugins, Muse Code, MCP Registry, Agent Skills installers |

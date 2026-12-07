@@ -6,6 +6,42 @@ import YAML from 'yaml';
 export const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
 
 const STATUSES = [ 'ready', 'covered', 'guide', 'blocked' ];
+
+// Listing copy has to pass every store's review, so it is held to the tightest limit of each field.
+const COPY_LIMITS = { displayName: 30, tagline: 200, shortDescription: 30, registryDescription: 100, description: 2000, longDescription: 2000 };
+const PROMPT_LIMIT = 128;
+// Words the stores reject in listing copy: claims of status, protocol jargon, assistant names, superlatives and pricing.
+const COPY_BANNED = [
+	[ /\bofficial(ly)?\b/i, '"official"' ],
+	[ /\bMCP\b/i, '"MCP"' ],
+	[ /\b(claude|anthropic|chatgpt|openai|codex|cursor|gemini|copilot|grok)\b/i, 'the name of an assistant or its maker' ],
+	[ /\b(best|fastest|leading|most powerful|number one)\b|#1/i, 'a superlative' ],
+	[ /\b(free|discount|cheap(er|est)?)\b|\d\s?% off/i, 'pricing or a promotion' ],
+];
+
+/**
+ * Check the listing copy against the limits and wording rules the stores share.
+ *
+ * @param {object} app The `app` block of the manifest.
+ * @return {string[]} One message per problem.
+ */
+export function checkListingCopy( app = {} ) {
+	const errors = [];
+	const fields = Object.keys( COPY_LIMITS ).map( ( key ) => [ `app.${ key }`, app[ key ] ?? '', COPY_LIMITS[ key ] ] );
+	( app.starterPrompts ?? [] ).forEach( ( prompt, index ) => fields.push( [ `app.starterPrompts[${ index }]`, prompt, PROMPT_LIMIT ] ) );
+	for ( const [ name, text, limit ] of fields ) {
+		if ( text.length > limit ) {
+			errors.push( `${ name } must be ${ limit } characters or fewer` );
+		}
+		for ( const [ pattern, what ] of COPY_BANNED ) {
+			if ( pattern.test( text ) ) {
+				errors.push( `${ name } must not contain ${ what }; see docs/brand.md` );
+			}
+		}
+	}
+	return errors;
+}
+
 const PLATFORM_KEYS = [ 'name', 'vendor', 'surfaces', 'status', 'modes', 'format', 'auth', 'limits', 'validator', 'submission', 'sources', 'unverified', 'blockers' ];
 
 /**
@@ -27,12 +63,7 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 	if ( ! /^\d+\.\d+\.\d+$/.test( config.app?.version ?? '' ) ) {
 		errors.push( 'app.version must be a plain semver (1.2.3)' );
 	}
-	if ( ( config.app?.shortDescription ?? '' ).length > 30 ) {
-		errors.push( 'app.shortDescription must be 30 characters or fewer' );
-	}
-	if ( ( config.app?.registryDescription ?? '' ).length > 100 ) {
-		errors.push( 'app.registryDescription must be 100 characters or fewer' );
-	}
+	errors.push( ...checkListingCopy( config.app ) );
 	if ( ( config.app?.starterPrompts ?? [] ).length > 3 ) {
 		errors.push( 'app.starterPrompts allows at most 3 entries' );
 	}
