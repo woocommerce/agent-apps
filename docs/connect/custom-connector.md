@@ -17,6 +17,8 @@ Your assistant can only read your store until you ask it to change something, an
 
 ## Step 1. Add WooCommerce to Assistants with custom MCP connectors only
 
+If adding it asks for your store's details, do Step 2 first and come back: Step 2 is where you get them.
+
 These assistants have no app to install. You add your store on the assistant's own "connectors" or "integrations" screen.
 
 ## Step 2. Get your store ready
@@ -76,7 +78,7 @@ The header value is the word `Basic`, a space, and then your username and applic
 
 The value to enter is `Basic ` followed by what that prints.
 
-Grok, the Gemini app, Notion, Manus and Lovable only document sign-in, so use Hosted there.
+Grok, the Gemini app, Notion, Manus and Lovable only document sign-in, so only Hosted works there, and for now that means reading only (see the note at the top).
 
 These assistants do not load the WooCommerce skills. They can still use the store, but without the step-by-step guidance and the confirm-before-writing habits the skills add, so check each change they propose with extra care.
 
@@ -89,6 +91,8 @@ Start a new chat and ask:
 Your assistant checks the connection by reading your store's name and counting your products. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
+
+It may show your store's address instead of its name.
 
 It only reads at this point. Nothing in your store is changed.
 

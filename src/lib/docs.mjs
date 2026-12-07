@@ -77,6 +77,8 @@ export function connectGuide( config, id ) {
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
+		'If adding it asks for your store\'s details, do Step 2 first and come back: Step 2 is where you get them.',
+		'',
 		parts.install,
 		'',
 		'## Step 2. Get your store ready',
@@ -227,6 +229,9 @@ export function submissionKit( config, id, files ) {
 		`- **Validate first:** \`pnpm validate\` (runs: ${ platform.validator })`,
 		`- **Connect guide to link from the listing:** ${ app.repository }/blob/trunk/docs/connect/${ id }.md`,
 	];
+	if ( config.modes.hosted.blocked ) {
+		out.push( `- **${ config.modes.hosted.label } is BLOCKED since ${ config.modes.hosted.blocked.since }:** do not submit or advertise ${ config.modes.hosted.label } until it is lifted. Remove the ${ config.modes.hosted.label } claims from the listing copy below when you submit, and do not submit at all where ${ config.modes.hosted.label } is the only mode. See docs/platforms.md.` );
+	}
 	if ( covered.length ) {
 		out.push( `- **Also covers:** ${ covered.map( ( [ , p ] ) => p.name ).join( ', ' ) }` );
 	}

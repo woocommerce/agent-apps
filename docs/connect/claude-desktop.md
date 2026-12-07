@@ -17,6 +17,8 @@ Your assistant can only read your store until you ask it to change something, an
 
 ## Step 1. Add WooCommerce to Claude Desktop extension
 
+If adding it asks for your store's details, do Step 2 first and come back: Step 2 is where you get them.
+
 1. Download `woocommerce-self-hosted.mcpb` from the latest release at https://github.com/woocommerce/agent-apps/releases.
 2. In Claude Desktop open **Settings > Extensions > Advanced settings > Install Extension…** and choose the file. Double-clicking the file also works.
 
@@ -71,6 +73,8 @@ Start a new chat and ask:
 Your assistant checks the connection by reading your store's name and counting your products. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
+
+It may show your store's address instead of its name.
 
 It only reads at this point. Nothing in your store is changed.
 

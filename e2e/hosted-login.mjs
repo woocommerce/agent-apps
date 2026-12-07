@@ -3,11 +3,12 @@
 // Usage: node e2e/hosted-login.mjs <store connection URL> <token file>
 import http from 'node:http';
 import crypto from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { chmodSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 const AS = 'https://public-api.wordpress.com/oauth2-1';
 const resource = process.argv[ 2 ];
 const out = process.argv[ 3 ];
+if ( ! /^https:\/\//.test( resource ?? '' ) || ! out ) { console.error( 'Usage: node e2e/hosted-login.mjs <store connection URL> <token file>' ); process.exit( 2 ); }
 const port = 8765;
 const redirect = `http://127.0.0.1:${ port }/callback`;
 const reg = await ( await fetch( `${ AS }/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { client_name: 'WooCommerce agent apps e2e', redirect_uris: [ redirect ], grant_types: [ 'authorization_code', 'refresh_token' ], response_types: [ 'code' ], token_endpoint_auth_method: 'none' } ) } ) ).json();
@@ -24,6 +25,8 @@ const server = http.createServer( async ( req, res ) => {
 	res.end( tok.access_token ? 'Approved. You can close this tab.' : 'Token exchange failed.' );
 	if ( ! tok.access_token ) { console.error( 'token failed', JSON.stringify( tok ).slice( 0, 300 ) ); process.exit( 1 ); }
 	writeFileSync( out, tok.access_token, { mode: 0o600 } );
+	// The mode above only applies to a new file; an existing one keeps its old permissions.
+	chmodSync( out, 0o600 );
 	console.log( 'token saved' );
 	process.exit( 0 );
 } ).listen( port, '127.0.0.1', () => { console.log( 'waiting for approval in the browser' ); spawn( 'open', [ url ], { stdio: 'ignore' } ); } );

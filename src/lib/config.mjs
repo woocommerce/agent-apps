@@ -41,6 +41,10 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 			errors.push( `modes.${ mode } is required` );
 		}
 	}
+	const blocked = config.modes?.hosted?.blocked;
+	if ( blocked !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof blocked?.[ key ] === 'string' && blocked[ key ].trim() ) ) {
+		errors.push( 'modes.hosted.blocked needs since, reason and merchant as text; delete the key to lift the block' );
+	}
 	const proxy = config.modes?.[ 'self-hosted' ]?.server?.proxy;
 	if ( ! /^\d+\.\d+\.\d+$/.test( proxy?.version ?? '' ) ) {
 		errors.push( 'modes.self-hosted.server.proxy.version must be pinned to an exact version' );

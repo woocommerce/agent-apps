@@ -22,6 +22,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: The tag must match app.version
+        run: |
+          version="$(node -e "import('./src/lib/config.mjs').then((m)=>console.log(m.loadConfig().app.version))")"
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match app.version $version"; exit 1; }
       - run: pnpm check:generated
       - run: pnpm test
       - run: pnpm pack:all

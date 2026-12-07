@@ -1,10 +1,10 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 15:40
+Last updated: 2026-12-07 18:10
 
-Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
+Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. Gaps 10 and 11 have been filed; the rest have not.
 
-Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP Adapter 0.7.2 and `@automattic/mcp-wordpress-remote` 0.5.6.
+Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building and testing against WooCommerce 11.3.1, MCP Adapter 0.7.2 and `@automattic/mcp-wordpress-remote` 0.5.6.
 
 ## 1. Hosted: one fixed MCP address for all stores
 

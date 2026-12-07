@@ -11,6 +11,7 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `platforms/mcp-registry/server.json`
 - **Validate first:** `pnpm validate` (runs: mcp-publisher validate <file>)
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/mcp-registry.md
+- **Hosted is BLOCKED since 2026-12-07:** do not submit or advertise Hosted until it is lifted. Remove the Hosted claims from the listing copy below when you submit, and do not submit at all where Hosted is the only mode. See docs/platforms.md.
 
 ## Listing copy
 
