@@ -1,0 +1,159 @@
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+import { call } from './mcp.mjs';
+
+/**
+ * How to run a store operation on each kind of server (see src/shared/references/store-tools.md).
+ */
+const dialects = {
+	'self-hosted': {
+		async operations( client ) {
+			const { data } = await call( client, 'mcp-adapter-discover-abilities' );
+			return ( data.abilities ?? [] ).map( ( ability ) => ability.name );
+		},
+		async schema( client, name ) {
+			const { ok, data, text } = await call( client, 'mcp-adapter-get-ability-info', { ability_name: name } );
+			if ( ! ok ) {
+				throw new Error( `No schema for ${ name }: ${ text }` );
+			}
+			return data.input_schema;
+		},
+		run: ( client, name, parameters ) => call( client, 'mcp-adapter-execute-ability', { ability_name: name, parameters } ),
+	},
+	hosted: {
+		async operations( client ) {
+			const { tools } = await client.listTools();
+			const direct = tools.map( ( tool ) => tool.name );
+			const loader = tools.find( ( tool ) => tool.name.endsWith( 'load-provider' ) );
+			return [ ...direct, ...( loader?.inputSchema?.properties?.tool?.enum ?? [] ) ];
+		},
+		async schema( client, name ) {
+			const { tools } = await client.listTools();
+			const direct = tools.find( ( tool ) => tool.name === name );
+			if ( direct ) {
+				return direct.inputSchema;
+			}
+			const { ok, data, text } = await call( client, 'load-provider', { tool: name } );
+			if ( ! ok ) {
+				throw new Error( `No schema for ${ name }: ${ text }` );
+			}
+			return data.inputSchema ?? data.input_schema ?? data.schema;
+		},
+		async run( client, name, params ) {
+			const { tools } = await client.listTools();
+			return tools.some( ( tool ) => tool.name === name ) ? call( client, name, params ) : call( client, 'execute-tool', { tool: name, params } );
+		},
+	},
+};
+
+const pick = ( names, patterns ) => {
+	for ( const pattern of patterns ) {
+		const found = names.find( ( name ) => pattern.test( name ) );
+		if ( found ) {
+			return found;
+		}
+	}
+	return null;
+};
+
+const rows = ( data, key ) => {
+	const body = data?.data ?? data ?? {};
+	return Array.isArray( body ) ? body : body[ key ] ?? body.items ?? body.results ?? [];
+};
+
+/**
+ * The read-only checks every connection must pass, plus a write that is prepared but never sent.
+ *
+ * @param {object} client MCP client.
+ * @param {string} mode   'hosted' or 'self-hosted'.
+ * @return {Promise<object>} What was observed, for the report.
+ */
+export async function runScenario( client, mode ) {
+	const dialect = dialects[ mode ];
+	const operations = await dialect.operations( client );
+	const report = { operations: operations.length };
+
+	// 1. Verify, as the connect-store skill does: product count from a one-row query, then the store name.
+	const productsOp = pick( operations, [ /products-query$/, /products-list$/, /search-products$/ ] );
+	if ( ! productsOp ) {
+		throw new Error( `No product read operation among: ${ operations.join( ', ' ) }` );
+	}
+	await dialect.schema( client, productsOp );
+	const count = await dialect.run( client, productsOp, { per_page: 1 } );
+	if ( ! count.ok ) {
+		throw new Error( `Verify failed on ${ productsOp }: ${ count.text }` );
+	}
+	const totals = count.data?.data ?? count.data ?? {};
+	report.productCount = totals.total ?? totals.total_pages ?? rows( count.data, 'products' ).length;
+	report.storeName = null;
+	for ( const nameOp of [ pick( operations, [ /store-settings-get$/ ] ), pick( operations, [ /get-site-info$/ ] ) ].filter( Boolean ) ) {
+		const info = await dialect.run( client, nameOp, {} );
+		const name = info.data?.data?.name ?? info.data?.name ?? info.data?.data?.store_name;
+		if ( info.ok && name ) {
+			report.storeName = name;
+			break;
+		}
+	}
+
+	// 2. List products.
+	const list = await dialect.run( client, productsOp, { per_page: 5 } );
+	const products = rows( list.data, 'products' );
+	if ( ! list.ok || ! products.length ) {
+		throw new Error( `Listing products returned nothing: ${ list.text.slice( 0, 300 ) }` );
+	}
+	report.listedProducts = products.length;
+
+	// 3. Read an order.
+	const ordersOp = pick( operations, [ /orders-query$/, /orders-list$/, /orders?-get$/ ] );
+	if ( ! ordersOp ) {
+		throw new Error( `No order read operation among: ${ operations.join( ', ' ) }` );
+	}
+	await dialect.schema( client, ordersOp );
+	const orders = await dialect.run( client, ordersOp, { per_page: 1 } );
+	const order = rows( orders.data, 'orders' )[ 0 ];
+	if ( ! orders.ok || ! order?.id || ! order.status ) {
+		throw new Error( `Reading an order failed: ${ orders.text.slice( 0, 300 ) }` );
+	}
+	report.order = { id: order.id, status: order.status };
+
+	// 4. Dry-run a write: read first, build the change, check it against the live schema, send nothing.
+	const writeOp = pick( operations, [ /product-update$/, /products-update$/ ] );
+	if ( ! writeOp ) {
+		report.dryRun = 'skipped: this connection offers no product update operation';
+		return report;
+	}
+	const schema = await dialect.schema( client, writeOp );
+	const target = products[ 0 ];
+	const payload = { id: target.id, name: `${ target.name } (dry run)` };
+	const ajv = new Ajv( { strict: false, allErrors: true } );
+	addFormats( ajv );
+	const validate = ajv.compile( schema );
+	if ( ! validate( payload ) ) {
+		throw new Error( `The prepared change does not match the store's schema for ${ writeOp }: ${ JSON.stringify( validate.errors ) }` );
+	}
+	const after = await dialect.run( client, productsOp, { per_page: 5 } );
+	const unchanged = rows( after.data, 'products' ).find( ( product ) => product.id === target.id );
+	if ( unchanged?.name !== target.name ) {
+		throw new Error( 'The product changed during a dry run' );
+	}
+	report.dryRun = { operation: writeOp, product: target.id, before: target.name, proposed: payload.name, sent: false };
+	return report;
+}
+
+/**
+ * Run the verify call only, and say whether the store allowed it.
+ *
+ * @param {object} client MCP client.
+ * @param {string} mode   'hosted' or 'self-hosted'.
+ * @return {Promise<{ok: boolean, text: string}>} Outcome of the one-row product query.
+ */
+export async function verifyOnly( client, mode ) {
+	const dialect = dialects[ mode ];
+	const operations = await dialect.operations( client );
+	const productsOp = pick( operations, [ /products-query$/, /products-list$/, /search-products$/ ] );
+	if ( ! productsOp ) {
+		return { ok: false, text: 'no product read operation is offered' };
+	}
+	const { ok, text } = await dialect.run( client, productsOp, { per_page: 1 } );
+	return { ok, text };
+}
