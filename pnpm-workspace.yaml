@@ -1,0 +1,6 @@
+packages:
+  - .
+# wp-env needs the native file-locking build; every other dependency build script stays blocked.
+strictDepBuilds: true
+allowBuilds:
+  fs-ext-extra-prebuilt: true

@@ -1,0 +1,34 @@
+{
+  "name": "@woocommerce/agent-apps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official WooCommerce apps for AI agent platforms, generated from one manifest.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:all": "node src/build.mjs",
+    "check:generated": "node src/build.mjs --check",
+    "validate": "node src/validate.mjs",
+    "test": "node --test tests/",
+    "pack:all": "node src/pack.mjs all",
+    "pack:mcpb": "node src/pack.mjs mcpb",
+    "pack:zips": "node src/pack.mjs zips",
+    "e2e:store:start": "wp-env start --config=e2e/store/.wp-env.json",
+    "e2e:store:stop": "wp-env stop --config=e2e/store/.wp-env.json",
+    "e2e:self-hosted": "node e2e/run.mjs --mode=self-hosted",
+    "e2e:hosted": "node e2e/run.mjs --mode=hosted",
+    "e2e": "node e2e/run.mjs",
+    "e2e:agent": "node e2e/agent.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@wordpress/env": "^12.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "pnpm@12.22.0"
+}
