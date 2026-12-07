@@ -143,7 +143,7 @@ async function hosted() {
 		return;
 	}
 	if ( ! pattern.test( url ) ) {
-		record( mode, 'E2E_HOSTED_MCP_URL has the documented shape', 'FAIL', url );
+		record( mode, 'E2E_HOSTED_MCP_URL has the documented shape', 'FAIL', 'The value does not match the documented store connection URL. It is not printed here because it is a secret in CI.' );
 		return;
 	}
 	// Signed out: the store must send the client to sign in. This needs the URL only.

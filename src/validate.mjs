@@ -20,6 +20,7 @@ const args = process.argv.slice( 2 );
 const required = ( args.find( ( arg ) => arg.startsWith( '--require=' ) )?.slice( 10 ) ?? process.env.VALIDATE_REQUIRE ?? '' ).split( ',' ).filter( Boolean );
 const only = args.find( ( arg ) => arg.startsWith( '--only=' ) )?.slice( 7 );
 const results = [];
+const TOOLS = [ 'claude', 'mcpb', 'gemini', 'mcp-publisher', 'skills-ref', 'grok', 'agy', 'muse' ];
 
 const readJson = ( rel ) => JSON.parse( readFileSync( path.join( ROOT, rel ), 'utf8' ) );
 const has = ( tool ) => spawnSync( 'which', [ process.env[ `TOOL_${ tool.toUpperCase().replace( /-/g, '_' ) }` ] ?? tool ], { encoding: 'utf8' } ).status === 0;
@@ -159,6 +160,13 @@ for ( const root of skillRoots ) {
 }
 record( 'all', 'every package launcher is pinned to an exact version', launcherProblems );
 record( 'all', `packaged skills follow the Agent Skills specification (${ skillRoots.size } packages)`, skillProblems );
+
+// A typo in --only or --require must not turn into a run that checks nothing.
+const unknown = [ ...required.filter( ( tool ) => ! TOOLS.includes( tool ) ).map( ( tool ) => `--require=${ tool }` ), ...( only && config.platforms[ only ]?.status !== 'ready' ? [ `--only=${ only }` ] : [] ) ];
+if ( unknown.length ) {
+	console.error( `Unknown ${ unknown.join( ', ' ) }. Tools: ${ TOOLS.join( ', ' ) }. Platforms: ${ Object.keys( platformChecks ).join( ', ' ) }.` );
+	process.exit( 2 );
+}
 
 for ( const [ id, platform ] of Object.entries( config.platforms ) ) {
 	if ( platform.status !== 'ready' || ( only && only !== id ) ) {
