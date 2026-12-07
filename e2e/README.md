@@ -33,7 +33,7 @@ To run against another store, set `E2E_STORE_URL`. The onboarding part needs WP-
 
 ## Hosted
 
-Hosted is read-only for now (see `docs/platforms.md`): it has no write tools, so the write check is skipped, and on WooCommerce 11.3 or newer it has no product or order tools, so the signed-in checks pass only on a store running an older WooCommerce.
+Hosted is read-only for now (see `docs/platforms.md`): it has no write tools, so the write check is skipped. The signed-in checks need a store whose hosted server offers a product tool and an order tool; Not every WooCommerce and WooCommerce AI version does (gap 10 in `docs/upstream-gaps.md`). Where the product tool is a search tool, the run searches for `a`; set `E2E_PRODUCT_SEARCH` to a term that matches products on your store.
 
 ```sh
 E2E_HOSTED_MCP_URL="https://public-api.wordpress.com/wpcom/v2/sites/<site>/woocommerce-ai-mcp/v1" \
