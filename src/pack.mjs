@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig, pluginName } from './lib/config.mjs';
 
@@ -61,7 +61,7 @@ export function pack( what = 'all' ) {
 	}
 }
 
-if ( process.argv[ 1 ] && path.resolve( process.argv[ 1 ] ) === path.join( ROOT, 'src', 'pack.mjs' ) ) {
+if ( process.argv[ 1 ] && realpathSync( process.argv[ 1 ] ) === realpathSync( path.join( ROOT, 'src', 'pack.mjs' ) ) ) {
 	try {
 		pack( process.argv[ 2 ] ?? 'all' );
 	} catch ( error ) {

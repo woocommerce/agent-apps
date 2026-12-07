@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig } from './lib/config.mjs';
 import { syncTree } from './lib/files.mjs';
@@ -76,7 +76,7 @@ export async function build( check = false ) {
 	return { diffs, count: files.size };
 }
 
-if ( process.argv[ 1 ] && path.resolve( process.argv[ 1 ] ) === path.join( ROOT, 'src', 'build.mjs' ) ) {
+if ( process.argv[ 1 ] && realpathSync( process.argv[ 1 ] ) === realpathSync( path.join( ROOT, 'src', 'build.mjs' ) ) ) {
 	const check = process.argv.includes( '--check' );
 	try {
 		const { diffs, count } = await build( check );
