@@ -1,0 +1,11 @@
+{
+  "core": null,
+  "phpVersion": "8.2",
+  "port": 8891,
+  "testsPort": 8892,
+  "plugins": [ "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip" ],
+  "config": {
+    "WP_ENVIRONMENT_TYPE": "local",
+    "WP_DEBUG": false
+  }
+}

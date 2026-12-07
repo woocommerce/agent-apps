@@ -1,0 +1,57 @@
+# End-to-end checks
+
+`pnpm e2e` runs the same four checks in each mode, against a real store, through the same connection settings each generated package ships:
+
+1. **Onboarding from zero.** The connect-store skill's steps, in order, with a check after each that a merchant who stopped there gets pointed at the right step.
+2. **List products.**
+3. **Read an order.**
+4. **Dry-run a write.** Read a product, prepare a change, check it against the store's live input schema, send nothing, and confirm nothing changed.
+
+Nothing here writes to a store through the assistant's connection.
+
+## Self-hosted
+
+```sh
+pnpm e2e:store:start   # WordPress + WooCommerce in Docker, http://localhost:8891
+pnpm e2e:self-hosted
+```
+
+The run first puts the store back to zero (Plain permalinks, no MCP Adapter plugin, no assistant user), then performs each merchant step with WP-CLI and probes the store in between:
+
+| State of the store | What the store answers | Step the skill names |
+| --- | --- | --- |
+| Plain permalinks | `404`, not JSON | Permalinks |
+| MCP Adapter not installed | `404 rest_no_route` | Install the plugin |
+| No credentials | `401` | User and application password |
+| Wrong application password | `401 incorrect_password` | User and application password |
+| User with too low a role | Connects; calls say "Permission denied" | Role |
+| Everything done | `200` | Connected |
+
+It then connects once per package, with the placeholders in that package's own MCP settings filled in as the platform would fill them, and runs checks 2 to 4.
+
+To run against another store, set `E2E_STORE_URL`. The onboarding part needs WP-CLI access through wp-env, so it only works with the local store.
+
+## Hosted
+
+```sh
+E2E_HOSTED_MCP_URL="https://public-api.wordpress.com/wpcom/v2/sites/<site>/woocommerce-ai-mcp/v1" \
+E2E_HOSTED_TOKEN="<OAuth access token for that site>" \
+pnpm e2e:hosted
+```
+
+Without those two variables the run still checks what needs no store (sign-in discovery, the shape of every hosted package's URL) and reports the rest as `NOT RUN`. Add `-- --require-hosted` to fail instead.
+
+The staging store needs WooCommerce AI with its MCP server turned on, at least one product and one order. The token is what an assistant platform holds after the merchant approves the WordPress.com screen; get one by completing that sign-in with any MCP client and copying the access token it stored. Keep both values in your shell or in CI secrets (`E2E_HOSTED_MCP_URL`, `E2E_HOSTED_TOKEN`). Never commit them.
+
+The browser approval itself cannot be automated here. The run checks everything on either side of it: that a signed-out client is told where to sign in, and that a signed-in client can verify, list, read and prepare a write.
+
+Results are written to `e2e/.results/results.json`.
+
+## With a real agent (optional)
+
+```sh
+pnpm e2e:self-hosted   # leaves the staging store onboarded
+pnpm e2e:agent
+```
+
+This starts Claude Code headless with the packaged skills and asks it to connect a store, once with nothing connected (it must use the connect-store skill, ask Hosted or Self-hosted, and not ask for a password) and once with the staging store connected (it must verify with a product query, run nothing that writes, and report the product count). It uses model credits and needs `claude` signed in, so it is not part of `pnpm e2e` or CI.
