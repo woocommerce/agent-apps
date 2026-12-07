@@ -1,0 +1,40 @@
+{
+  "name": "woocommerce-self-hosted",
+  "version": "0.1.0",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password.",
+  "mcpServers": {
+    "woocommerce": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@automattic/mcp-wordpress-remote@0.5.6"
+      ],
+      "env": {
+        "WP_API_URL": "${WP_API_URL}",
+        "WP_API_USERNAME": "${WP_API_USERNAME}",
+        "WP_API_PASSWORD": "${WP_API_PASSWORD}",
+        "OAUTH_ENABLED": "false"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Store connection URL",
+      "description": "Your store address followed by /wp-json/mcp/mcp-adapter-default-server, for example https://example.com/wp-json/mcp/mcp-adapter-default-server.",
+      "envVar": "WP_API_URL",
+      "sensitive": false
+    },
+    {
+      "name": "WordPress username",
+      "description": "The username of the WordPress user you created for your assistant.",
+      "envVar": "WP_API_USERNAME",
+      "sensitive": false
+    },
+    {
+      "name": "Application password",
+      "description": "The application password WordPress generated for that user (Users > Profile > Application Passwords). Not the account password.",
+      "envVar": "WP_API_PASSWORD",
+      "sensitive": true
+    }
+  ]
+}

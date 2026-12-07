@@ -1,0 +1,51 @@
+# Where to enter the connection in this app
+
+You are running from the **woocommerce-self-hosted** package, which is the Self-hosted one. If the merchant needs Hosted instead, they install **woocommerce** and remove this one; the steps for both are below.
+
+## Hosted
+
+**Claude Code**
+
+1. When you install **woocommerce**, Claude Code asks for the **Store connection URL**. Paste the URL you copied from your store.
+2. Type `/mcp`, choose **woocommerce**, then **Authenticate**. Your browser opens the WordPress.com approval page.
+
+**Claude on the web, Claude Desktop and Cowork**
+
+1. Go to https://claude.ai/customize/connectors and choose **Add > Add custom connector**.
+2. Name: `WooCommerce`. URL: the URL you copied from your store. Choose **Add**.
+3. Choose **Connect** on the new connector and approve on the WordPress.com page.
+
+## Self-hosted
+
+**Claude Code** (needs Node.js 18 or newer on your computer)
+
+When you install **woocommerce-self-hosted** from `/plugin`, Claude Code shows a form. Fill in:
+
+- **Store connection URL**: your store address followed by `/wp-json/mcp/mcp-adapter-default-server`
+- **WordPress username**: the user you created for the assistant
+- **Application password**: the one WordPress showed you for that user
+
+The application password is hidden as you type and kept in your computer's secure storage.
+
+**Claude Desktop**
+
+Use the WooCommerce extension file instead; it has the same form. See the Claude Desktop guide in `docs/connect/claude-desktop.md`.
+
+**Claude on the web and Cowork**
+
+Your store must be reachable from the internet.
+
+1. Go to https://claude.ai/customize/connectors and choose **Add > Add custom connector**.
+2. Name: `WooCommerce`. URL: your store address followed by `/wp-json/mcp/mcp-adapter-default-server`.
+3. Open the request headers section, choose **Authorization (no prefix)**, and enter the header value.
+
+The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat:
+
+- macOS or Linux, in Terminal: `printf '%s' 'USERNAME:APPLICATION PASSWORD' | base64`
+- Windows, in PowerShell: `[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('USERNAME:APPLICATION PASSWORD'))`
+
+The value to enter is `Basic ` followed by what that prints.
+
+## Notes
+
+After connecting in Claude Code, start a new session so the store tools load. On the web, start a new chat.

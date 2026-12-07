@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.woocommerce/woocommerce",
+  "title": "WooCommerce",
+  "description": "Manage orders, products, stock, coupons, customers and reports in a WooCommerce store.",
+  "version": "0.1.0",
+  "websiteUrl": "https://woocommerce.com",
+  "repository": {
+    "url": "https://github.com/woocommerce/agent-apps",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1",
+      "variables": {
+        "site": {
+          "description": "Hosted (store connected to WordPress.com): your store address without https://, for example example.com.",
+          "isRequired": true
+        }
+      }
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://{store_domain}/wp-json/mcp/mcp-adapter-default-server",
+      "variables": {
+        "store_domain": {
+          "description": "Self-hosted: your store address without https://, for example example.com.",
+          "isRequired": true
+        }
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "The word Basic, a space, then base64 of \"username:application password\" for the WordPress user you created for your assistant.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

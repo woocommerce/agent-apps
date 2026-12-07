@@ -1,0 +1,23 @@
+{
+  "name": "woocommerce",
+  "owner": {
+    "name": "WooCommerce",
+    "url": "https://woocommerce.com"
+  },
+  "metadata": {
+    "description": "Run your WooCommerce store from your AI assistant.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "woocommerce",
+      "source": "./platforms/claude/woocommerce",
+      "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy."
+    },
+    {
+      "name": "woocommerce-self-hosted",
+      "source": "./platforms/claude/woocommerce-self-hosted",
+      "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password."
+    }
+  ]
+}

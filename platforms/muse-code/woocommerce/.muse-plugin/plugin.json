@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "name": "woocommerce",
+  "displayName": "WooCommerce",
+  "version": "0.1.0",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "connect-store",
+        "path": "skills/connect-store/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "orders",
+        "path": "skills/orders/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "products",
+        "path": "skills/products/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "inventory",
+        "path": "skills/inventory/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "coupons",
+        "path": "skills/coupons/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "customers",
+        "path": "skills/customers/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "reports",
+        "path": "skills/reports/SKILL.md",
+        "enabledDefault": true
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

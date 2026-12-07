@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "woocommerce": {
+      "url": "${WOOCOMMERCE_MCP_URL}"
+    }
+  }
+}

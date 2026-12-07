@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "woocommerce",
+  "displayName": "WooCommerce",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Connect my WooCommerce store.",
+    "Show me today's orders and anything that needs attention.",
+    "Which products are low on stock?"
+  ],
+  "author": {
+    "name": "WooCommerce",
+    "url": "https://woocommerce.com"
+  },
+  "homepage": "https://woocommerce.com",
+  "repository": "https://github.com/woocommerce/agent-apps",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "woocommerce",
+    "ecommerce",
+    "store",
+    "orders",
+    "products",
+    "inventory",
+    "coupons",
+    "customers",
+    "reports"
+  ]
+}

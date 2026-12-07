@@ -1,0 +1,19 @@
+{
+  "name": "woocommerce",
+  "version": "0.1.0",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.",
+  "mcpServers": {
+    "woocommerce": {
+      "url": "${WOOCOMMERCE_MCP_URL}",
+      "type": "http"
+    }
+  },
+  "settings": [
+    {
+      "name": "Store connection URL",
+      "description": "The MCP server URL from your store: WooCommerce > Settings > WooCommerce AI > Advanced > MCP server > Setup. It starts with https://public-api.wordpress.com/.",
+      "envVar": "WOOCOMMERCE_MCP_URL",
+      "sensitive": false
+    }
+  ]
+}

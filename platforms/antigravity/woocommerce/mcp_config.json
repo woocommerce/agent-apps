@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "woo": {
+      "serverUrl": "${WOOCOMMERCE_MCP_URL}",
+      "variables": [
+        {
+          "name": "WOOCOMMERCE_MCP_URL",
+          "title": "Store connection URL",
+          "description": "The MCP server URL from your store: WooCommerce > Settings > WooCommerce AI > Advanced > MCP server > Setup. It starts with https://public-api.wordpress.com/."
+        }
+      ]
+    }
+  }
+}

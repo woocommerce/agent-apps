@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "woocommerce": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@automattic/mcp-wordpress-remote@0.5.6"
+      ],
+      "env": {
+        "WP_API_URL": "${WP_API_URL}",
+        "WP_API_USERNAME": "${WP_API_USERNAME}",
+        "WP_API_PASSWORD": "${WP_API_PASSWORD}",
+        "OAUTH_ENABLED": "false"
+      }
+    }
+  }
+}
