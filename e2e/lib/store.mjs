@@ -47,15 +47,28 @@ export function resetToZero() {
  * @return {{productId: number, orderId: number}} Seeded records.
  */
 export function seed() {
-	const out = wp(
-		[
-			`ID=$(wp wc product list --sku=${ SKU } --field=id --user=1 | head -n1)`,
-			`[ -z "$ID" ] && ID=$(wp wc product create --name="E2E Mug" --type=simple --regular_price=12.50 --sku=${ SKU } --manage_stock=true --stock_quantity=3 --user=1 --porcelain)`,
-			'ORDER=$(wp wc shop_order list --field=id --per_page=1 --user=1 | head -n1)',
-			`[ -z "$ORDER" ] && ORDER=$(wp wc shop_order create --status=processing --line_items="[{\\"product_id\\":$ID,\\"quantity\\":1}]" --user=1 --porcelain)`,
-			'echo "seed:$ID:$ORDER"',
-		].join( '; ' )
-	);
+	// Plain PHP instead of `wp wc …`: those commands go through the REST API, which is not
+	// ready on a store that was installed seconds ago.
+	const php = [
+		`$id = wc_get_product_id_by_sku( '${ SKU }' );`,
+		'if ( ! $id ) {',
+		'$product = new WC_Product_Simple();',
+		`$product->set_props( array( 'name' => 'E2E Mug', 'sku' => '${ SKU }', 'regular_price' => '12.50', 'manage_stock' => true, 'stock_quantity' => 3, 'status' => 'publish' ) );`,
+		'$id = $product->save();',
+		'}',
+		"$orders = wc_get_orders( array( 'limit' => 1, 'return' => 'ids', 'type' => 'shop_order' ) );",
+		'if ( $orders ) {',
+		'$order_id = $orders[0];',
+		'} else {',
+		'$order = wc_create_order();',
+		'$order->add_product( wc_get_product( $id ), 1 );',
+		'$order->calculate_totals();',
+		"$order->update_status( 'processing' );",
+		'$order_id = $order->get_id();',
+		'}',
+		'echo "seed:$id:$order_id";',
+	].join( ' ' );
+	const out = wp( `wp eval ${ JSON.stringify( php ).replace( /\$/g, '\\$' ) } --user=1` );
 	const match = out.match( /seed:(\d+):(\d+)/ );
 	if ( ! match ) {
 		throw new Error( `Could not seed the store: ${ out }` );

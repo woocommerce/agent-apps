@@ -11,6 +11,7 @@ import { checkOpenAiLimits, checkOpenAiTemplate, checkPinnedLaunchers, checkPlac
 import { build } from './build.mjs';
 
 // Exact versions of the validators that are fetched on demand.
+const CLAUDE_CODE = '@anthropic-ai/claude-code@2.1.337';
 const MCPB = '@anthropic-ai/mcpb@2.1.2';
 const GEMINI_CLI = '@google/gemini-cli@0.72.0';
 const SKILLS_REF = 'git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref';
@@ -58,10 +59,10 @@ const single = ( id ) => `${ config.platforms[ id ].package }/${ config.app.name
 const platformChecks = {
 	claude() {
 		for ( const dir of dirs( 'claude' ) ) {
-			external( 'claude', `claude plugin validate ${ dir }`, 'claude', [ 'plugin', 'validate', dir, '--strict', '--profile', 'directory' ] );
+			external( 'claude', `claude plugin validate ${ dir }`, 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', dir, '--strict', '--profile', 'directory' ], { via: 'npx' } );
 			record( 'claude', `placeholders declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/.mcp.json` ), Object.keys( readJson( `${ dir }/.claude-plugin/plugin.json` ).userConfig ), /\$\{user_config\.(\w+)\}/g ) );
 		}
-		external( 'claude', 'claude plugin validate . (marketplace)', 'claude', [ 'plugin', 'validate', '.', '--strict' ] );
+		external( 'claude', 'claude plugin validate . (marketplace)', 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', '.', '--strict' ], { via: 'npx' } );
 	},
 	'claude-desktop'() {
 		const dir = `${ config.platforms[ 'claude-desktop' ].package }/${ pluginName( config, 'self-hosted' ) }`;

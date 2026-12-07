@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [trunk]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, validate, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - run: pnpm install --frozen-lockfile
+      - name: Generated files are up to date
+        run: pnpm check:generated
+      - name: Unit tests
+        run: pnpm test
+      - name: Install validators
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+      # Vendor installers, as documented by xAI, Google and Meta. Only Grok Build's takes a
+      # version; the other two install their current release. This job has no secrets.
+      - name: Install agent CLIs for their plugin validators
+        env:
+          MUSE_NO_AUTO_UPDATE: 1
+        run: |
+          curl -fsSL https://x.ai/cli/install.sh | bash -s 1.0.97
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          curl -fsSL https://dev.meta.ai/install.sh | bash
+          echo "$HOME/.grok/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Platform validators
+        env:
+          MUSE_NO_AUTO_UPDATE: 1
+        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref,grok,agy,muse
+      - name: Packages build
+        run: pnpm pack:all
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packages
+          path: |
+            dist/*.mcpb
+            dist/*.zip
+
+  e2e-self-hosted:
+    name: E2E, self-hosted store
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start the staging store
+        run: pnpm e2e:store:start
+      - name: Onboarding from zero, list products, read an order, dry-run a write
+        run: pnpm e2e:self-hosted
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: e2e-self-hosted
+          path: e2e/.results/
+
+  e2e-hosted:
+    name: E2E, hosted store
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Without the two secrets only the checks that need no store run, and the rest is reported as NOT RUN.
+      - name: Sign-in discovery, then the store checks when a staging store is configured
+        run: pnpm e2e:hosted
+        env:
+          E2E_HOSTED_MCP_URL: ${{ secrets.E2E_HOSTED_MCP_URL }}
+          E2E_HOSTED_TOKEN: ${{ secrets.E2E_HOSTED_TOKEN }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: e2e-hosted
+          path: e2e/.results/
