@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 12:10
+Last updated: 2026-12-07 13:05
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
 
@@ -97,9 +97,12 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 - WooCommerce 11.3.1, no MCP Adapter plugin: after sign-in every request answers `404 rest_no_route`. The settings screen still shows the MCP server as on and still shows the connection URL.
 - WooCommerce 11.3.1 with the MCP Adapter plugin active: the connection works, but `load-provider` and `execute-tool` list no tools. Only the report tools are offered, so an assistant cannot list products or read an order.
+- That second result is with everything switched on: the MCP Adapter plugin (0.7.2) active, the WooCommerce AI abilities master switch enabled, no ability disabled, and the MCP server on. The store itself has the abilities (`woocommerce/products-query`, `woocommerce/get-order`, `woocommerce/product-update` are registered and work through the MCP Adapter's own endpoint, which is the Self-hosted mode). They are just not offered through the hosted address.
 - WooCommerce 11.2.2, same store, no MCP Adapter plugin: the connection works and the product, order, coupon and settings tools are all listed.
 
 **Why it matters:** a merchant on current WooCommerce follows the Hosted steps exactly and gets "not found", or a connection that cannot do the basics. The connect-store skill now tells them to install the MCP Adapter plugin and offers Self-hosted for product and order work, but that is a workaround.
+
+**To reproduce:** connect a store on WooCommerce 11.3.1 with WooCommerce AI 0.9.0 to WordPress.com, turn the MCP server on, sign in from any MCP client with the URL from Setup, and list tools. Then activate the MCP Adapter plugin and list tools again. Then install WooCommerce 11.2.2 and list tools a third time.
 
 **Ask:** make the hosted server work on WooCommerce 11.3 and newer without a second plugin, and keep its product, order, customer and coupon tools there.
 
