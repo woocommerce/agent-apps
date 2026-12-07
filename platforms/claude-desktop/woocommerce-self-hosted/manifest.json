@@ -1,0 +1,81 @@
+{
+  "manifest_version": "0.3",
+  "name": "woocommerce-self-hosted",
+  "display_name": "WooCommerce (Self-hosted)",
+  "version": "0.1.0",
+  "description": "Manage your WooCommerce store",
+  "long_description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password.",
+  "author": {
+    "name": "WooCommerce",
+    "url": "https://woocommerce.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/woocommerce/agent-apps"
+  },
+  "homepage": "https://woocommerce.com",
+  "documentation": "https://github.com/woocommerce/agent-apps/tree/trunk/docs/connect",
+  "support": "https://woocommerce.com/contact-us/",
+  "icon": "assets/icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/node_modules/@automattic/mcp-wordpress-remote/dist/proxy.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/node_modules/@automattic/mcp-wordpress-remote/dist/proxy.js"
+      ],
+      "env": {
+        "WP_API_URL": "${user_config.store_url}",
+        "WP_API_USERNAME": "${user_config.username}",
+        "WP_API_PASSWORD": "${user_config.app_password}",
+        "OAUTH_ENABLED": "false"
+      }
+    }
+  },
+  "user_config": {
+    "store_url": {
+      "type": "string",
+      "title": "Store connection URL",
+      "description": "Your store address followed by /wp-json/mcp/mcp-adapter-default-server, for example https://example.com/wp-json/mcp/mcp-adapter-default-server.",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "WordPress username",
+      "description": "The username of the WordPress user you created for your assistant.",
+      "required": true
+    },
+    "app_password": {
+      "type": "string",
+      "title": "Application password",
+      "description": "The application password WordPress generated for that user (Users > Profile > Application Passwords). Not the account password.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "keywords": [
+    "woocommerce",
+    "ecommerce",
+    "store",
+    "orders",
+    "products",
+    "inventory",
+    "coupons",
+    "customers",
+    "reports"
+  ],
+  "license": "GPL-3.0-or-later",
+  "privacy_policies": [
+    "https://automattic.com/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

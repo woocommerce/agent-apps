@@ -1,0 +1,50 @@
+# Calling WooCommerce store tools
+
+This file is the same in every WooCommerce skill. Read it once per conversation.
+
+## Two servers, same store operations
+
+A store is connected in one of two ways. Find out which by looking at the tool names you have. Some apps add a prefix to tool names (for example `mcp__woocommerce__`); match on the end of the name.
+
+| You see these tools | Connection | How to run a store operation |
+| --- | --- | --- |
+| `mcp-adapter-discover-abilities`, `mcp-adapter-get-ability-info`, `mcp-adapter-execute-ability` | Self-hosted (MCP Adapter plugin on the store) | 1. `mcp-adapter-discover-abilities` with no arguments lists what the store offers. 2. `mcp-adapter-get-ability-info` with `ability_name` returns the input schema. 3. `mcp-adapter-execute-ability` with `ability_name` and `parameters` runs it. |
+| `load-provider`, `execute-tool`, and often more tools with plain names | Hosted (WooCommerce AI through WordPress.com) | 1. The tool IDs are the allowed values of the `tool` argument. 2. `load-provider` with `tool` returns what it does and its input schema. 3. `execute-tool` with `tool` and `params` runs it. Tools listed on their own are called directly. |
+| Neither | Not connected | Use the `connect-store` skill. |
+
+Operations are WordPress abilities with IDs such as `woocommerce/products-query`. The skills name the abilities to look for. Names on the hosted server can differ (for example a search tool instead of a query tool): choose by the description, never guess an ID that is not in the list.
+
+A store only offers what its WooCommerce version and the connected user's role allow. If the operation you need is not in the list, say so plainly, say what the store can do instead, and stop. Do not work around it with another tool that was not meant for the job.
+
+## Always fetch the schema first
+
+Before the first call to an operation in a conversation, fetch its input schema (`mcp-adapter-get-ability-info` or `load-provider`). Send only fields the schema lists. Results are paginated: read `total_pages`, and ask before pulling more than a few pages.
+
+## Reading comes first, writing needs a yes
+
+1. **Read before you write.** Fetch the current record before proposing any change to it.
+2. **Name the store.** Say which store you are about to change, by name or address.
+3. **Summarize the change.** Show what will change, with the value before and after, in plain words.
+4. **Wait for a clear yes.** Do nothing until the merchant confirms that exact change. A yes covers that change only. For several records, list them all and confirm once.
+5. **Do it, then check.** After the write, read the record again and report what it says now.
+
+Deleting, refunding, emailing a customer and changing order status cannot be quietly undone. Say so in the summary.
+
+If the merchant only asked a question, only read.
+
+## Customer details
+
+Use the least personal data that answers the question.
+
+- Prefer counts, totals and order numbers over names, emails, phone numbers and addresses.
+- Show a customer's contact details only when the merchant asks for that customer's details.
+- Never paste full customer lists into the conversation; summarize, and offer to narrow down.
+- Do not copy customer data into files, notes, memory or other tools unless the merchant asks.
+
+## When a call fails
+
+| What you get | What it means | What to do |
+| --- | --- | --- |
+| No WooCommerce tools, a 401, "not allowed", or a 404 on the store URL | The connection is missing or broken | Use the `connect-store` skill to find the failing step |
+| "Permission denied" on one operation while others work | The connected user's role does not allow it | Tell the merchant which operation, and that a store admin can change the user's role |
+| A validation error | A field is wrong | Re-read the schema, fix the field, and for a write confirm again before retrying |

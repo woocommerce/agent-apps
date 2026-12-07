@@ -1,0 +1,1 @@
+Remove WooCommerce from the app. Then, in your store, delete the application password under **Users** (Self-hosted) or turn off the MCP server under **WooCommerce > Settings > WooCommerce AI** (Hosted). Deleting the assistant's user removes its access completely.

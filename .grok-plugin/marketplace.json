@@ -1,0 +1,33 @@
+{
+  "name": "woocommerce",
+  "description": "Run your WooCommerce store from your AI assistant.",
+  "owner": {
+    "name": "WooCommerce"
+  },
+  "plugins": [
+    {
+      "name": "woocommerce",
+      "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./platforms/grok-build/woocommerce"
+      },
+      "homepage": "https://woocommerce.com",
+      "keywords": [
+        "woocommerce",
+        "ecommerce",
+        "store",
+        "orders",
+        "products",
+        "inventory",
+        "coupons",
+        "customers",
+        "reports"
+      ],
+      "domains": [
+        "woocommerce.com"
+      ]
+    }
+  ]
+}

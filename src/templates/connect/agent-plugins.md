@@ -1,0 +1,15 @@
+<!-- section: install -->
+Install the package from this repository in your app. It is in `platforms/agent-plugins/{{app.name}}`. This adds the WooCommerce skills; the store itself is added in your app's MCP settings.
+
+<!-- section: hosted -->
+In your app's MCP settings add a remote (HTTP) server named `{{app.name}}` whose URL is the one you copied from your store, and sign in when the WordPress.com approval page opens.
+
+<!-- section: self-hosted -->
+You need Node.js 18 or newer. In your app's MCP settings add a local server named `{{app.name}}` that runs `npx -y {{proxy.spec}}` with these environment variables, set in the app's settings or your own shell:
+
+| Variable | Value |
+| --- | --- |
+| `WP_API_URL` | Your store address followed by `{{selfHosted.endpointPath}}` |
+| `WP_API_USERNAME` | The assistant's WordPress username |
+| `WP_API_PASSWORD` | The application password |
+| `OAUTH_ENABLED` | `false` |

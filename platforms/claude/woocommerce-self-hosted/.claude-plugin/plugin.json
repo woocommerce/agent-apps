@@ -1,0 +1,55 @@
+{
+  "name": "woocommerce-self-hosted",
+  "displayName": "WooCommerce (Self-hosted)",
+  "version": "0.1.0",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password.",
+  "author": {
+    "name": "WooCommerce",
+    "url": "https://woocommerce.com"
+  },
+  "homepage": "https://woocommerce.com",
+  "repository": "https://github.com/woocommerce/agent-apps",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "woocommerce",
+    "ecommerce",
+    "store",
+    "orders",
+    "products",
+    "inventory",
+    "coupons",
+    "customers",
+    "reports"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/woocommerce/agent-apps/tree/trunk/docs/connect",
+  "supportUrl": "https://woocommerce.com/contact-us/",
+  "privacyPolicyUrl": "https://automattic.com/privacy/",
+  "termsOfServiceUrl": "https://wordpress.com/tos/",
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  },
+  "userConfig": {
+    "store_url": {
+      "type": "string",
+      "title": "Store connection URL",
+      "description": "Your store address followed by /wp-json/mcp/mcp-adapter-default-server, for example https://example.com/wp-json/mcp/mcp-adapter-default-server.",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "WordPress username",
+      "description": "The username of the WordPress user you created for your assistant.",
+      "required": true
+    },
+    "app_password": {
+      "type": "string",
+      "title": "Application password",
+      "description": "The application password WordPress generated for that user (Users > Profile > Application Passwords). Not the account password.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

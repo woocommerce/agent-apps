@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "woocommerce",
+  "version": "0.1.0",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything.",
+  "author": {
+    "name": "WooCommerce",
+    "url": "https://woocommerce.com"
+  },
+  "homepage": "https://woocommerce.com",
+  "repository": "https://github.com/woocommerce/agent-apps",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "woocommerce",
+    "ecommerce",
+    "store",
+    "orders",
+    "products",
+    "inventory",
+    "coupons",
+    "customers",
+    "reports"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/connect-store/SKILL.md",
+      "interface": {
+        "displayName": "WooCommerce",
+        "shortDescription": "Manage your WooCommerce store",
+        "longDescription": "WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.",
+        "developerName": "WooCommerce",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://woocommerce.com",
+        "supportURL": "https://woocommerce.com/contact-us/",
+        "privacyPolicyURL": "https://automattic.com/privacy/",
+        "termsOfServiceURL": "https://wordpress.com/tos/",
+        "defaultPrompt": [
+          "Connect my WooCommerce store.",
+          "Show me today's orders and anything that needs attention.",
+          "Which products are low on stock?"
+        ],
+        "brandColor": "#873EFF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

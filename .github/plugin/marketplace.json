@@ -1,0 +1,18 @@
+{
+  "name": "woocommerce",
+  "owner": {
+    "name": "WooCommerce"
+  },
+  "metadata": {
+    "description": "Run your WooCommerce store from your AI assistant.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "woocommerce",
+      "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything.",
+      "version": "0.1.0",
+      "source": "./platforms/agent-plugins/woocommerce"
+    }
+  ]
+}

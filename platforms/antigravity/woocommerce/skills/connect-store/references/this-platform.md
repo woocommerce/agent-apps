@@ -1,0 +1,22 @@
+# Where to enter the connection in this app
+
+You are running from the **woocommerce** package, which is the Hosted one. If the merchant needs Self-hosted instead, they install **woocommerce-self-hosted** and remove this one; the steps for both are below.
+
+## Hosted
+
+1. Open the plugin's settings and paste the URL you copied from your store into **Store connection URL**.
+2. Switch the plugin on. Your browser opens the WordPress.com approval page.
+
+## Self-hosted
+
+You need Node.js 18 or newer. Open the plugin's settings and fill in:
+
+- **Store connection URL**: your store address followed by `/wp-json/mcp/mcp-adapter-default-server`
+- **WordPress username**: the user you created for the assistant
+- **Application password**: the one WordPress showed you for that user
+
+Then switch the plugin on. The connection runs on your computer, so it is not available to Remote Agents.
+
+## Notes
+
+Start a new conversation after switching the plugin on so the store tools load.

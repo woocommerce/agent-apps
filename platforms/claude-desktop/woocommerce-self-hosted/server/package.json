@@ -1,0 +1,10 @@
+{
+  "name": "woocommerce-self-hosted-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pins the stdio bridge that is bundled into the extension.",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@automattic/mcp-wordpress-remote": "0.5.6"
+  }
+}

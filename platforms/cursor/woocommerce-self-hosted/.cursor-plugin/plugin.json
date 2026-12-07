@@ -1,0 +1,57 @@
+{
+  "name": "woocommerce-self-hosted",
+  "displayName": "WooCommerce (Self-hosted)",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password.",
+  "version": "0.1.0",
+  "author": {
+    "name": "WooCommerce"
+  },
+  "publisher": "WooCommerce",
+  "homepage": "https://woocommerce.com",
+  "repository": "https://github.com/woocommerce/agent-apps",
+  "license": "GPL-3.0-or-later",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "woocommerce",
+    "ecommerce",
+    "store",
+    "orders",
+    "products",
+    "inventory",
+    "coupons",
+    "customers",
+    "reports"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ecommerce",
+    "woocommerce"
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "WP_API_URL": {
+        "type": "string",
+        "title": "Store connection URL",
+        "description": "Your store address followed by /wp-json/mcp/mcp-adapter-default-server, for example https://example.com/wp-json/mcp/mcp-adapter-default-server."
+      },
+      "WP_API_USERNAME": {
+        "type": "string",
+        "title": "WordPress username",
+        "description": "The username of the WordPress user you created for your assistant."
+      },
+      "WP_API_PASSWORD": {
+        "type": "string",
+        "title": "Application password",
+        "description": "The application password WordPress generated for that user (Users > Profile > Application Passwords). Not the account password.",
+        "writeOnly": true,
+        "format": "password"
+      }
+    },
+    "required": [
+      "WP_API_URL",
+      "WP_API_USERNAME",
+      "WP_API_PASSWORD"
+    ]
+  }
+}
