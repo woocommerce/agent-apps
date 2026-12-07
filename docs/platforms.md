@@ -16,6 +16,30 @@ Two modes reach the same WooCommerce abilities:
 
 **Hosted mode is limited since 2026-12-07.** The WooCommerce AI hosted server only reads: it offers no tool that changes anything. On WooCommerce 11.3 or newer it also needs the MCP Adapter plugin, and then offers only sales and stock reports (no products, orders, customers or coupons). Both are reported to the WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md. Merchants can connect with Hosted and read. Any listing that mentions Hosted has to say it is read-only for now.
 
+## Phases
+
+**Phase 1, now.** Everything marked Ready, Covered or Guide only. The merchant gives the store's address once, while setting up the app. Self-hosted is complete. Hosted connects and reads, within the limits above. Nothing in this phase waits on another team.
+
+**Phase 2, later.** Listings that need more from the WooCommerce AI hosted service than it offers today. It waits on:
+
+- One fixed hosted address for all stores (gap 1 in docs/upstream-gaps.md).
+- One tool per operation, with read and write hints (gap 3).
+- Tools that change the store, and the full tool set on WooCommerce 11.3 or newer (gaps 10 and 11).
+
+What phase 2 adds:
+
+- [Claude](#claude): One-click Hosted connection in chat, Cowork and Desktop, through the connectors directory listing, in place of a custom connector added by hand.
+- [Claude connectors directory](#claude-connector): The listing itself: one address for every store, each operation its own tool. Refund tools still need a policy check.
+- [ChatGPT and Codex](#openai): A directory listing with one address, with no need for plugin-template access from OpenAI.
+- [Agent Plugins (portable)](#agent-plugins): A bundled Hosted connection in the package, in place of an entry added by hand.
+- [MCP Registry](#mcp-registry): A Hosted entry with no URL variable to fill in.
+- [Microsoft 365 Copilot](#microsoft-365-copilot): A Hosted package becomes possible: the fixed address goes in the app package.
+- [Docker MCP Catalog](#docker-mcp-catalog): A Hosted remote entry becomes possible. Self-hosted stays blocked by the license rule.
+
+**In neither phase:** [Muse](#muse), [Instinct](#instinct). Their blockers are not part of the hosted work above; see each entry.
+
+## All platforms
+
 | Platform | Status | Hosted | Self-hosted | Package | Connect guide | Submission |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Claude](#claude) | Ready | Read-only for now. Plugin with sign-in in Claude Code. In chat, Cowork and Desktop the plugin's skills load and the store is added once as a custom connector. | Plugin with a settings form in Claude Code. In chat, Cowork and Desktop the store is added as a custom connector with a request header. | `platforms/claude/woocommerce`<br>`platforms/claude/woocommerce-self-hosted` | [Guide](connect/claude.md) | [Link](https://claude.ai/directory/manage) |

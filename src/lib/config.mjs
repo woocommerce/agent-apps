@@ -45,6 +45,10 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
 		errors.push( 'modes.hosted.limited needs since, reason and merchant as text; delete the key when Hosted has caught up' );
 	}
+	const phases = config.phases;
+	if ( phases !== undefined && ! ( typeof phases?.one === 'string' && typeof phases?.two?.summary === 'string' && Array.isArray( phases.two.waits_on ) && phases.two.waits_on.length ) ) {
+		errors.push( 'phases needs one, two.summary and at least one entry in two.waits_on; delete the key when phase 2 is done' );
+	}
 	const proxy = config.modes?.[ 'self-hosted' ]?.server?.proxy;
 	if ( ! /^\d+\.\d+\.\d+$/.test( proxy?.version ?? '' ) ) {
 		errors.push( 'modes.self-hosted.server.proxy.version must be pinned to an exact version' );
@@ -54,6 +58,9 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 			if ( platform[ key ] === undefined ) {
 				errors.push( `platforms.${ id }.${ key } is required` );
 			}
+		}
+		if ( platform.phase_2 !== undefined && ! ( typeof platform.phase_2 === 'string' && platform.phase_2.trim() && phases ) ) {
+			errors.push( `platforms.${ id }.phase_2 must be text, and needs the top-level phases key` );
 		}
 		if ( ! STATUSES.includes( platform.status ) ) {
 			errors.push( `platforms.${ id }.status must be one of ${ STATUSES.join( ', ' ) }` );
