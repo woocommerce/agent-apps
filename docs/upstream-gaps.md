@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 14:30
+Last updated: 2026-12-07 15:40
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
 
@@ -91,7 +91,7 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 ## 10. Hosted: WooCommerce 11.3 leaves the hosted server without its store tools
 
-**Status:** filed with the WooCommerce AI team on 2026-12-07.
+**Status:** filed with the WooCommerce AI team on 2026-12-07. Their unreleased code already brings most store tools back on WooCommerce 11.3 (orders, customers, settings and others; not the product and coupon lists), so that part is waiting for a release after 0.9.0. A fix is proposed to them for the other part: the settings screen now says when the MCP Adapter is missing instead of showing a URL that answers "not found".
 
 **Where:** WooCommerce AI (hosted server), with WooCommerce 11.3.0 or newer.
 
@@ -110,7 +110,7 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 ## 11. Hosted: no tool changes anything
 
-**Status:** filed with the WooCommerce AI team on 2026-12-07.
+**Status:** filed with the WooCommerce AI team on 2026-12-07 as a question. Their server keeps write tools off the MCP connection on purpose, so this is their product decision, not a bug.
 
 **Where:** WooCommerce AI (hosted server).
 
