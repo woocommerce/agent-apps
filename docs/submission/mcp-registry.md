@@ -50,6 +50,7 @@ Description up to 100 characters. Name is a reverse-DNS namespace plus one slash
 - [ ] Icon, 512x512 PNG: `assets/icon.png`
 - [ ] Brand color: `#873EFF`
 - [ ] Brand team has approved the icon and the name for this listing
+- [ ] Listing copy follows [docs/brand.md](../brand.md) (`pnpm build:all` checks the wording and lengths)
 - [ ] Screenshots or a demo recording, if the form asks for them (none are stored here)
 - [ ] Website, support, privacy and terms URLs confirmed with Legal and Marketing
 
