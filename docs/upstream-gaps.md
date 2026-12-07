@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 13:40
+Last updated: 2026-12-07 14:30
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. None has been filed yet.
 
@@ -120,14 +120,8 @@ Found on 2026-12-06 while building and testing against WooCommerce 11.3.1, MCP A
 
 **Ask:** expose the confirm-before-write tools over the hosted server, or document that Hosted is read-only.
 
-## 12. Hosted: turning the MCP server off did not stop it
+## 12. Withdrawn: turning the MCP server off did not stop it
 
-**Status:** filed with the WooCommerce AI team on 2026-12-07.
+**Status:** withdrawn on 2026-12-07. This was a mistake in the check, not a gap.
 
-**Where:** WooCommerce AI (hosted server).
-
-**Seen on:** the same store. With the MCP server option set to off, a signed-in `initialize` still answered `200` with the server's details. Deactivating the plugin did stop it (`404 rest_no_route`). This was one check made right after changing the option, so a short-lived cache is possible.
-
-**Why it matters:** the connect guides tell merchants that turning the MCP server off disconnects assistants.
-
-**Ask:** confirm whether the switch is meant to stop requests, and how long it takes.
+The check turned off an option the hosted server does not read. With the right one (`wcai_mcp_progressive_enabled`, which is what the switch in **WooCommerce AI > Advanced** sets), the store's MCP route disappears and comes back as expected. Signed out, the hosted address answers the same `401` challenge whether the switch is on or off, so the switch can only be observed after sign-in.
