@@ -1,0 +1,37 @@
+name: Something does not work
+description: A package does not install or connect, or a guide is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a password, token, store address you want kept private, or customer data. For a security problem, see SECURITY.md instead.
+  - type: input
+    id: platform
+    attributes:
+      label: Assistant
+      description: For example Claude Code, ChatGPT, Cursor, Gemini CLI.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How the store is connected
+      options:
+        - Hosted (WordPress.com)
+        - Self-hosted (application password)
+        - Not connected yet
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: WooCommerce, WordPress and the app version, if you know them.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. Include the exact error text.
+    validations:
+      required: true
