@@ -12,8 +12,10 @@ Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
-| **Hosted** (default) | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
+| **Hosted** (BLOCKED for now, see below) | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
 | **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server` ([MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin) | WordPress application password for a dedicated Shop manager user |
+
+Hosted is blocked since 2026-12-07: the hosted server offers no tool that changes anything, and on WooCommerce 11.3 or newer it offers only sales and stock reports. The packages keep their Hosted configuration, and the guides and the connect skill send merchants to Self-hosted until that is fixed upstream (gaps 10 and 11 in [docs/upstream-gaps.md](docs/upstream-gaps.md)).
 
 Clients that can only start local servers reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 

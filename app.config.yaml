@@ -59,6 +59,19 @@ modes:
   hosted:
     label: Hosted
     pluginSuffix: ""
+    # Set while the hosted server cannot do the basics. Packages keep their Hosted
+    # configuration so nothing has to be rebuilt when this is removed; the docs,
+    # guides and the connect skill send merchants to Self-hosted meanwhile.
+    blocked:
+      since: "2026-12-07"
+      reason: >-
+        The WooCommerce AI hosted server offers no tool that changes anything, and
+        on WooCommerce 11.3 or newer it offers only sales and stock reports (no
+        products, orders, customers or coupons). Both are reported to the
+        WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md.
+      merchant: >-
+        Hosted is not ready yet: today it can only read, and on WooCommerce 11.3
+        or newer it can only show sales and stock reports. Use Self-hosted for now.
     summary: For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.
     server:
       name: woocommerce
