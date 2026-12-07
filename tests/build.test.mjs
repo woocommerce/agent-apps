@@ -36,7 +36,19 @@ test( 'docs/platforms.md lists every target with its status', () => {
 	for ( const platform of Object.values( config.platforms ) ) {
 		assert.ok( doc.includes( `## ${ platform.name }` ), platform.name );
 	}
-	assert.match( doc, /BLOCKED/ );
+} );
+
+test( 'the Hosted block shows in the guides and kits only while it is set', async () => {
+	const blocked = structuredClone( config );
+	blocked.modes.hosted.blocked = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.' };
+	const lifted = structuredClone( config );
+	delete lifted.modes.hosted.blocked;
+	const on = await generateAll( blocked );
+	const off = await generateAll( lifted );
+	for ( const rel of [ 'docs/platforms.md', 'docs/connect/cursor.md', 'docs/submission/cursor.md' ] ) {
+		assert.match( on.get( rel ).toString(), /BLOCKED since 2026-01-01|is on hold/, rel );
+		assert.doesNotMatch( off.get( rel ).toString(), /BLOCKED since|is on hold|BLOCKED for now/, rel );
+	}
 } );
 
 test( 'no generated file carries a credential, and every launcher is pinned', () => {
