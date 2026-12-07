@@ -25,7 +25,7 @@ Write for an agent helping a non-technical merchant. If you change the diagnosis
 
 ## Validators
 
-`pnpm validate` runs every validator it can find and skips the ones whose tool is not installed. CI requires the ones it can fetch (`claude`, `mcpb`, `gemini`, `mcp-publisher`, `skills-ref`). The Grok Build (`grok`), Antigravity (`agy`) and Muse Code (`muse`) validators need their CLI installed locally; run `pnpm validate` on a machine that has them before a release, and say so in the pull request.
+`pnpm validate` runs every validator it can find and skips the ones whose tool is not installed. CI installs all of them and requires every one, so nothing is skipped there. The Grok Build (`grok`), Antigravity (`agy`) and Muse Code (`muse`) CLIs come from their vendors' install scripts; only Grok Build's can be pinned to a version, so a new Antigravity or Muse Code release can change a result without a change here.
 
 ## Commits and pull requests
 

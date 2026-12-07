@@ -33,10 +33,21 @@ jobs:
         run: |
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/
-      # The Grok Build, Antigravity and Muse Code CLIs have no documented CI install, so their
-      # validators run where the CLI is installed (see CONTRIBUTING.md) and are skipped here.
+      # Vendor installers, as documented by xAI, Google and Meta. Only Grok Build's takes a
+      # version; the other two install their current release. This job has no secrets.
+      - name: Install agent CLIs for their plugin validators
+        env:
+          MUSE_NO_AUTO_UPDATE: 1
+        run: |
+          curl -fsSL https://x.ai/cli/install.sh | bash -s 1.0.97
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          curl -fsSL https://dev.meta.ai/install.sh | bash
+          echo "$HOME/.grok/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Platform validators
-        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref
+        env:
+          MUSE_NO_AUTO_UPDATE: 1
+        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref,grok,agy,muse
       - name: Packages build
         run: pnpm pack:all
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
