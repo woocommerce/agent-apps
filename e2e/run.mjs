@@ -119,7 +119,9 @@ async function hosted() {
 		}
 		return `authorization server ${ issuer }`;
 	} );
-	await expectStep( mode, 'An address that is not a connected store: diagnosis points at the URL', server.urlExample, {}, 'not-a-connected-store' );
+	// A reserved `.invalid` name can never be a store, so WordPress.com must refuse it as an unknown site.
+	const unknown = server.urlExample.replace( example.pathname.split( '/' )[ 4 ], 'no-such-store.invalid' );
+	await expectStep( mode, 'An address WordPress.com does not know: diagnosis points at the URL', unknown, {}, 'not-a-connected-store' );
 	await check( mode, 'Every hosted package takes a URL of the documented shape', () => {
 		const sample = connections( config, mode, { mcp_url: server.urlExample, token: 'x' } );
 		for ( const connection of sample ) {

@@ -37,7 +37,8 @@ const dialects = {
 			if ( ! ok ) {
 				throw new Error( `No schema for ${ name }: ${ text }` );
 			}
-			return data.inputSchema ?? data.input_schema ?? data.schema;
+			const info = data.data ?? data;
+			return info.inputSchema ?? info.input_schema ?? info.schema;
 		},
 		async run( client, name, params ) {
 			const { tools } = await client.listTools();
@@ -56,9 +57,15 @@ const pick = ( names, patterns ) => {
 	return null;
 };
 
+// Self-hosted answers are `{data: {products, total_pages}}`; hosted ones are `{result: {data, total}}`.
+const unwrap = ( data ) => data?.result ?? data?.data ?? data ?? {};
+
 const rows = ( data, key ) => {
-	const body = data?.data ?? data ?? {};
-	return Array.isArray( body ) ? body : body[ key ] ?? body.items ?? body.results ?? [];
+	const body = unwrap( data );
+	if ( Array.isArray( body ) ) {
+		return body;
+	}
+	return [ body[ key ], body.data, body.items, body.results ].find( Array.isArray ) ?? [];
 };
 
 /**
@@ -83,7 +90,7 @@ export async function runScenario( client, mode ) {
 	if ( ! count.ok ) {
 		throw new Error( `Verify failed on ${ productsOp }: ${ count.text }` );
 	}
-	const totals = count.data?.data ?? count.data ?? {};
+	const totals = unwrap( count.data );
 	report.productCount = totals.total ?? totals.total_pages ?? rows( count.data, 'products' ).length;
 	report.storeName = null;
 	for ( const nameOp of [ pick( operations, [ /store-settings-get$/ ] ), pick( operations, [ /get-site-info$/ ] ) ].filter( Boolean ) ) {
