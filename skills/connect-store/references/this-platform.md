@@ -1,0 +1,23 @@
+# Where to enter the connection in this app
+
+This copy is the general one, used when the skills were installed on their own. Packaged apps replace it with the exact steps for that app.
+
+Find the app you are running in below. If it is not listed, look for a settings screen named **MCP servers**, **Connectors**, **Tools** or **Integrations** and add a server there.
+
+## Hosted (store connected to WordPress.com)
+
+Add a remote (HTTP) MCP server whose URL is the one copied from **WooCommerce > Settings > WooCommerce AI > Advanced > MCP server > Setup**. Choose OAuth or "sign in" when asked. No password is needed.
+
+## Self-hosted
+
+If the app can send a request header, add a remote (HTTP) MCP server with the store connection URL and an `Authorization` header. The header value is `Basic ` followed by the base64 form of `username:application-password`; the merchant produces it on their own computer, not in the chat.
+
+If the app starts local servers instead, add one that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables, set by the merchant in the app's settings or their own shell:
+
+| Variable | Value |
+| --- | --- |
+| `WP_API_URL` | Store address followed by `/wp-json/mcp/mcp-adapter-default-server` |
+| `WP_API_USERNAME` | The assistant's WordPress username |
+| `WP_API_PASSWORD` | The application password |
+
+Per-app guides are in `docs/connect/` of https://github.com/woocommerce/agent-apps.
