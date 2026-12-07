@@ -86,7 +86,8 @@ Match what you got against this table, tell the merchant which step it is, and g
 | `410` and a message about `woocommerce/mcp` | The old address is in use | Replace the URL with the one ending `/wp-json/mcp/mcp-adapter-default-server` |
 | Hosted: sign-in page never opened, or `401` | Hosted step 5 | Start the sign-in again from this app and choose **Approve** while logged in to the WordPress.com account that owns the store |
 | Hosted: `404` | Hosted steps 2 and 3 | Check the MCP server is turned on in **WooCommerce AI > Advanced**, and copy the URL again |
-| Hosted: `403` | The WordPress.com account | Sign in with an account that is an administrator or shop manager of that store |
+| Hosted: `403` with `unauthorized`, before any sign-in page appears | Hosted step 3: the URL does not point at a store connected to WordPress.com | Copy the URL again from **WooCommerce AI > Advanced > MCP server > Setup**. If it is correct, the store has lost its WordPress.com connection; reconnect it under **Jetpack** in the dashboard |
+| Hosted: `403` after signing in | The WordPress.com account | Sign in with an account that is an administrator or shop manager of that store |
 | Timeout, "could not connect", or a certificate error | The store cannot be reached from this app | Check the address opens in a browser from another network; a store on a private network or with an expired certificate cannot be connected |
 
 If nothing matches, show the exact error text and say which step you last confirmed as working.
