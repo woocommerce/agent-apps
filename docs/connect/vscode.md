@@ -13,7 +13,7 @@ Your assistant can only read your store until you ask it to change something, an
 | **Hosted** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |
 | **Self-hosted** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |
 
-Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.
+**Hosted is on hold.** Hosted is not ready yet: today it can only read, and on WooCommerce 11.3 or newer it can only show sales and stock reports. Use Self-hosted for now. The Hosted steps below are kept for when that changes.
 
 ## Step 1. Add WooCommerce to VS Code
 

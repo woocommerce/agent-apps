@@ -71,7 +71,9 @@ export function connectGuide( config, id ) {
 		`| **${ hosted.label }** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |`,
 		`| **${ selfHosted.label }** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |`,
 		'',
-		'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
+		hosted.blocked
+			? `**${ hosted.label } is on hold.** ${ hosted.blocked.merchant } The ${ hosted.label } steps below are kept for when that changes.`
+			: 'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
@@ -125,6 +127,12 @@ export function connectGuide( config, id ) {
  * @param {Map<string, Buffer|string>} files  Everything the generators produced.
  * @return {string} Markdown.
  */
+// While Hosted is blocked, say so in every cell that would otherwise promise it.
+const hostedCell = ( config, platform ) => {
+	const text = cell( platform.modes.hosted );
+	return config.modes.hosted.blocked && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `BLOCKED for now. When lifted: ${ text }` : text;
+};
+
 export function platformsDoc( config, files ) {
 	const out = [
 		'# Platforms',
@@ -143,6 +151,12 @@ export function platformsDoc( config, files ) {
 		`- **${ config.modes.hosted.label }.** ${ config.modes.hosted.summary }`,
 		`- **${ config.modes[ 'self-hosted' ].label }.** ${ config.modes[ 'self-hosted' ].summary }`,
 		'',
+		...( config.modes.hosted.blocked
+			? [
+					`**${ config.modes.hosted.label } mode is BLOCKED since ${ config.modes.hosted.blocked.since }.** ${ config.modes.hosted.blocked.reason } The packages still carry their ${ config.modes.hosted.label } configuration and it still passes the validators, but do not submit or advertise ${ config.modes.hosted.label } until this is lifted. The ${ config.modes.hosted.label } column below says what each platform will offer then.`,
+					'',
+			  ]
+			: [] ),
 		'| Platform | Status | Hosted | Self-hosted | Package | Connect guide | Submission |',
 		'| --- | --- | --- | --- | --- | --- | --- |',
 	];
@@ -154,7 +168,7 @@ export function platformsDoc( config, files ) {
 		}
 		const guide = platform.status === 'blocked' ? '' : link( 'Guide', `connect/${ id }.md` );
 		out.push(
-			`| ${ link( cell( platform.name ), `#${ id }` ) } | ${ STATUS_LABEL[ platform.status ] } | ${ cell( platform.modes.hosted ) } | ${ cell( platform.modes[ 'self-hosted' ] ) } | ${ pkg || 'None' } | ${ guide || 'None' } | ${ platform.submission.url ? link( 'Link', platform.submission.url ) : 'None' } |`
+			`| ${ link( cell( platform.name ), `#${ id }` ) } | ${ STATUS_LABEL[ platform.status ] } | ${ hostedCell( config, platform ) } | ${ cell( platform.modes[ 'self-hosted' ] ) } | ${ pkg || 'None' } | ${ guide || 'None' } | ${ platform.submission.url ? link( 'Link', platform.submission.url ) : 'None' } |`
 		);
 	}
 	out.push( '' );
