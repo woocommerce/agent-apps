@@ -32,7 +32,7 @@ Store reviewers reject listings for the same handful of reasons, so the build re
 
 These the build cannot check, so check them by hand before a submission:
 
-- The description says four things: the problem it solves, what it is used for, what the merchant needs in order to connect, and that it reads by default and confirms before it writes.
+- The description says four things: the problem it solves, what it is used for, what the merchant needs to connect, and that it reads by default and confirms before it writes.
 - The copy describes only what the app does **in that store**. Where Hosted is limited, the listing says so (the kit carries the wording).
 - No instructions to the assistant in listing copy. Those belong in the skills.
 - Every starter prompt works on the reviewer test store, signed in as a normal merchant.
