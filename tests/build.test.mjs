@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
 import { build, generateAll } from '../src/build.mjs';
-import { loadConfig, pluginName } from '../src/lib/config.mjs';
+import { ROOT, loadConfig, pluginName } from '../src/lib/config.mjs';
 import { checkPinnedLaunchers, scanSecrets } from '../src/lib/checks.mjs';
 
 const config = loadConfig();
@@ -111,5 +113,17 @@ test( 'every package carries all the skills, with its own connect steps', () => 
 		assert.match( steps, /Hosted/ );
 		assert.match( steps, /Self-hosted/ );
 		assert.doesNotMatch( steps, /general one/, `${ root } still has the generic connect steps` );
+	}
+} );
+
+test( 'the Claude Desktop bundle is built from a lockfile that matches the pinned bridge', () => {
+	const lock = JSON.parse( readFileSync( path.join( ROOT, 'src', 'mcpb', 'package-lock.json' ), 'utf8' ) );
+	const wanted = json( `platforms/claude-desktop/${ pluginName( config, 'self-hosted' ) }/server/package.json` ).dependencies;
+	assert.deepEqual( lock.packages[ '' ].dependencies, wanted, 'run `pnpm lock:mcpb` and commit src/mcpb/package-lock.json' );
+	for ( const [ name, entry ] of Object.entries( lock.packages ) ) {
+		if ( name ) {
+			assert.ok( entry.integrity, `${ name } has no integrity hash` );
+			assert.ok( entry.resolved.startsWith( 'https://registry.npmjs.org/' ), `${ name } does not resolve from the public npm registry` );
+		}
 	}
 } );
