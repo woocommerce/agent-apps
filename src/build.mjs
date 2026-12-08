@@ -28,6 +28,14 @@ export async function generateAll( config ) {
 			files.set( rel, content );
 		}
 	}
+	// Each package folder is downloaded or installed on its own, so each carries the license text.
+	const license = readFileSync( path.join( ROOT, 'LICENSE' ) );
+	for ( const rel of [ ...files.keys() ] ) {
+		const parts = rel.split( '/' );
+		if ( parts[ 0 ] === 'platforms' && parts.length > 3 ) {
+			files.set( `${ parts.slice( 0, 3 ).join( '/' ) }/LICENSE`, license );
+		}
+	}
 	for ( const id of guideIds( config ) ) {
 		files.set( `docs/connect/${ id }.md`, connectGuide( config, id ) );
 	}
