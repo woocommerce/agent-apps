@@ -33,4 +33,4 @@ Conventional Commits, one logical change per commit. Explain why in the body. A 
 
 ## Releases
 
-Before tagging, run the signed-in Hosted checks by hand (`e2e/README.md`, Hosted section); CI cannot run them. Then bump `app.version` in `app.config.yaml`, run `pnpm build:all`, merge, and tag `vX.Y.Z`. The release workflow attaches the `.mcpb` and ZIP packages and updates the Gemini CLI extension branches. Submitting to marketplaces is done by a person, from `docs/submission/`.
+Before tagging, run the signed-in Hosted checks by hand (`e2e/README.md`, Hosted section); CI cannot run them. Then bump `app.version` in `app.config.yaml`, run `pnpm build:all`, merge, and tag `vX.Y.Z` on a commit that is on `trunk`; the release workflow refuses any other. After changing the bridge version, also run `pnpm lock:mcpb` and commit `src/mcpb/package-lock.json`: the Claude Desktop bundle is built from that lockfile. The release workflow attaches the `.mcpb` and ZIP packages and updates the Gemini CLI extension branches. Submitting to marketplaces is done by a person, from `docs/submission/`.
