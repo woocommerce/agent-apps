@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -138,11 +138,10 @@ const platformChecks = {
 const { diffs } = await build( true );
 record( 'all', 'generated files are up to date (pnpm build:all)', diffs );
 const generated = readTree( path.join( ROOT, 'platforms' ) );
-record( 'all', 'no credentials in generated packages, skills or docs', [
-	...scanSecrets( generated ),
-	...scanSecrets( readTree( path.join( ROOT, 'skills' ) ) ),
-	...scanSecrets( readTree( path.join( ROOT, 'docs' ) ) ),
-] );
+// Every tracked file, not only the output: a credential pasted into a template or the manifest is copied everywhere.
+// tests/ holds the made-up samples the scanner is tested with, and the license text is prose that can look like one.
+const tracked = spawnSync( 'git', [ 'ls-files', '-z' ], { cwd: ROOT, encoding: 'utf8' } ).stdout.split( '\0' ).filter( ( rel ) => rel && ! rel.startsWith( 'tests/' ) && rel !== 'pnpm-lock.yaml' && path.basename( rel ) !== 'LICENSE' && existsSync( path.join( ROOT, rel ) ) );
+record( 'all', `no credentials in any tracked file (${ tracked.length } files)`, tracked.length ? scanSecrets( new Map( tracked.map( ( rel ) => [ rel, readFileSync( path.join( ROOT, rel ) ) ] ) ) ) : [ 'git ls-files listed nothing, so nothing was scanned' ] );
 const launcherProblems = [];
 const skillProblems = [];
 const skillRoots = new Set();
