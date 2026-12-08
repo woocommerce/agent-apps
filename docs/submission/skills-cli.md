@@ -56,7 +56,7 @@ Skill name up to 64 characters and equal to its folder name. Description up to 1
 
 ## Privacy notes
 
-- The package contains instructions (skills) and connection settings. It has no code of its own that collects, stores or sends data, and no analytics.
+- The package contains instructions (skills) only; the merchant adds the connection by hand, following the connect guide. It has no code of its own that collects, stores or sends data, and no analytics.
 - **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.
 - **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
 - Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the merchant's computer.

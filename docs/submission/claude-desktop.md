@@ -22,8 +22,8 @@ Nothing in this repository submits anything. This page collects what the person 
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
 | One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
-| Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. |
+| Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. This package is the connection only. Nothing in it tells your assistant to ask before a change, so check each change it proposes. For any WooCommerce store. Uses your store address and a WordPress application password. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with any self-hosted store (your store address plus a WordPress application password). This package is the connection only. Nothing in it tells your assistant to ask before a change, so check each change it proposes. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -57,7 +57,6 @@ Icon PNG, 512x512 recommended, 256x256 minimum. Node dependencies must be inside
 ## Privacy notes
 
 - The bundle contains connection settings and the bridge program `@automattic/mcp-wordpress-remote@0.5.6` with its dependencies. The bridge runs on the merchant's computer and talks to the merchant's store. The bundle has no skills and no analytics.
-- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.
 - **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
 - The bridge is inside the bundle, pinned to `@automattic/mcp-wordpress-remote@0.5.6`.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.

@@ -22,8 +22,8 @@ Nothing in this repository submits anything. This page collects what the person 
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
 | One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
-| Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. |
+| Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. This package is the connection only. Nothing in it tells your assistant to ask before a change, so check each change it proposes. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). This package is the connection only. Nothing in it tells your assistant to ask before a change, so check each change it proposes. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |

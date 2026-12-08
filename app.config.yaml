@@ -17,18 +17,18 @@ app:
   registryDescription: Manage orders, products, stock, coupons, customers and reports in a WooCommerce store.
   description: >-
     Check orders, update products and stock, create coupons, look up customers
-    and read sales reports in your WooCommerce store. Reads are the default;
-    your assistant shows you every change and waits for your yes before it
-    writes anything.
+    and read sales reports in your WooCommerce store.
+  # Only packages that carry the skills may say this; a connection-only package cannot keep the promise.
+  promise: >-
+    Reads are the default; your assistant shows you every change and waits for
+    your yes before it writes anything.
   longDescription: >-
     WooCommerce for AI assistants connects your assistant to your own store.
     Ask about today's orders, find a product by name or SKU, see what is
     running low, set up a coupon, look up a customer or pull a sales report.
-    It works with stores connected to WordPress.com (sign in once, no
-    passwords to copy) and with any self-hosted store (your store address plus
-    a WordPress application password). Your assistant only reads by default.
-    Before it changes anything it names the store, shows you the exact change
-    and waits for you to confirm.
+  longPromise: >-
+    Your assistant only reads by default. Before it changes anything it names
+    the store, shows you the exact change and waits for you to confirm.
   author:
     name: WooCommerce
     url: https://woocommerce.com
@@ -74,7 +74,17 @@ modes:
         Hosted can only read your store today, and on WooCommerce 11.3 or newer
         it only shows sales and stock reports. To change anything, or to look
         up products and orders on a newer WooCommerce, use Self-hosted.
+      # What a Hosted-only package says about itself while the limit is set, in place of the app copy.
+      description: >-
+        Ask your AI assistant about your WooCommerce store: sales reports,
+        stock, orders, products and customers.
+      longDescription: >-
+        WooCommerce for AI assistants connects your assistant to your own
+        store through WordPress.com: sign in once, no passwords to copy. Ask
+        for a sales report, what is running low, today's orders, a product by
+        name or SKU, or a customer.
     summary: For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.
+    works: stores connected to WordPress.com (sign in once, no passwords to copy)
     server:
       name: woocommerce
       transport: http
@@ -95,6 +105,7 @@ modes:
     label: Self-hosted
     pluginSuffix: -self-hosted
     summary: For any WooCommerce store. Uses your store address and a WordPress application password.
+    works: any self-hosted store (your store address plus a WordPress application password)
     server:
       name: woocommerce
       transport: stdio

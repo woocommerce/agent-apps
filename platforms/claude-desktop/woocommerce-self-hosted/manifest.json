@@ -4,7 +4,7 @@
   "display_name": "WooCommerce (Self-hosted)",
   "version": "0.1.0",
   "description": "Manage your WooCommerce store",
-  "long_description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For any WooCommerce store. Uses your store address and a WordPress application password.",
+  "long_description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. This package is the connection only. Nothing in it tells your assistant to ask before a change, so check each change it proposes. For any WooCommerce store. Uses your store address and a WordPress application password.",
   "author": {
     "name": "WooCommerce",
     "url": "https://woocommerce.com"

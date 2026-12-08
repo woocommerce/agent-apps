@@ -1,5 +1,5 @@
 import { addUnder, json } from '../lib/files.mjs';
-import { describe, hostedNote, icons, readme } from '../lib/package.mjs';
+import { MODES, describe, describeLong, icons, readme } from '../lib/package.mjs';
 import { packageSkills } from '../lib/skills.mjs';
 
 const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
@@ -27,7 +27,7 @@ export default function generate( config, id ) {
 		$schema: PLUGIN_SCHEMA,
 		name,
 		version: app.version,
-		description: `${ describe( config, null ) }${ hostedOnly ? hostedNote( config ) : '' }`,
+		description: describe( config, hostedOnly ? 'hosted' : null ),
 		author: app.author,
 		homepage: app.homepage,
 		repository: app.repository,
@@ -39,7 +39,7 @@ export default function generate( config, id ) {
 				interface: {
 					displayName: app.displayName,
 					shortDescription: app.shortDescription,
-					longDescription: `${ app.longDescription }${ hostedOnly ? hostedNote( config ) : '' }`,
+					longDescription: describeLong( config, { modes: hostedOnly ? [ 'hosted' ] : MODES } ),
 					developerName: app.publisher,
 					category: app.category,
 					capabilities: hostedOnly && config.modes.hosted.limited ? [ 'Read' ] : [ 'Read', 'Write' ],

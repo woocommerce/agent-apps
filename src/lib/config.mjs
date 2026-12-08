@@ -73,8 +73,8 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 		}
 	}
 	const limited = config.modes?.hosted?.limited;
-	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
-		errors.push( 'modes.hosted.limited needs since, reason and merchant as text; delete the key when Hosted has caught up' );
+	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant', 'description', 'longDescription' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
+		errors.push( 'modes.hosted.limited needs since, reason, merchant, description and longDescription as text; delete the key when Hosted has caught up' );
 	}
 	const phases = config.phases;
 	if ( phases !== undefined && ! ( typeof phases?.one === 'string' && typeof phases?.two?.summary === 'string' && Array.isArray( phases.two.waits_on ) && phases.two.waits_on.length ) ) {
