@@ -3,7 +3,7 @@
 // Usage: node e2e/hosted-login.mjs <store connection URL> <token file>
 import http from 'node:http';
 import crypto from 'node:crypto';
-import { chmodSync, writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 const AS = 'https://public-api.wordpress.com/oauth2-1';
 const resource = process.argv[ 2 ];
@@ -20,14 +20,16 @@ const url = `${ AS }/authorize?` + new URLSearchParams( { response_type: 'code',
 const server = http.createServer( async ( req, res ) => {
 	const u = new URL( req.url, redirect );
 	if ( u.pathname !== '/callback' ) { res.end(); return; }
-	if ( u.searchParams.get( 'state' ) !== state || ! u.searchParams.get( 'code' ) ) { res.end( 'Sign-in was not approved. You can close this tab.' ); console.error( 'denied', u.search.slice( 0, 200 ) ); process.exit( 1 ); }
+	// A request that is not our own callback is ignored, so a stray local request cannot end the sign-in.
+	if ( u.searchParams.get( 'state' ) !== state ) { res.end(); return; }
+	if ( ! u.searchParams.get( 'code' ) ) { res.end( 'Sign-in was not approved. You can close this tab.' ); console.error( 'denied:', u.searchParams.get( 'error' ) ?? 'no code' ); process.exit( 1 ); }
 	const tok = await ( await fetch( `${ AS }/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams( { grant_type: 'authorization_code', code: u.searchParams.get( 'code' ), redirect_uri: redirect, client_id: reg.client_id, code_verifier: verifier, resource } ) } ) ).json();
 	res.end( tok.access_token ? 'Approved. You can close this tab.' : 'Token exchange failed.' );
 	if ( ! tok.access_token ) { console.error( 'token failed', JSON.stringify( tok ).slice( 0, 300 ) ); process.exit( 1 ); }
-	writeFileSync( out, tok.access_token, { mode: 0o600 } );
-	// The mode above only applies to a new file; an existing one keeps its old permissions.
-	chmodSync( out, 0o600 );
+	// Always a new file, created owner-only: an existing one would keep its old permissions while the token is written.
+	rmSync( out, { force: true } );
+	writeFileSync( out, tok.access_token, { mode: 0o600, flag: 'wx' } );
 	console.log( 'token saved' );
 	process.exit( 0 );
-} ).listen( port, '127.0.0.1', () => { console.log( 'waiting for approval in the browser' ); spawn( 'open', [ url ], { stdio: 'ignore' } ); } );
+} ).listen( port, '127.0.0.1', () => { console.log( `Waiting for approval in the browser. If it does not open, visit:\n${ url }` ); spawn( 'open', [ url ], { stdio: 'ignore' } ).on( 'error', () => {} ); } );
 setTimeout( () => { console.error( 'timed out waiting for approval' ); process.exit( 2 ); }, 9 * 60 * 1000 );
