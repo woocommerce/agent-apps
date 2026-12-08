@@ -19,13 +19,7 @@ The first time Grok uses the store, your browser opens the WordPress.com approva
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`), so the password is not saved in Grok's settings:
-
-   ```sh
-   export WP_API_URL="https://YOUR-STORE{{selfHosted.endpointPath}}"
-   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
-   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
-   ```
+{{> shell-values}}
 
 2. Open a new terminal and run this once, exactly as written (the single quotes matter):
 

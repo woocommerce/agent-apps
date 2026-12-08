@@ -24,13 +24,9 @@ VS Code opens the WordPress.com approval page the first time the store is used.
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`) and restart VS Code, so the password is not saved in a settings file:
+{{> shell-values}}
 
-   ```sh
-   export WP_API_URL="https://YOUR-STORE{{selfHosted.endpointPath}}"
-   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
-   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
-   ```
+   Restart VS Code afterwards so it sees the values.
 
 2. Add this to `~/.copilot/mcp-config.json`:
 

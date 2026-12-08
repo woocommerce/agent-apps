@@ -45,7 +45,7 @@ Pick your app when asked. This adds the WooCommerce skills; the store itself is 
 
 Your **store connection URL** is your store address followed by `/wp-json/mcp/mcp-adapter-default-server`, for example `https://example.com/wp-json/mcp/mcp-adapter-default-server`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.
 
 ## Step 3. Connect
 

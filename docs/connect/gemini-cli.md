@@ -51,7 +51,7 @@ From a copy of this repository you can also install a folder directly, for examp
 
 Your **store connection URL** is your store address followed by `/wp-json/mcp/mcp-adapter-default-server`, for example `https://example.com/wp-json/mcp/mcp-adapter-default-server`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.
 
 ## Step 3. Connect
 

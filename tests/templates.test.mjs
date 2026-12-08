@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
-import { loadConfig } from '../src/lib/config.mjs';
+import { ROOT, loadConfig } from '../src/lib/config.mjs';
 import { connectGuide, guideIds } from '../src/lib/docs.mjs';
 import { connectSections, context, render, sections } from '../src/lib/templates.mjs';
 
@@ -41,5 +43,16 @@ test( 'no guide tells a merchant to put a password in a chat or on a command lin
 		const guide = connectGuide( config, id );
 		assert.doesNotMatch( guide, /-e ['"]?WP_API_PASSWORD=[^$'\s]/, `${ id } passes the password as a literal argument` );
 		assert.doesNotMatch( guide, /--env WP_API_PASSWORD=[^$]/, id );
+		assert.doesNotMatch( guide, /['"]USERNAME:APPLICATION PASSWORD['"]\s*(\||\))/, `${ id } puts the password inside a command, where shell history keeps it` );
+		if ( /export WP_API_PASSWORD=/.test( guide ) ) {
+			assert.match( guide, /chmod 600 ~\/\.woocommerce-assistant/, `${ id } stores the password in a file without making it private` );
+			assert.doesNotMatch( guide, /Put the three values in your shell profile/, id );
+		}
 	}
+} );
+
+test( 'the general connect steps name the same bridge and settings as the packages', () => {
+	const general = readFileSync( path.join( ROOT, 'skills', 'connect-store', 'references', 'this-platform.md' ), 'utf8' );
+	assert.ok( general.includes( context( config ).proxy.spec ), 'skills/connect-store/references/this-platform.md names another bridge version' );
+	assert.match( general, /OAUTH_ENABLED/ );
 } );

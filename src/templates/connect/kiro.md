@@ -21,13 +21,7 @@ Kiro opens the WordPress.com approval page the first time the store is used.
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`):
-
-   ```sh
-   export WP_API_URL="https://YOUR-STORE{{selfHosted.endpointPath}}"
-   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
-   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
-   ```
+{{> shell-values}}
 
 2. In Kiro's settings add `WP_API_URL`, `WP_API_USERNAME` and `WP_API_PASSWORD` to **Mcp Approved Env Vars**.
 3. Add this to `~/.kiro/settings/mcp.json`:
