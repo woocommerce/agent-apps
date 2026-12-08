@@ -7,20 +7,24 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  # Everything that runs code from a registry happens here, with a read-only token and no cache.
+  build:
+    name: Build the packages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: The tag must be on trunk
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/trunk || { echo "Tag $GITHUB_REF_NAME is not on trunk"; exit 1; }
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: The tag must match app.version
         run: |
@@ -29,10 +33,45 @@ jobs:
       - run: pnpm check:generated
       - run: pnpm test
       - run: pnpm pack:all
-      - name: Attach packages to the release
-        run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packages
+          if-no-files-found: error
+          path: |
+            dist/*.mcpb
+            dist/*.zip
+      # The validators download their own dependencies, so they run after the packages are uploaded and cannot
+      # change them. A failure here still fails the job, and the publish job does not start. The other validators
+      # ran in CI on this commit before it reached trunk.
+      - name: Platform validators
+        run: pnpm validate --require=claude,mcpb,gemini
+
+  # Only git and gh run here. Nothing is installed, so nothing fetched from a registry sees the write token.
+  publish:
+    name: Publish the release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The commit the build job checked, not the tag: a tag moved between the jobs must not be what gets published.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      # Starting the workflow again for a version that is already out would put its files back on the Gemini branches.
+      - name: The release must not exist yet
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists; nothing is published twice."
+            exit 1
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: packages
+          path: dist
       # Gemini CLI installs an extension from the root of a git ref, so each extension gets a branch of its own.
       - name: Publish the Gemini CLI extension branches
         run: |
@@ -41,3 +80,8 @@ jobs:
             git subtree split --prefix="platforms/gemini-cli/$name" --branch "gemini-$name"
             git push --force origin "gemini-$name"
           done
+      # Last, so a run that failed before this step can be started again: the branch pushes above can be repeated, this cannot.
+      - name: Attach packages to the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

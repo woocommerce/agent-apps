@@ -29,12 +29,43 @@ jobs:
         run: pnpm check:generated
       - name: Unit tests
         run: pnpm test
-      - name: Install validators
+      - name: Install the registry validator
+        env:
+          MCP_PUBLISHER_URL: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz
+          MCP_PUBLISHER_SHA256: d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          curl -fsSL -o mcp-publisher.tar.gz "$MCP_PUBLISHER_URL"
+          echo "$MCP_PUBLISHER_SHA256  mcp-publisher.tar.gz" | sha256sum --check
+          tar xzf mcp-publisher.tar.gz mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/
-      # Vendor installers, as documented by xAI, Google and Meta. Only Grok Build's takes a
-      # version; the other two install their current release. This job has no secrets.
+          rm mcp-publisher.tar.gz
+      - name: Packages build
+        run: pnpm pack:all
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packages
+          path: |
+            dist/*.mcpb
+            dist/*.zip
+      # After the packages are uploaded: the validators download their own dependencies and must not be able to change them.
+      - name: Platform validators
+        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref
+
+  # The vendor CLIs are installed with each vendor's own script, and two of those cannot be pinned.
+  # They run in a job of their own: no cache to write, no secrets, and nothing packaged from it.
+  vendor-validators:
+    name: Vendor validators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      # As documented by xAI, Google and Meta. Only Grok Build's takes a version.
       - name: Install agent CLIs for their plugin validators
         env:
           MUSE_NO_AUTO_UPDATE: 1
@@ -47,15 +78,7 @@ jobs:
       - name: Platform validators
         env:
           MUSE_NO_AUTO_UPDATE: 1
-        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref,grok,agy,muse
-      - name: Packages build
-        run: pnpm pack:all
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: packages
-          path: |
-            dist/*.mcpb
-            dist/*.zip
+        run: pnpm validate --require=grok,agy,muse
 
   e2e-self-hosted:
     name: E2E, self-hosted store
@@ -91,11 +114,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # The token lasts an hour and cannot renew itself (see e2e/README.md), so CI has the URL only:
       # it runs the signed-out checks and reports the signed-in ones as NOT RUN.
-      - name: Sign-in discovery, then the store checks when a staging store is configured
+      - name: Sign-in discovery
         run: pnpm e2e:hosted
         env:
           E2E_HOSTED_MCP_URL: ${{ secrets.E2E_HOSTED_MCP_URL }}
-          E2E_HOSTED_TOKEN: ${{ secrets.E2E_HOSTED_TOKEN }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

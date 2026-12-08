@@ -16,6 +16,7 @@
     "pack:all": "node src/pack.mjs all",
     "pack:mcpb": "node src/pack.mjs mcpb",
     "pack:zips": "node src/pack.mjs zips",
+    "lock:mcpb": "node src/pack.mjs lock",
     "e2e:store:start": "wp-env start --config=e2e/store/.wp-env.json",
     "e2e:store:stop": "wp-env stop --config=e2e/store/.wp-env.json",
     "e2e:self-hosted": "node e2e/run.mjs --mode=self-hosted",

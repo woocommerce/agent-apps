@@ -157,6 +157,10 @@ export async function runScenario( client, mode ) {
 	// 4. Dry-run a write: read first, build the change, check it against the live schema, send nothing.
 	const writeOp = pick( operations, [ /product-update$/, /products-update$/ ] );
 	if ( ! writeOp ) {
+		// Self-hosted is the mode that writes. If its update operation is gone, that is a failure, not a skip.
+		if ( mode === 'self-hosted' ) {
+			throw new Error( `No product update operation among: ${ operations.join( ', ' ) }` );
+		}
 		report.dryRun = 'skipped: this connection offers no product update operation';
 		return report;
 	}

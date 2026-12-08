@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig, pluginName } from './lib/config.mjs';
 
 const MCPB = '@anthropic-ai/mcpb@2.1.2';
 const DIST = path.join( ROOT, 'dist' );
+// The bundle's dependency tree, locked. It lives outside platforms/ because the build removes what it did not generate there.
+const MCPB_LOCK = path.join( ROOT, 'src', 'mcpb', 'package-lock.json' );
 
 function run( command, argv, cwd ) {
 	const result = spawnSync( command, argv, { cwd, stdio: 'inherit' } );
@@ -27,9 +29,26 @@ export function stageMcpb( config ) {
 	rmSync( stage, { recursive: true, force: true } );
 	mkdirSync( path.dirname( stage ), { recursive: true } );
 	cpSync( source, stage, { recursive: true } );
+	// Install exactly what the lockfile names, and fail if it no longer matches package.json.
 	// Scripts stay off: the bundle only needs the files.
-	run( 'npm', [ 'install', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock' ], path.join( stage, 'server' ) );
+	copyFileSync( MCPB_LOCK, path.join( stage, 'server', 'package-lock.json' ) );
+	run( 'npm', [ 'ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund' ], path.join( stage, 'server' ) );
 	return stage;
+}
+
+/**
+ * Rewrite the bundle's lockfile from the generated server/package.json. Run it after changing the bridge version.
+ */
+export function lockMcpb() {
+	const config = loadConfig();
+	const work = path.join( DIST, 'stage', 'mcpb-lock' );
+	rmSync( work, { recursive: true, force: true } );
+	mkdirSync( work, { recursive: true } );
+	copyFileSync( path.join( ROOT, config.platforms[ 'claude-desktop' ].package, pluginName( config, 'self-hosted' ), 'server', 'package.json' ), path.join( work, 'package.json' ) );
+	run( 'npm', [ 'install', '--package-lock-only', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--registry=https://registry.npmjs.org/', '--@automattic:registry=https://registry.npmjs.org/' ], work );
+	mkdirSync( path.dirname( MCPB_LOCK ), { recursive: true } );
+	copyFileSync( path.join( work, 'package-lock.json' ), MCPB_LOCK );
+	console.log( `Wrote ${ path.relative( ROOT, MCPB_LOCK ) }` );
 }
 
 /**
@@ -63,7 +82,11 @@ export function pack( what = 'all' ) {
 
 if ( process.argv[ 1 ] && realpathSync( process.argv[ 1 ] ) === realpathSync( path.join( ROOT, 'src', 'pack.mjs' ) ) ) {
 	try {
-		pack( process.argv[ 2 ] ?? 'all' );
+		if ( process.argv[ 2 ] === 'lock' ) {
+			lockMcpb();
+		} else {
+			pack( process.argv[ 2 ] ?? 'all' );
+		}
 	} catch ( error ) {
 		console.error( error.message );
 		process.exit( 1 );
