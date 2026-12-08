@@ -11,7 +11,7 @@ gemini extensions install {{repo.url}} --ref gemini-{{selfHosted.plugin}}
 
 Gemini CLI asks for the connection details during install.
 
-From a copy of this repository you can also install a folder directly, for example `gemini extensions install ./platforms/gemini-cli/{{hosted.plugin}}`.
+Those two branches are published with each release. If the command says the branch does not exist, there is no release yet: download this repository and install the folder instead, for example `gemini extensions install ./platforms/gemini-cli/{{hosted.plugin}}`.
 
 <!-- section: hosted -->
 1. During install, paste the URL you copied from your store when asked for **Store connection URL**.

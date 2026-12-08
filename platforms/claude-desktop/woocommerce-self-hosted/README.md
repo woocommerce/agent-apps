@@ -8,7 +8,7 @@ To build the `.mcpb` file from this folder run `pnpm pack:mcpb` at the repositor
 
 ## Install
 
-1. Download `woocommerce-self-hosted.mcpb` from the latest release at https://github.com/woocommerce/agent-apps/releases.
+1. Download `woocommerce-self-hosted-0.1.0.mcpb` from the latest release at https://github.com/woocommerce/agent-apps/releases.
 2. In Claude Desktop open **Settings > Extensions > Advanced settings > Install Extension…** and choose the file. Double-clicking the file also works.
 
 ## Connect: Self-hosted
