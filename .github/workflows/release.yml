@@ -54,9 +54,20 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The commit the build job checked, not the tag: a tag moved between the jobs must not be what gets published.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
+      # Starting the workflow again for a version that is already out would put its files back on the Gemini branches.
+      - name: The release must not exist yet
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists; nothing is published twice."
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: packages
@@ -69,7 +80,7 @@ jobs:
             git subtree split --prefix="platforms/gemini-cli/$name" --branch "gemini-$name"
             git push --force origin "gemini-$name"
           done
-      # Last, so a run that failed earlier can be started again: the branch pushes above can be repeated, this cannot.
+      # Last, so a run that failed before this step can be started again: the branch pushes above can be repeated, this cannot.
       - name: Attach packages to the release
         run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
         env:
