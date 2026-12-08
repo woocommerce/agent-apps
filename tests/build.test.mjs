@@ -37,6 +37,11 @@ test( 'every package folder carries the license text', () => {
 	for ( const folder of folders ) {
 		assert.match( files.get( `${ folder }/LICENSE` ).toString(), /GNU GENERAL PUBLIC LICENSE/, folder );
 	}
+	const standalone = [ ...files.keys() ].filter( ( rel ) => /^skills\/[^/]+\/SKILL\.md$/.test( rel ) ).map( ( rel ) => rel.slice( 0, -'/SKILL.md'.length ) );
+	assert.ok( standalone.length >= 7 );
+	for ( const folder of standalone ) {
+		assert.ok( files.has( `${ folder }/LICENSE` ), folder );
+	}
 } );
 
 test( 'docs/platforms.md lists every target with its status', () => {

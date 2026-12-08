@@ -28,12 +28,15 @@ export async function generateAll( config ) {
 			files.set( rel, content );
 		}
 	}
-	// Each package folder is downloaded or installed on its own, so each carries the license text.
+	// Each package folder and standalone skill is downloaded or installed on its own, so each carries the license text.
+	// The registry entry is one metadata file that the registry stores as a record; no folder of it is distributed.
 	const license = readFileSync( path.join( ROOT, 'LICENSE' ) );
 	for ( const rel of [ ...files.keys() ] ) {
 		const parts = rel.split( '/' );
 		if ( parts[ 0 ] === 'platforms' && parts.length > 3 ) {
 			files.set( `${ parts.slice( 0, 3 ).join( '/' ) }/LICENSE`, license );
+		} else if ( parts[ 0 ] === 'skills' && parts.length >= 3 ) {
+			files.set( `skills/${ parts[ 1 ] }/LICENSE`, license );
 		}
 	}
 	for ( const id of guideIds( config ) ) {
