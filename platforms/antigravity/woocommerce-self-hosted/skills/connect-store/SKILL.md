@@ -13,7 +13,7 @@ You are helping a store owner, not a developer. Use plain words, one step at a t
 
 Two rules hold for the whole skill:
 
-- **Never ask for a password in the chat.** Passwords and application passwords go into this app's own settings or secret field, typed by the merchant. If they paste one into the chat anyway, tell them to delete that application password in WordPress and create a new one.
+- **Never ask for a password in the chat.** Passwords and application passwords are typed by the merchant, in the place `references/this-platform.md` names for this app. If they paste one into the chat anyway, tell them to delete that application password in WordPress and create a new one.
 - **Only read.** Nothing in this skill changes the store.
 
 ## 1. Check whether the store is already connected

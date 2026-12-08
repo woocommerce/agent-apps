@@ -65,13 +65,13 @@ The Copilot cloud agent cannot sign in to a store this way; use Self-hosted ther
 
 **Copilot CLI** (needs Node.js 18 or newer)
 
-1. Keep the three values in a file that only you can read. In a terminal run:
+1. Keep the three values in a folder that only you can open. In a terminal run:
 
    ```sh
-   touch ~/.woocommerce-assistant && chmod 600 ~/.woocommerce-assistant
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
    ```
 
-   Open `~/.woocommerce-assistant` in a text editor and put these three lines in it:
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
@@ -79,12 +79,12 @@ The Copilot cloud agent cannot sign in to a store this way; use Self-hosted ther
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
 
-   Save the file and run `chmod 600 ~/.woocommerce-assistant` once more: some editors replace the file when they save, and the new one may be readable by others.
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
 
    Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
 
    ```sh
-   . ~/.woocommerce-assistant
+   . ~/.woocommerce-assistant/values
    ```
 
    Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
@@ -121,7 +121,7 @@ Your store must be reachable from the internet. In the repository's settings, cr
 
 The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat. The commands below ask for the pair without showing it, so it is not left in your terminal's history.
 
-- macOS or Linux, in Terminal: paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` (nothing shows while you type) and press Enter again. Ctrl-C cancels and leaves the terminal as it was.
+- macOS or Linux, in Terminal (bash or zsh): paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` (nothing shows while you type) and press Enter again. Ctrl-C cancels and leaves the terminal as it was.
 
   ```sh
   (trap 'stty echo' EXIT; trap 'exit 130' INT; stty -echo; IFS= read -r pair; printf '%s' "$pair" | base64 | tr -d '\n'; echo)

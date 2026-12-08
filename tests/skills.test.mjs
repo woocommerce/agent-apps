@@ -27,6 +27,7 @@ test( 'every skill sends the agent to the shared rules and to connect-store when
 test( 'connect-store asks Hosted or Self-hosted, never takes a password in chat, and verifies read-only', () => {
 	const text = read( 'connect-store' );
 	assert.match( text, /Never ask for a password in the chat/ );
+	assert.doesNotMatch( text, /secret field/, 'not every app has one; the platform steps say where the password goes' );
 	assert.match( text, /WooCommerce > Settings > WooCommerce AI/ );
 	assert.match( text, /Shop manager/ );
 	assert.match( text, /Application Passwords/ );
