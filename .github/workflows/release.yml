@@ -32,8 +32,6 @@ jobs:
           test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match app.version $version"; exit 1; }
       - run: pnpm check:generated
       - run: pnpm test
-      - name: Platform validators
-        run: pnpm validate --require=claude,mcpb,gemini
       - run: pnpm pack:all
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -42,6 +40,11 @@ jobs:
           path: |
             dist/*.mcpb
             dist/*.zip
+      # The validators download their own dependencies, so they run after the packages are uploaded and cannot
+      # change them. A failure here still fails the job, and the publish job does not start. The other validators
+      # ran in CI on this commit before it reached trunk.
+      - name: Platform validators
+        run: pnpm validate --require=claude,mcpb,gemini
 
   # Only git and gh run here. Nothing is installed, so nothing fetched from a registry sees the write token.
   publish:
@@ -58,10 +61,6 @@ jobs:
         with:
           name: packages
           path: dist
-      - name: Attach packages to the release
-        run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
       # Gemini CLI installs an extension from the root of a git ref, so each extension gets a branch of its own.
       - name: Publish the Gemini CLI extension branches
         run: |
@@ -70,3 +69,8 @@ jobs:
             git subtree split --prefix="platforms/gemini-cli/$name" --branch "gemini-$name"
             git push --force origin "gemini-$name"
           done
+      # Last, so a run that failed earlier can be started again: the branch pushes above can be repeated, this cannot.
+      - name: Attach packages to the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
