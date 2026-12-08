@@ -66,7 +66,7 @@ Description up to 100 characters. Name is a reverse-DNS namespace plus one slash
 
 ## Reviewer test store
 
-Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user, and enter its details in the submission form only. Never add them to this repository.
+Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
 
 ## Not verified
 

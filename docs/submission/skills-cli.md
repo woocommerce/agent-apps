@@ -66,7 +66,7 @@ Skill name up to 64 characters and equal to its folder name. Description up to 1
 
 ## Reviewer test store
 
-Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user, and enter its details in the submission form only. Never add them to this repository.
+Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
 
 ## Before you submit
 

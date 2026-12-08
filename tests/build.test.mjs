@@ -83,7 +83,7 @@ test( 'privacy notes describe what each package holds', () => {
 	assert.match( kit( 'mcp-registry' ), /connection settings only/ );
 	for ( const id of [ 'claude', 'claude-desktop', 'mcp-registry' ] ) {
 		assert.match( kit( id ), /Shop manager role/, id );
-		assert.doesNotMatch( kit( id ), /low-capability|two-factor/, id );
+		assert.doesNotMatch( kit( id ), /low-capability/, id );
 	}
 } );
 

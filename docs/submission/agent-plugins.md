@@ -67,7 +67,7 @@ Name up to 64 characters. Closed schema; only the listed top-level fields valida
 
 ## Reviewer test store
 
-Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user, and enter its details in the submission form only. Never add them to this repository.
+Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
 
 ## Known blockers for a full listing
 
