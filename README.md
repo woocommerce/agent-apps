@@ -103,7 +103,7 @@ To change anything, edit `app.config.yaml`, a skill in `skills/` or a template i
 
 - **Read-only by default.** A write needs a yes to that exact change, after the assistant has read the record, named the store and shown the before and after.
 - **Minimal customer data.** Counts and order numbers before names and emails. No bulk exports into the conversation.
-- **No secrets in the repository.** Passwords go into the platform's own secret field, never into a chat. CI scans every tracked file for anything that looks like a credential.
+- **No secrets in the repository.** Passwords go into the platform's own secret field where it has one, otherwise into a file on the merchant's own computer that only they can read; never into a chat. CI scans every tracked file for anything that looks like a credential, except the made-up samples in `tests/checks.test.mjs` that the scanner is tested with.
 - **Nothing is submitted from here.** The submission kits are for a person to use.
 
 ## Help and security
