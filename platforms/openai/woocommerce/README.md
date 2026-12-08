@@ -4,7 +4,7 @@
 
 WooCommerce for AI assistants connects your assistant to your own store through WordPress.com: sign in once, no passwords to copy. Ask for a sales report, what is running low, today's orders, a product by name or SKU, or a customer.
 
-**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted.
+**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it.
 
 ## Install
 

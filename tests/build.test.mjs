@@ -40,7 +40,7 @@ test( 'docs/platforms.md lists every target with its status', () => {
 
 test( 'the Hosted limits show in the guides and kits only while they are set', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
 	const on = await generateAll( limited );
@@ -53,7 +53,7 @@ test( 'the Hosted limits show in the guides and kits only while they are set', a
 
 test( 'a Hosted-only package says it is read-only and claims no write while Hosted is limited', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
 	const on = await generateAll( limited );
@@ -64,10 +64,15 @@ test( 'a Hosted-only package says it is read-only and claims no write while Host
 	assert.match( ui( on ).longDescription, /^Long read copy\. Merchant note\.$/ );
 	assert.match( chatgpt( on ).description, /^Read copy\. Merchant note\./ );
 	assert.doesNotMatch( chatgpt( on ).description + ui( on ).longDescription, /update products|create coupons|set up a coupon|self-hosted store/ );
+	assert.equal( ui( on ).shortDescription, 'Short read copy.' );
+	assert.equal( ui( off ).shortDescription, config.app.shortDescription );
+	assert.doesNotMatch( on.get( 'docs/submission/openai.md' ).toString(), /application password|Manage orders/ );
+	assert.match( on.get( 'platforms/agent-plugins/woocommerce/README.md' ).toString(), /has limits today.*Merchant note\./ );
+	assert.match( on.get( 'docs/submission/grok-build.md' ).toString(), /instructions \(skills\) only/ );
 	const bundle = `platforms/claude-desktop/${ pluginName( config, 'self-hosted' ) }`;
 	assert.doesNotMatch( JSON.parse( on.get( `${ bundle }/manifest.json` ).toString() ).long_description, /waits for your yes/ );
 	assert.doesNotMatch( on.get( `${ bundle }/README.md` ).toString(), /WordPress\.com \(Hosted\)|waits for you to confirm/ );
-	assert.doesNotMatch( on.get( 'docs/submission/claude-desktop.md' ).toString(), /\*\*Hosted:\*\*/ );
+	assert.doesNotMatch( on.get( 'docs/submission/claude-desktop.md' ).toString(), /Hosted/ );
 	assert.deepEqual( ui( off ).capabilities, [ 'Read', 'Write' ] );
 	for ( const rel of [ `platforms/claude/${ pluginName( config, 'hosted' ) }/.claude-plugin/plugin.json`, `platforms/claude/${ pluginName( config, 'hosted' ) }/README.md` ] ) {
 		assert.match( on.get( rel ).toString(), /Merchant note\./, rel );

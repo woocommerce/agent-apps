@@ -4,6 +4,8 @@
 
 WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.
 
+**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it.
+
 ## Install
 
 Install the package from this repository in your app. It is in `platforms/agent-plugins/woocommerce`. This adds the WooCommerce skills; the store itself is added in your app's MCP settings.
@@ -33,9 +35,9 @@ The step-by-step guide, including how to get your store ready, is at https://git
 
 ## What it can reach
 
-This package connects your assistant to your own store, through WordPress.com (Hosted) or directly (Self-hosted). It has no analytics and sends nothing to its publisher.
+This package holds the skills only. You add the connection to your own store yourself, through WordPress.com (Hosted) or directly (Self-hosted). It has no analytics and sends nothing to its publisher.
 
-Self-hosted uses a small bridge program, `@automattic/mcp-wordpress-remote@0.5.6`. Unless it is already inside the package, your computer downloads it from registry.npmjs.org the first time.
+Self-hosted uses a small bridge program, `@automattic/mcp-wordpress-remote@0.5.6`. Unless it is already inside the package, the computer that runs the connection downloads it from registry.npmjs.org the first time.
 
 What you ask and what your store answers pass through your assistant, under that assistant's own data policy.
 

@@ -31,7 +31,7 @@ The step-by-step guide, including how to get your store ready, is at https://git
 
 This package connects your assistant to your own store, directly (Self-hosted). It has no analytics and sends nothing to its publisher.
 
-Self-hosted uses a small bridge program, `@automattic/mcp-wordpress-remote@0.5.6`. Unless it is already inside the package, your computer downloads it from registry.npmjs.org the first time.
+Self-hosted uses a small bridge program, `@automattic/mcp-wordpress-remote@0.5.6`. Unless it is already inside the package, the computer that runs the connection downloads it from registry.npmjs.org the first time.
 
 What you ask and what your store answers pass through your assistant, under that assistant's own data policy.
 

@@ -1,5 +1,5 @@
 import { addUnder, json } from '../lib/files.mjs';
-import { MODES, describe, describeLong, icons, readme } from '../lib/package.mjs';
+import { MODES, describe, describeLong, describeShort, icons, readme } from '../lib/package.mjs';
 import { packageSkills } from '../lib/skills.mjs';
 
 const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
@@ -38,7 +38,7 @@ export default function generate( config, id ) {
 				onboardingSkill: './skills/connect-store/SKILL.md',
 				interface: {
 					displayName: app.displayName,
-					shortDescription: app.shortDescription,
+					shortDescription: describeShort( config, hostedOnly ? [ 'hosted' ] : MODES ),
 					longDescription: describeLong( config, { modes: hostedOnly ? [ 'hosted' ] : MODES } ),
 					developerName: app.publisher,
 					category: app.category,

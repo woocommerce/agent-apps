@@ -19,12 +19,10 @@ Nothing in this repository submits anything. This page collects what the person 
 | Field | Text |
 | --- | --- |
 | Name | WooCommerce |
-| Self-hosted variant name | WooCommerce (Self-hosted), package `woocommerce-self-hosted` |
 | Tagline | Run your WooCommerce store from your AI assistant. |
-| Short description (29 characters) | Manage your WooCommerce store |
-| One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
-| Description | Ask your AI assistant about your WooCommerce store: sales reports, stock, orders, products and customers. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store through WordPress.com: sign in once, no passwords to copy. Ask for a sales report, what is running low, today's orders, a product by name or SKU, or a customer. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted. |
+| Short description (27 characters) | Read your WooCommerce store |
+| Description | Ask your AI assistant about your WooCommerce store: sales reports, stock, orders, products and customers. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own store through WordPress.com: sign in once, no passwords to copy. Ask for a sales report, what is running low, today's orders, a product by name or SKU, or a customer. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -59,11 +57,9 @@ Name up to 64 characters. Display name and short description up to 30. Long desc
 
 - The package contains instructions (skills) and connection settings. It has no code of its own that collects, stores or sends data, and no analytics.
 - **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.
-- **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
-- Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the merchant's computer.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
-- Revoking access: delete the application password or the assistant's user (Self-hosted), or turn off the MCP server in WooCommerce AI (Hosted).
+- Revoking access: turn off the MCP server in WooCommerce AI (Hosted).
 
 ## Reviewer test store
 

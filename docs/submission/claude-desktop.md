@@ -11,14 +11,12 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `platforms/claude-desktop/woocommerce-self-hosted`
 - **Validate first:** `pnpm validate` (runs: mcpb validate manifest.json (from @anthropic-ai/mcpb))
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/claude-desktop.md
-- **Hosted is limited since 2026-12-07:** it connects and reads, but changes nothing, and on WooCommerce 11.3 or newer it only shows reports. Say so in the listing wherever Hosted is mentioned. See docs/platforms.md.
 
 ## Listing copy
 
 | Field | Text |
 | --- | --- |
 | Name | WooCommerce |
-| Self-hosted variant name | WooCommerce (Self-hosted), package `woocommerce-self-hosted` |
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
 | One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
@@ -61,7 +59,7 @@ Icon PNG, 512x512 recommended, 256x256 minimum. Node dependencies must be inside
 - The bridge is inside the bundle, pinned to `@automattic/mcp-wordpress-remote@0.5.6`.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - Without the skills, nothing in this package tells the assistant to confirm before a write or to limit the customer data it shows.
-- Revoking access: delete the application password or the assistant's user (Self-hosted), or turn off the MCP server in WooCommerce AI (Hosted).
+- Revoking access: delete the application password or the assistant's user (Self-hosted).
 
 ## Reviewer test store
 
