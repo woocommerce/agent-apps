@@ -31,6 +31,19 @@ test( 'every ready platform has a package, a connect guide and a submission kit'
 	}
 } );
 
+test( 'every package folder carries the license text', () => {
+	const folders = new Set( [ ...files.keys() ].filter( ( rel ) => rel.startsWith( 'platforms/' ) && rel.split( '/' ).length > 3 ).map( ( rel ) => rel.split( '/' ).slice( 0, 3 ).join( '/' ) ) );
+	assert.ok( folders.size >= 10 );
+	for ( const folder of folders ) {
+		assert.match( files.get( `${ folder }/LICENSE` ).toString(), /GNU GENERAL PUBLIC LICENSE/, folder );
+	}
+	const standalone = [ ...files.keys() ].filter( ( rel ) => /^skills\/[^/]+\/SKILL\.md$/.test( rel ) ).map( ( rel ) => rel.slice( 0, -'/SKILL.md'.length ) );
+	assert.ok( standalone.length >= 7 );
+	for ( const folder of standalone ) {
+		assert.ok( files.has( `${ folder }/LICENSE` ), folder );
+	}
+} );
+
 test( 'docs/platforms.md lists every target with its status', () => {
 	const doc = files.get( 'docs/platforms.md' );
 	for ( const platform of Object.values( config.platforms ) ) {

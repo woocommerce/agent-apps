@@ -20,7 +20,10 @@ export function sourceSkills( config ) {
 			throw new Error( `skills/${ name }/SKILL.md is missing` );
 		}
 		for ( const [ rel, content ] of tree ) {
-			files.set( `${ name }/${ rel }`, content );
+			// The build writes the license into each standalone skill; a package has one copy at its own root.
+			if ( rel !== 'LICENSE' ) {
+				files.set( `${ name }/${ rel }`, content );
+			}
 		}
 		for ( const [ rel, content ] of shared ) {
 			files.set( `${ name }/${ rel }`, content );
