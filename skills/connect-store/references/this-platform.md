@@ -12,12 +12,13 @@ Add a remote (HTTP) MCP server whose URL is the one copied from **WooCommerce > 
 
 If the app can send a request header, add a remote (HTTP) MCP server with the store connection URL and an `Authorization` header. The header value is `Basic ` followed by the base64 form of `username:application-password`; the merchant produces it on their own computer, not in the chat.
 
-If the app starts local servers instead, add one that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables, set by the merchant in the app's settings or their own shell:
+If the app starts local servers instead, add one that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables, set by the merchant in the app's settings or in a private file on their own computer, never in the chat:
 
 | Variable | Value |
 | --- | --- |
 | `WP_API_URL` | Store address followed by `/wp-json/mcp/mcp-adapter-default-server` |
 | `WP_API_USERNAME` | The assistant's WordPress username |
 | `WP_API_PASSWORD` | The application password |
+| `OAUTH_ENABLED` | `false`, so the bridge uses the application password and does not start a WordPress.com sign-in |
 
 Per-app guides are in `docs/connect/` of https://github.com/woocommerce/agent-apps.

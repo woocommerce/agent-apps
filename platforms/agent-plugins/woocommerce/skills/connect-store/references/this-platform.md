@@ -20,13 +20,29 @@ The Copilot cloud agent cannot sign in to a store this way; use Self-hosted ther
 
 **Copilot CLI** (needs Node.js 18 or newer)
 
-1. Put the three values in your shell profile (for example `~/.zshrc`), so the password is not saved in Copilot's settings:
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
    export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
 
 2. Add this server to `~/.copilot/mcp-config.json`, inside `"mcpServers"`:
 
@@ -58,10 +74,19 @@ Your store must be reachable from the internet. In the repository's settings, cr
 }
 ```
 
-The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat:
+The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat. The commands below ask for the pair without showing it, so it is not left in your terminal's history.
 
-- macOS or Linux, in Terminal: `printf '%s' 'USERNAME:APPLICATION PASSWORD' | base64`
-- Windows, in PowerShell: `[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('USERNAME:APPLICATION PASSWORD'))`
+- macOS or Linux, in Terminal (bash or zsh): paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` (nothing shows while you type) and press Enter again. Ctrl-C cancels and leaves the terminal as it was.
+
+  ```sh
+  (trap 'stty echo' EXIT; trap 'exit 130' INT; stty -echo; IFS= read -r pair; printf '%s' "$pair" | base64 | tr -d '\n'; echo)
+  ```
+
+- Windows, in PowerShell: paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` and press Enter again.
+
+  ```powershell
+  $pair = Read-Host -AsSecureString; [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([Net.NetworkCredential]::new('', $pair).Password)); Remove-Variable pair
+  ```
 
 The value to enter is `Basic ` followed by what that prints.
 
@@ -93,13 +118,31 @@ VS Code opens the WordPress.com approval page the first time the store is used.
 
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`) and restart VS Code, so the password is not saved in a settings file:
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
    export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
+
+   Quit VS Code completely and open it again so it sees the values. If the connection still says a value is missing, start VS Code from that new terminal with `code`, not from the Dock or the Start menu.
 
 2. Add this to `~/.copilot/mcp-config.json`:
 
@@ -148,13 +191,31 @@ Kiro opens the WordPress.com approval page the first time the store is used.
 
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`):
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
    export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
+
+   Quit Kiro completely and open it again so it sees the values. If the connection still says a value is missing, start Kiro from that new terminal, not from the Dock or the Start menu.
 
 2. In Kiro's settings add `WP_API_URL`, `WP_API_USERNAME` and `WP_API_PASSWORD` to **Mcp Approved Env Vars**.
 3. Add this to `~/.kiro/settings/mcp.json`:
@@ -188,7 +249,7 @@ In your app's MCP settings add a remote (HTTP) server named `woocommerce` whose 
 
 ### Self-hosted
 
-You need Node.js 18 or newer. In your app's MCP settings add a local server named `woocommerce` that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables, set in the app's settings or your own shell:
+You need Node.js 18 or newer. In your app's MCP settings add a local server named `woocommerce` that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables. Set them in the app's settings where it has a place for secrets:
 
 | Variable | Value |
 | --- | --- |
@@ -196,3 +257,29 @@ You need Node.js 18 or newer. In your app's MCP settings add a local server name
 | `WP_API_USERNAME` | The assistant's WordPress username |
 | `WP_API_PASSWORD` | The application password |
 | `OAUTH_ENABLED` | `false` |
+
+If the app has no place for secrets and reads the values from your environment instead:
+
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
+
+   ```sh
+   export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
+   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
+   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
+   ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.

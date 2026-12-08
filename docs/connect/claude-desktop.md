@@ -19,7 +19,7 @@ This connection does not include the WooCommerce skills, so nothing tells your a
 
 If adding it asks for your store's details, do Step 2 first and come back: Step 2 is where you get them.
 
-1. Download `woocommerce-self-hosted.mcpb` from the latest release at https://github.com/woocommerce/agent-apps/releases.
+1. Download `woocommerce-self-hosted-0.1.0.mcpb` from the latest release at https://github.com/woocommerce/agent-apps/releases.
 2. In Claude Desktop open **Settings > Extensions > Advanced settings > Install Extension…** and choose the file. Double-clicking the file also works.
 
 ## Step 2. Get your store ready
@@ -40,7 +40,7 @@ If adding it asks for your store's details, do Step 2 first and come back: Step 
 
 Your **store connection URL** is your store address followed by `/wp-json/mcp/mcp-adapter-default-server`, for example `https://example.com/wp-json/mcp/mcp-adapter-default-server`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.
 
 ## Step 3. Connect
 

@@ -1,5 +1,5 @@
 <!-- section: install -->
-1. Download `{{selfHosted.plugin}}.mcpb` from the latest release at {{repo.url}}/releases.
+1. Download `{{selfHosted.plugin}}-{{app.version}}.mcpb` from the latest release at {{repo.url}}/releases.
 2. In Claude Desktop open **Settings > Extensions > Advanced settings > Install Extension…** and choose the file. Double-clicking the file also works.
 
 <!-- section: hosted -->

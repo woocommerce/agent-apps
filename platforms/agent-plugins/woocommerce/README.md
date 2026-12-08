@@ -20,7 +20,7 @@ In your app's MCP settings add a remote (HTTP) server named `woocommerce` whose 
 
 For any WooCommerce store. Uses your store address and a WordPress application password.
 
-You need Node.js 18 or newer. In your app's MCP settings add a local server named `woocommerce` that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables, set in the app's settings or your own shell:
+You need Node.js 18 or newer. In your app's MCP settings add a local server named `woocommerce` that runs `npx -y @automattic/mcp-wordpress-remote@0.5.6` with these environment variables. Set them in the app's settings where it has a place for secrets:
 
 | Variable | Value |
 | --- | --- |
@@ -28,6 +28,32 @@ You need Node.js 18 or newer. In your app's MCP settings add a local server name
 | `WP_API_USERNAME` | The assistant's WordPress username |
 | `WP_API_PASSWORD` | The application password |
 | `OAUTH_ENABLED` | `false` |
+
+If the app has no place for secrets and reads the values from your environment instead:
+
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
+
+   ```sh
+   export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
+   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
+   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
+   ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
 
 ## Full guide
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -20,6 +20,8 @@ const args = process.argv.slice( 2 );
 const required = ( args.find( ( arg ) => arg.startsWith( '--require=' ) )?.slice( 10 ) ?? process.env.VALIDATE_REQUIRE ?? '' ).split( ',' ).filter( Boolean );
 const only = args.find( ( arg ) => arg.startsWith( '--only=' ) )?.slice( 7 );
 const results = [];
+// The only tracked file the credential scan leaves out: the made-up samples the scanner itself is tested with.
+const SCAN_SKIPPED = [ 'tests/checks.test.mjs' ];
 const TOOLS = [ 'claude', 'mcpb', 'gemini', 'mcp-publisher', 'skills-ref', 'grok', 'agy', 'muse' ];
 
 const readJson = ( rel ) => JSON.parse( readFileSync( path.join( ROOT, rel ), 'utf8' ) );
@@ -138,11 +140,10 @@ const platformChecks = {
 const { diffs } = await build( true );
 record( 'all', 'generated files are up to date (pnpm build:all)', diffs );
 const generated = readTree( path.join( ROOT, 'platforms' ) );
-record( 'all', 'no credentials in generated packages, skills or docs', [
-	...scanSecrets( generated ),
-	...scanSecrets( readTree( path.join( ROOT, 'skills' ) ) ),
-	...scanSecrets( readTree( path.join( ROOT, 'docs' ) ) ),
-] );
+// Every tracked file, not only the output: a credential pasted into a template or the manifest is copied everywhere.
+// SCAN_SKIPPED holds the made-up samples the scanner is tested with. Without git (a ZIP download) nothing is listed, and the check fails.
+const tracked = ( spawnSync( 'git', [ 'ls-files', '-z' ], { cwd: ROOT, encoding: 'utf8' } ).stdout ?? '' ).split( '\0' ).filter( ( rel ) => rel && ! SCAN_SKIPPED.includes( rel ) && existsSync( path.join( ROOT, rel ) ) );
+record( 'all', `no credentials in any tracked file (${ tracked.length } files)`, tracked.length ? scanSecrets( new Map( tracked.map( ( rel ) => [ rel, readFileSync( path.join( ROOT, rel ) ) ] ) ) ) : [ 'git ls-files listed nothing, so nothing was scanned' ] );
 const launcherProblems = [];
 const skillProblems = [];
 const skillRoots = new Set();

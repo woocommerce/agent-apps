@@ -314,6 +314,7 @@ What phase 2 adds:
 **Not verified:**
 
 - Review criteria and timeline for the partner marketplace.
+- Whether a `variables` entry can be marked as a secret. The documentation names no such field and `agy plugin validate --strict` accepts any, so the application password is declared as a plain variable and may be shown as typed.
 
 **Sources:**
 

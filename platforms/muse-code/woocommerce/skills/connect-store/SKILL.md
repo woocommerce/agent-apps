@@ -13,7 +13,7 @@ You are helping a store owner, not a developer. Use plain words, one step at a t
 
 Two rules hold for the whole skill:
 
-- **Never ask for a password in the chat.** Passwords and application passwords go into this app's own settings or secret field, typed by the merchant. If they paste one into the chat anyway, tell them to delete that application password in WordPress and create a new one.
+- **Never ask for a password in the chat.** Passwords and application passwords are typed by the merchant, in the place `references/this-platform.md` names for this app. If they paste one into the chat anyway, tell them to delete that application password in WordPress and create a new one.
 - **Only read.** Nothing in this skill changes the store.
 
 ## 1. Check whether the store is already connected
@@ -51,7 +51,7 @@ Give these one at a time. Each has a quick check, so you know which step failed 
 6. **Enter the connection details in this app.** `references/this-platform.md` says exactly where. The three values are:
    - Store connection URL: the store address followed by `/wp-json/mcp/mcp-adapter-default-server`
    - Username: the user from step 4
-   - Application password: from step 5, typed into the app's secret field, never into the chat
+   - Application password: from step 5, entered where `references/this-platform.md` says, never into the chat
 
 Then go to step 5.
 

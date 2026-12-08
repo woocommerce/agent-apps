@@ -23,7 +23,7 @@ Add a remote (HTTP) MCP server named `{{app.name}}` whose URL is the one you cop
 | Factory Droid | `droid mcp add {{app.name}} PASTE-YOUR-STORE-CONNECTION-URL --type http` |
 
 <!-- section: self-hosted -->
-You need Node.js 18 or newer. Add a local MCP server named `{{app.name}}` that runs `npx -y {{proxy.spec}}` with these environment variables. Set them in the app's settings where it has a place for secrets, otherwise in your own shell profile:
+You need Node.js 18 or newer. Add a local MCP server named `{{app.name}}` that runs `npx -y {{proxy.spec}}` with these environment variables. Set them in the app's settings where it has a place for secrets:
 
 | Variable | Value |
 | --- | --- |
@@ -31,6 +31,10 @@ You need Node.js 18 or newer. Add a local MCP server named `{{app.name}}` that r
 | `WP_API_USERNAME` | The assistant's WordPress username |
 | `WP_API_PASSWORD` | The application password |
 | `OAUTH_ENABLED` | `false` |
+
+If the app has no place for secrets and reads the values from your environment instead:
+
+{{> shell-values}}
 
 <!-- section: notes -->
 Each app names these settings a little differently. If yours is not listed, look for **MCP servers**, **Extensions**, **Tools** or **Connectors** in its settings.

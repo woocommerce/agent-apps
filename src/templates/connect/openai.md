@@ -37,13 +37,7 @@ Not available. ChatGPT can only sign in to a store through WordPress.com; it has
 
 **Codex** (needs Node.js 18 or newer)
 
-1. Put the three values in your shell profile (for example `~/.zshrc`), so the password is not saved in Codex's settings:
-
-   ```sh
-   export WP_API_URL="https://YOUR-STORE{{selfHosted.endpointPath}}"
-   export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
-   export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
-   ```
+{{> shell-values}}
 
 2. Add this to `~/.codex/config.toml`:
 

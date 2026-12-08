@@ -45,7 +45,7 @@ This adds the WooCommerce skills. The store itself is added with one more comman
 
 Your **store connection URL** is your store address followed by `/wp-json/mcp/mcp-adapter-default-server`, for example `https://example.com/wp-json/mcp/mcp-adapter-default-server`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.
 
 ## Step 3. Connect
 
@@ -65,13 +65,29 @@ The Copilot cloud agent cannot sign in to a store this way; use Self-hosted ther
 
 **Copilot CLI** (needs Node.js 18 or newer)
 
-1. Put the three values in your shell profile (for example `~/.zshrc`), so the password is not saved in Copilot's settings:
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
    export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
 
 2. Add this server to `~/.copilot/mcp-config.json`, inside `"mcpServers"`:
 
@@ -103,10 +119,19 @@ Your store must be reachable from the internet. In the repository's settings, cr
 }
 ```
 
-The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat:
+The header value is the word `Basic`, a space, and then your username and application password joined by a colon and base64-encoded. Make it on your own computer, never in a chat. The commands below ask for the pair without showing it, so it is not left in your terminal's history.
 
-- macOS or Linux, in Terminal: `printf '%s' 'USERNAME:APPLICATION PASSWORD' | base64`
-- Windows, in PowerShell: `[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('USERNAME:APPLICATION PASSWORD'))`
+- macOS or Linux, in Terminal (bash or zsh): paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` (nothing shows while you type) and press Enter again. Ctrl-C cancels and leaves the terminal as it was.
+
+  ```sh
+  (trap 'stty echo' EXIT; trap 'exit 130' INT; stty -echo; IFS= read -r pair; printf '%s' "$pair" | base64 | tr -d '\n'; echo)
+  ```
+
+- Windows, in PowerShell: paste the line below and press Enter. Then type `USERNAME:APPLICATION PASSWORD` and press Enter again.
+
+  ```powershell
+  $pair = Read-Host -AsSecureString; [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([Net.NetworkCredential]::new('', $pair).Password)); Remove-Variable pair
+  ```
 
 The value to enter is `Basic ` followed by what that prints.
 

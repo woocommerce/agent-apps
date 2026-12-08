@@ -6,4 +6,4 @@
 
 Your **store connection URL** is your store address followed by `{{selfHosted.endpointPath}}`, for example `{{selfHosted.urlExample}}`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.

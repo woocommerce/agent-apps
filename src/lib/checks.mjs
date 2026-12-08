@@ -119,7 +119,7 @@ export function checkPinnedLaunchers( value ) {
 const SECRET_PATTERNS = [
 	[ /\b[A-Za-z0-9]{4}( [A-Za-z0-9]{4}){5}\b/, 'something shaped like a WordPress application password' ],
 	[ /\bBasic [A-Za-z0-9+/]{20,}={0,2}/, 'an encoded Basic authorization value' ],
-	[ /\bBearer [A-Za-z0-9._-]{24,}/, 'a bearer token' ],
+	[ /\bBearer [A-Za-z0-9._+/=-]{24,}/, 'a bearer token' ],
 	[ /\b(ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{20,}/, 'a GitHub token' ],
 	[ /\bsk-[A-Za-z0-9_-]{20,}/, 'an API key' ],
 	[ /-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'a private key' ],

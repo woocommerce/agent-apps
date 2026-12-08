@@ -41,7 +41,7 @@ This adds the WooCommerce skills. The store itself is added in the next step.
 
 Your **store connection URL** is your store address followed by `/wp-json/mcp/mcp-adapter-default-server`, for example `https://example.com/wp-json/mcp/mcp-adapter-default-server`.
 
-Never paste the application password into a chat. It only goes into the settings field described below.
+Never paste the application password into a chat. It only goes where the next step says.
 
 ## Step 3. Connect
 
@@ -65,13 +65,31 @@ Kiro opens the WordPress.com approval page the first time the store is used.
 
 You need Node.js 18 or newer.
 
-1. Put the three values in your shell profile (for example `~/.zshrc`):
+1. Keep the three values in a folder that only you can open. In a terminal run:
+
+   ```sh
+   mkdir -p ~/.woocommerce-assistant && chmod 700 ~/.woocommerce-assistant
+   ```
+
+   In a text editor, create the file `~/.woocommerce-assistant/values` and put these three lines in it:
 
    ```sh
    export WP_API_URL="https://YOUR-STORE/wp-json/mcp/mcp-adapter-default-server"
    export WP_API_USERNAME="YOUR-ASSISTANT-USERNAME"
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
+
+   Nobody else can open that folder, so the file in it stays private however your editor saves it.
+
+   Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
+
+   ```sh
+   . ~/.woocommerce-assistant/values
+   ```
+
+   Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
+
+   Quit Kiro completely and open it again so it sees the values. If the connection still says a value is missing, start Kiro from that new terminal, not from the Dock or the Start menu.
 
 2. In Kiro's settings add `WP_API_URL`, `WP_API_USERNAME` and `WP_API_PASSWORD` to **Mcp Approved Env Vars**.
 3. Add this to `~/.kiro/settings/mcp.json`:

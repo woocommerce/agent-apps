@@ -73,6 +73,7 @@ Most reviewers need a store to test against. Prepare a staging store with sample
 Check these while filling in the form:
 
 - Review criteria and timeline for the partner marketplace.
+- Whether a `variables` entry can be marked as a secret. The documentation names no such field and `agy plugin validate --strict` accepts any, so the application password is declared as a plain variable and may be shown as typed.
 
 ## Before you submit
 
