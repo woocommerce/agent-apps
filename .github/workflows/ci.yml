@@ -39,8 +39,6 @@ jobs:
           tar xzf mcp-publisher.tar.gz mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/
           rm mcp-publisher.tar.gz
-      - name: Platform validators
-        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref
       - name: Packages build
         run: pnpm pack:all
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -49,6 +47,9 @@ jobs:
           path: |
             dist/*.mcpb
             dist/*.zip
+      # After the packages are uploaded: the validators download their own dependencies and must not be able to change them.
+      - name: Platform validators
+        run: pnpm validate --require=claude,mcpb,gemini,mcp-publisher,skills-ref
 
   # The vendor CLIs are installed with each vendor's own script, and two of those cannot be pinned.
   # They run in a job of their own: no cache to write, no secrets, and nothing packaged from it.
