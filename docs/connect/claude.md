@@ -4,7 +4,7 @@
 
 Run your WooCommerce store from your AI assistant. This guide is for store owners; you do not need to be technical. It covers: Claude Code, Claude Cowork, claude.ai chat, Claude Desktop.
 
-Your assistant can only read your store until you ask it to change something, and it shows you every change before making it.
+The WooCommerce skills tell your assistant to only read your store until you ask it to change something, and to show you every change before making it.
 
 ## Pick how to connect
 

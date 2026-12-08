@@ -38,7 +38,13 @@ The step-by-step guide, including how to get your store ready, is at https://git
 
 ## What it can reach
 
-This package talks to one place only: your own store, either through WordPress.com (Hosted) or directly (Self-hosted). It sends nothing anywhere else. Your assistant reads by default and asks before every change.
+This package connects your assistant to your own store, through WordPress.com (Hosted) or directly (Self-hosted). It has no analytics and sends nothing to its publisher.
+
+Self-hosted uses a small bridge program, `@automattic/mcp-wordpress-remote@0.5.6`. Unless it is already inside the package, your computer downloads it from registry.npmjs.org the first time.
+
+What you ask and what your store answers pass through your assistant, under that assistant's own data policy.
+
+The skills in this package tell your assistant to read by default and to ask before every change.
 
 ## License
 

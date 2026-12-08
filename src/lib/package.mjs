@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, pluginName } from './config.mjs';
+import { ROOT, pluginName, proxyLauncher } from './config.mjs';
 import { connectSections } from './templates.mjs';
 
 export const MODES = [ 'hosted', 'self-hosted' ];
@@ -13,7 +13,30 @@ export const MODES = [ 'hosted', 'self-hosted' ];
  * @return {string} Description.
  */
 export function describe( config, mode ) {
-	return mode ? `${ config.app.description } ${ config.modes[ mode ].summary }` : config.app.description;
+	return mode ? `${ config.app.description } ${ config.modes[ mode ].summary }${ mode === 'hosted' ? hostedNote( config ) : '' }` : config.app.description;
+}
+
+/**
+ * What a Hosted-only package has to add to its copy while Hosted offers less than Self-hosted.
+ *
+ * @param {object} config Manifest.
+ * @return {string} The merchant note with a leading space, or an empty string.
+ */
+export function hostedNote( config ) {
+	const { limited } = config.modes.hosted;
+	return limited ? ` ${ limited.merchant.trim() }` : '';
+}
+
+/**
+ * Whether a platform's package carries the skills. A bundle or a registry entry is a connection only.
+ *
+ * @param {object} config Manifest.
+ * @param {string} id     Platform id.
+ * @return {boolean} True when the assistant loads the skills with this package.
+ */
+export function carriesSkills( config, id ) {
+	const platform = config.platforms[ id ];
+	return platform.status !== 'guide' && ! [ 'mcpb', 'mcp-registry' ].includes( platform.generator );
 }
 
 /**
@@ -82,6 +105,9 @@ export function readme( config, id, { title, modes = MODES, note = '' } ) {
 	if ( note ) {
 		out.push( note, '' );
 	}
+	if ( modes.length === 1 && modes[ 0 ] === 'hosted' && config.modes.hosted.limited ) {
+		out.push( `**${ config.modes.hosted.label } has limits today.**${ hostedNote( config ) }`, '' );
+	}
 	out.push( '## Install', '', parts.install, '' );
 	for ( const mode of modes ) {
 		if ( parts[ mode ] ) {
@@ -95,7 +121,14 @@ export function readme( config, id, { title, modes = MODES, note = '' } ) {
 		'',
 		'## What it can reach',
 		'',
-		`This package talks to one place only: your own store, either through WordPress.com (Hosted) or directly (Self-hosted). It sends nothing anywhere else. Your assistant reads by default and asks before every change.`,
+		'This package connects your assistant to your own store, through WordPress.com (Hosted) or directly (Self-hosted). It has no analytics and sends nothing to its publisher.',
+		'',
+		...( modes.includes( 'self-hosted' ) ? [ `Self-hosted uses a small bridge program, \`${ proxyLauncher( config ).spec }\`. Unless it is already inside the package, your computer downloads it from registry.npmjs.org the first time.`, '' ] : [] ),
+		'What you ask and what your store answers pass through your assistant, under that assistant\'s own data policy.',
+		'',
+		carriesSkills( config, id )
+			? 'The skills in this package tell your assistant to read by default and to ask before every change.'
+			: 'This package carries no skills, so nothing in it tells your assistant to ask before a change. Check each change it proposes.',
 		'',
 		'## License',
 		'',

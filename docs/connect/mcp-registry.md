@@ -4,7 +4,7 @@
 
 Run your WooCommerce store from your AI assistant. This guide is for store owners; you do not need to be technical. It covers: Official MCP Registry; read by the GitHub MCP Registry, VS Code, Devin and Zed.
 
-Your assistant can only read your store until you ask it to change something, and it shows you every change before making it.
+This connection does not include the WooCommerce skills, so nothing tells your assistant to ask before it changes something. Check each change it proposes.
 
 ## Pick how to connect
 

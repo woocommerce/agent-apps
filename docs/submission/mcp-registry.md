@@ -56,16 +56,17 @@ Description up to 100 characters. Name is a reverse-DNS namespace plus one slash
 
 ## Privacy notes
 
-- The package contains instructions (skills) and connection settings. It has no code of its own that collects, stores or sends data, and no analytics.
+- The package contains connection settings only. It has no skills, no code of its own and no analytics.
 - **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.
-- **Self-hosted:** the assistant talks directly to the merchant's own store. The merchant enters a WordPress application password for a dedicated low-capability user into the platform's own secret field. The local bridge is `@automattic/mcp-wordpress-remote@0.5.6`, pinned.
+- **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
+- Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the merchant's computer.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
-- The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, and to confirm before every write.
+- Without the skills, nothing in this package tells the assistant to confirm before a write or to limit the customer data it shows.
 - Revoking access: delete the application password or the assistant's user (Self-hosted), or turn off the MCP server in WooCommerce AI (Hosted).
 
 ## Reviewer test store
 
-Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
+Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user, and enter its details in the submission form only. Never add them to this repository.
 
 ## Not verified
 
