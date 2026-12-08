@@ -18,7 +18,13 @@ const challenge = crypto.createHash( 'sha256' ).update( verifier ).digest( 'base
 const state = crypto.randomBytes( 12 ).toString( 'hex' );
 const url = `${ AS }/authorize?` + new URLSearchParams( { response_type: 'code', client_id: reg.client_id, redirect_uri: redirect, code_challenge: challenge, code_challenge_method: 'S256', state, resource } );
 const server = http.createServer( async ( req, res ) => {
-	const u = new URL( req.url, redirect );
+	let u;
+	try {
+		u = new URL( req.url, redirect );
+	} catch {
+		res.end();
+		return;
+	}
 	if ( u.pathname !== '/callback' ) { res.end(); return; }
 	// A request that is not our own callback is ignored, so a stray local request cannot end the sign-in.
 	if ( u.searchParams.get( 'state' ) !== state ) { res.end(); return; }
