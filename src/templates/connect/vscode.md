@@ -26,7 +26,7 @@ You need Node.js 18 or newer.
 
 {{> shell-values}}
 
-   Restart VS Code afterwards so it sees the values.
+   Quit VS Code completely and open it again so it sees the values. If the connection still says a value is missing, start VS Code from that new terminal with `code`, not from the Dock or the Start menu.
 
 2. Add this to `~/.copilot/mcp-config.json`:
 

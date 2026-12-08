@@ -82,6 +82,8 @@ You need Node.js 18 or newer.
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
 
+   Save the file and run `chmod 600 ~/.woocommerce-assistant` once more: some editors replace the file when they save, and the new one may be readable by others.
+
    Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
 
    ```sh
@@ -90,7 +92,7 @@ You need Node.js 18 or newer.
 
    Do not put the password in the shell profile itself: profiles are often backed up or shared between computers. Programs you start from that terminal can read the three values, so use this on your own computer only.
 
-   Restart VS Code afterwards so it sees the values.
+   Quit VS Code completely and open it again so it sees the values. If the connection still says a value is missing, start VS Code from that new terminal with `code`, not from the Dock or the Start menu.
 
 2. Add this to `~/.copilot/mcp-config.json`:
 

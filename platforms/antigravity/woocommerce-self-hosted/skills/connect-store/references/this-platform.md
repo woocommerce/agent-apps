@@ -15,6 +15,8 @@ You need Node.js 18 or newer. Open the plugin's settings and fill in:
 - **WordPress username**: the user you created for the assistant
 - **Application password**: the one WordPress showed you for that user
 
+Antigravity may show the application password as you type it, so fill this in where nobody else can see your screen.
+
 Then switch the plugin on. The connection runs on your computer, so it is not available to Remote Agents.
 
 ## Notes

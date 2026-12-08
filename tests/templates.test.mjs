@@ -44,7 +44,8 @@ test( 'no guide tells a merchant to put a password in a chat or on a command lin
 		assert.doesNotMatch( guide, /-e ['"]?WP_API_PASSWORD=[^$'\s]/, `${ id } passes the password as a literal argument` );
 		assert.doesNotMatch( guide, /--env WP_API_PASSWORD=[^$]/, id );
 		assert.doesNotMatch( guide, /['"]USERNAME:APPLICATION PASSWORD['"]\s*(\||\))/, `${ id } puts the password inside a command, where shell history keeps it` );
-		if ( /export WP_API_PASSWORD=/.test( guide ) ) {
+		assert.doesNotMatch( guide, /(in|or) your own shell/, `${ id } sends the password to the shell profile` );
+		if ( /export WP_API_PASSWORD=|shell profile/.test( guide ) ) {
 			assert.match( guide, /chmod 600 ~\/\.woocommerce-assistant/, `${ id } stores the password in a file without making it private` );
 			assert.doesNotMatch( guide, /Put the three values in your shell profile/, id );
 		}

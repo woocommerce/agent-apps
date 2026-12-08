@@ -23,6 +23,8 @@ You need Node.js 18 or newer.
 
 {{> shell-values}}
 
+   Quit Kiro completely and open it again so it sees the values. If the connection still says a value is missing, start Kiro from that new terminal, not from the Dock or the Start menu.
+
 2. In Kiro's settings add `WP_API_URL`, `WP_API_USERNAME` and `WP_API_PASSWORD` to **Mcp Approved Env Vars**.
 3. Add this to `~/.kiro/settings/mcp.json`:
 

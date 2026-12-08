@@ -51,7 +51,7 @@ Give these one at a time. Each has a quick check, so you know which step failed 
 6. **Enter the connection details in this app.** `references/this-platform.md` says exactly where. The three values are:
    - Store connection URL: the store address followed by `/wp-json/mcp/mcp-adapter-default-server`
    - Username: the user from step 4
-   - Application password: from step 5, typed into the app's secret field, never into the chat
+   - Application password: from step 5, entered where `references/this-platform.md` says, never into the chat
 
 Then go to step 5.
 

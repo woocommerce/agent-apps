@@ -29,6 +29,8 @@ You need Node.js 18 or newer.
    export WP_API_PASSWORD="YOUR APPLICATION PASSWORD"
    ```
 
+   Save the file and run `chmod 600 ~/.woocommerce-assistant` once more: some editors replace the file when they save, and the new one may be readable by others.
+
    Then add this line to your shell profile (for example `~/.zshrc`) and open a new terminal:
 
    ```sh
