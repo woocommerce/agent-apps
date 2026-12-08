@@ -45,7 +45,7 @@ export function lockMcpb() {
 	rmSync( work, { recursive: true, force: true } );
 	mkdirSync( work, { recursive: true } );
 	copyFileSync( path.join( ROOT, config.platforms[ 'claude-desktop' ].package, pluginName( config, 'self-hosted' ), 'server', 'package.json' ), path.join( work, 'package.json' ) );
-	run( 'npm', [ 'install', '--package-lock-only', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--registry=https://registry.npmjs.org/' ], work );
+	run( 'npm', [ 'install', '--package-lock-only', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--registry=https://registry.npmjs.org/', '--@automattic:registry=https://registry.npmjs.org/' ], work );
 	mkdirSync( path.dirname( MCPB_LOCK ), { recursive: true } );
 	copyFileSync( path.join( work, 'package-lock.json' ), MCPB_LOCK );
 	console.log( `Wrote ${ path.relative( ROOT, MCPB_LOCK ) }` );
