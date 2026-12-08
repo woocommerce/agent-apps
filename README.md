@@ -7,7 +7,7 @@ With the app installed and a store connected, a merchant can ask their assistant
 ## Status
 
 - **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
-- **Self-hosted** connections work on every platform that has a package. They are checked end to end in CI.
+- **Self-hosted** connections work on every platform that has a package. CI connects to a real store with each package's connection settings and runs the onboarding checks; it does not run the assistant apps themselves.
 - **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
 
 The work is in two phases. Phase 1 is everything above: the merchant gives the store's address once during setup. Phase 2 adds one-click listings in the directories that accept only one server address for all stores, and it waits on the WooCommerce AI hosted service. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
@@ -101,7 +101,7 @@ To change anything, edit `app.config.yaml`, a skill in `skills/` or a template i
 
 ## Rules the apps follow
 
-- **Read-only by default.** A write needs a yes to that exact change, after the assistant has read the record, named the store and shown the before and after.
+- **Read-only by default.** A write needs a yes to that exact change, after the assistant has read the record, named the store and shown the before and after. This is a rule in the skills, not a lock: nothing outside the assistant enforces it, and an assistant that connects without the skills ([custom connectors](docs/connect/custom-connector.md), the Claude Desktop extension, the registry entry) does not have it.
 - **Minimal customer data.** Counts and order numbers before names and emails. No bulk exports into the conversation.
 - **No secrets in the repository.** Passwords go into the platform's own secret field, never into a chat. CI scans the generated output for anything that looks like a credential.
 - **Nothing is submitted from here.** The submission kits are for a person to use.

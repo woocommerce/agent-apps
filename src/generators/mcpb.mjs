@@ -40,7 +40,7 @@ export default function generate( config, id ) {
 			display_name: displayName( config, mode ),
 			version: app.version,
 			description: app.shortDescription,
-			long_description: describe( config, mode ),
+			long_description: describe( config, mode, { skills: false } ),
 			author: app.author,
 			repository: { type: 'git', url: app.repository },
 			homepage: app.homepage,

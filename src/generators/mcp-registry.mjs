@@ -30,7 +30,7 @@ export default function generate( config, id ) {
 					url: hosted.urlTemplate,
 					variables: {
 						site: {
-							description: 'Hosted (store connected to WordPress.com): your store address without https://, for example example.com.',
+							description: `Hosted (store connected to WordPress.com${ config.modes.hosted.limited ? ', read-only today' : '' }): your store address without https://, for example example.com.`,
 							isRequired: true,
 						},
 					},

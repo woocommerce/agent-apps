@@ -1,5 +1,5 @@
 import { addUnder, json } from '../lib/files.mjs';
-import { describe, icons, readme } from '../lib/package.mjs';
+import { MODES, describe, describeLong, describeShort, icons, readme } from '../lib/package.mjs';
 import { packageSkills } from '../lib/skills.mjs';
 
 const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
@@ -22,11 +22,12 @@ export default function generate( config, id ) {
 	const hosted = config.modes.hosted.server;
 	const files = new Map();
 
-	const manifest = ( name, extra = {} ) => ( {
+	// The directory plugin has the Hosted connection only, so its copy and capabilities follow Hosted's limits.
+	const manifest = ( name, hostedOnly = false ) => ( {
 		$schema: PLUGIN_SCHEMA,
 		name,
 		version: app.version,
-		description: describe( config, null ),
+		description: describe( config, hostedOnly ? 'hosted' : null ),
 		author: app.author,
 		homepage: app.homepage,
 		repository: app.repository,
@@ -37,11 +38,11 @@ export default function generate( config, id ) {
 				onboardingSkill: './skills/connect-store/SKILL.md',
 				interface: {
 					displayName: app.displayName,
-					shortDescription: app.shortDescription,
-					longDescription: app.longDescription,
+					shortDescription: describeShort( config, hostedOnly ? [ 'hosted' ] : MODES ),
+					longDescription: describeLong( config, { modes: hostedOnly ? [ 'hosted' ] : MODES } ),
 					developerName: app.publisher,
 					category: app.category,
-					capabilities: [ 'Read', 'Write' ],
+					capabilities: hostedOnly && config.modes.hosted.limited ? [ 'Read' ] : [ 'Read', 'Write' ],
 					websiteURL: app.homepage,
 					supportURL: app.urls.support,
 					privacyPolicyURL: app.urls.privacy,
@@ -51,13 +52,12 @@ export default function generate( config, id ) {
 					composerIcon: './assets/icon.png',
 					logo: './assets/icon.png',
 				},
-				...extra,
 			},
 		},
 	} );
 
 	const directory = new Map();
-	directory.set( 'plugin.json', json( manifest( app.name ) ) );
+	directory.set( 'plugin.json', json( manifest( app.name, true ) ) );
 	directory.set(
 		'mcp.json',
 		json( {

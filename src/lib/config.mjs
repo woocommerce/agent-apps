@@ -64,6 +64,29 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 		errors.push( 'app.version must be a plain semver (1.2.3)' );
 	}
 	errors.push( ...checkListingCopy( config.app ) );
+	// Listing copy is assembled from these too, so they are held to the same wording rules, and none may be missing.
+	const limitedCopy = config.modes?.hosted?.limited ?? {};
+	const pieces = {
+		'app.promise': config.app?.promise,
+		'app.longPromise': config.app?.longPromise,
+		'modes.hosted.works': config.modes?.hosted?.works,
+		'modes.self-hosted.works': config.modes?.[ 'self-hosted' ]?.works,
+		...( config.modes?.hosted?.limited ? { 'modes.hosted.limited.merchant': limitedCopy.merchant, 'modes.hosted.limited.description': limitedCopy.description, 'modes.hosted.limited.longDescription': limitedCopy.longDescription, 'modes.hosted.limited.shortDescription': limitedCopy.shortDescription } : {} ),
+	};
+	for ( const [ name, text ] of Object.entries( pieces ) ) {
+		if ( typeof text !== 'string' || ! text.trim() ) {
+			errors.push( `${ name } is required: listing copy is built from it` );
+			continue;
+		}
+		for ( const [ pattern, what ] of COPY_BANNED ) {
+			if ( pattern.test( text ) ) {
+				errors.push( `${ name } must not contain ${ what }; see docs/brand.md` );
+			}
+		}
+	}
+	if ( ( limitedCopy.shortDescription ?? '' ).length > COPY_LIMITS.shortDescription ) {
+		errors.push( `modes.hosted.limited.shortDescription must be ${ COPY_LIMITS.shortDescription } characters or fewer` );
+	}
 	if ( ( config.app?.starterPrompts ?? [] ).length > 3 ) {
 		errors.push( 'app.starterPrompts allows at most 3 entries' );
 	}
@@ -73,8 +96,8 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 		}
 	}
 	const limited = config.modes?.hosted?.limited;
-	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
-		errors.push( 'modes.hosted.limited needs since, reason and merchant as text; delete the key when Hosted has caught up' );
+	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant', 'description', 'longDescription', 'shortDescription' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
+		errors.push( 'modes.hosted.limited needs since, reason, merchant, description, longDescription and shortDescription as text; delete the key when Hosted has caught up' );
 	}
 	const phases = config.phases;
 	if ( phases !== undefined && ! ( typeof phases?.one === 'string' && typeof phases?.two?.summary === 'string' && Array.isArray( phases.two.waits_on ) && phases.two.waits_on.length ) ) {

@@ -4,7 +4,7 @@
 
 Run your WooCommerce store from your AI assistant. This guide is for store owners; you do not need to be technical. It covers: Copilot CLI, Copilot app, Copilot in VS Code, Copilot cloud agent.
 
-Your assistant can only read your store until you ask it to change something, and it shows you every change before making it.
+The WooCommerce skills tell your assistant to only read your store until you ask it to change something, and to show you every change before making it.
 
 ## Pick how to connect
 
@@ -13,7 +13,7 @@ Your assistant can only read your store until you ask it to change something, an
 | **Hosted** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |
 | **Self-hosted** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |
 
-**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted.
+**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it.
 
 ## Step 1. Add WooCommerce to GitHub Copilot
 

@@ -53,7 +53,7 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 
 **Observed.** With a Shop manager, `core/get-site-info` answers "Permission denied", and 11.3.1 has no WooCommerce ability that returns the store's name.
 
-**Effect here.** The connect skill is meant to confirm "Connected to *Store name*: N products". With the recommended low-capability user it can only confirm the store address.
+**Effect here.** The connect skill is meant to confirm "Connected to *Store name*: N products". With the recommended Shop manager user it can only confirm the store address.
 
 **Ask.** A read-only store identity ability (name, address, currency) that Shop managers can run. If `woocommerce/store-settings-get` in a later release covers this, this gap closes on upgrade.
 
@@ -91,7 +91,7 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 
 ## 10. Hosted: WooCommerce 11.3 leaves the hosted server without its store tools
 
-**Status:** filed with the WooCommerce AI team on 2026-12-07. Their unreleased code already brings most store tools back on WooCommerce 11.3 (orders, customers, settings and others; not the product and coupon lists), so that part is waiting for a release after 0.9.0. A fix is proposed to them for the other part: the settings screen now says when the MCP Adapter is missing instead of showing a URL that answers "not found".
+**Status:** reported to the WooCommerce AI team on 2026-12-07.
 
 **Where:** WooCommerce AI (hosted server), with WooCommerce 11.3.0 or newer.
 
@@ -110,7 +110,7 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 
 ## 11. Hosted: no tool changes anything
 
-**Status:** filed with the WooCommerce AI team on 2026-12-07 as a question. Their server keeps write tools off the MCP connection on purpose, so this is their product decision, not a bug.
+**Status:** reported to the WooCommerce AI team on 2026-12-07, as a question.
 
 **Where:** WooCommerce AI (hosted server).
 
@@ -124,7 +124,7 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 
 **Status:** withdrawn on 2026-12-07. This was a mistake in the check, not a gap.
 
-The check turned off an option the hosted server does not read. With the right one (`wcai_mcp_progressive_enabled`, which is what the switch in **WooCommerce AI > Advanced** sets), the store's MCP route disappears and comes back as expected. Signed out, the hosted address answers the same `401` challenge whether the switch is on or off, so the switch can only be observed after sign-in.
+The check turned off the wrong setting. With the switch in **WooCommerce AI > Advanced**, the store's MCP route disappears and comes back as expected. Signed out, the hosted address answers the same `401` challenge whether the switch is on or off, so the switch can only be observed after sign-in.
 
 ## 13. Personal agents (Muse, and possibly Instinct) need a file and a sign-in the store does not have
 

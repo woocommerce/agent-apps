@@ -15,7 +15,7 @@
       "url": "https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1",
       "variables": {
         "site": {
-          "description": "Hosted (store connected to WordPress.com): your store address without https://, for example example.com.",
+          "description": "Hosted (store connected to WordPress.com, read-only today): your store address without https://, for example example.com.",
           "isRequired": true
         }
       }
