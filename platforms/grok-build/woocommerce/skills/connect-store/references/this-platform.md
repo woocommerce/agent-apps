@@ -2,13 +2,13 @@
 
 ## Hosted
 
-Run this once, with the URL you copied from your store:
+Run this once:
 
 ```sh
-grok mcp add --transport http woocommerce "PASTE-YOUR-STORE-CONNECTION-URL"
+grok mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
 ```
 
-The first time Grok uses the store, your browser opens the WordPress.com approval page.
+The first time Grok uses WooCommerce, your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 ## Self-hosted
 

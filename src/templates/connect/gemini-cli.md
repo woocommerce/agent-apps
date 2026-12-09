@@ -9,13 +9,13 @@ gemini extensions install {{repo.url}} --ref gemini-{{hosted.plugin}}
 gemini extensions install {{repo.url}} --ref gemini-{{selfHosted.plugin}}
 ```
 
-Gemini CLI asks for the connection details during install.
+For Self-hosted, Gemini CLI asks for the connection details during install. For Hosted, no URL is needed.
 
 Those two branches are published with each release. If the command says the branch does not exist, there is no release yet: download this repository and install the folder instead, for example `gemini extensions install ./platforms/gemini-cli/{{hosted.plugin}}`.
 
 <!-- section: hosted -->
-1. During install, paste the URL you copied from your store when asked for **Store connection URL**.
-2. Start `gemini` and type `/mcp auth {{app.name}}`. Your browser opens the WordPress.com approval page.
+1. Install **{{hosted.plugin}}** above. There is no store URL to enter.
+2. Start `gemini` and type `/mcp auth {{app.name}}`. Your browser opens the WordPress.com approval page. After approving, tell Gemini which store to work on in conversation.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer. During install, Gemini CLI asks for:

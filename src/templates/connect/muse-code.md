@@ -8,14 +8,14 @@ muse plugins install platforms/muse-code/{{app.name}}
 This adds the WooCommerce skills. The store itself is added with one more command below.
 
 <!-- section: hosted -->
-Run these once, with the URL you copied from your store:
+Run these once:
 
 ```sh
-muse mcp add {{app.name}} --url "PASTE-YOUR-STORE-CONNECTION-URL" --user
+muse mcp add {{app.name}} --url "{{hosted.url}}" --user
 muse mcp login {{app.name}}
 ```
 
-Your browser opens the WordPress.com approval page.
+Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.

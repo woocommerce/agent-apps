@@ -8,13 +8,13 @@ grok plugin install {{repo.slug}}#platforms/grok-build/{{app.name}}
 This adds the WooCommerce skills. The store itself is added with one more command below.
 
 <!-- section: hosted -->
-Run this once, with the URL you copied from your store:
+Run this once:
 
 ```sh
-grok mcp add --transport http {{app.name}} "PASTE-YOUR-STORE-CONNECTION-URL"
+grok mcp add --transport http {{app.name}} "{{hosted.url}}"
 ```
 
-The first time Grok uses the store, your browser opens the WordPress.com approval page.
+The first time Grok uses WooCommerce, your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.

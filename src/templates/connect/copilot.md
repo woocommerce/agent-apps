@@ -8,13 +8,13 @@ copilot plugin install {{repo.slug}}:platforms/agent-plugins/{{app.name}}
 This adds the WooCommerce skills. The store itself is added with one more command below.
 
 <!-- section: hosted -->
-Run this once, with the URL you copied from your store:
+Run this once:
 
 ```sh
-copilot mcp add --transport http {{app.name}} "PASTE-YOUR-STORE-CONNECTION-URL"
+copilot mcp add --transport http {{app.name}} "{{hosted.url}}"
 ```
 
-Then start `copilot` and type `/mcp auth {{app.name}}`. Your browser opens the WordPress.com approval page.
+Then start `copilot` and type `/mcp auth {{app.name}}`. Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 The Copilot cloud agent cannot sign in to a store this way; use Self-hosted there.
 

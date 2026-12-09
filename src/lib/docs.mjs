@@ -71,12 +71,12 @@ export function connectGuide( config, id ) {
 		'',
 		'| | Use it when | You will need |',
 		'| --- | --- | --- |',
-		`| **${ hosted.label }** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |`,
+		`| **${ hosted.label }** | Your store runs WooCommerce 11.4 or newer and is connected to WordPress.com through **Jetpack**. | A WordPress.com account that manages the store. No passwords or store URLs to copy. |`,
 		`| **${ selfHosted.label }** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |`,
 		'',
 		hosted.limited
 			? `**${ hosted.label } has limits today.** ${ hosted.limited.merchant }`
-			: 'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
+			: 'Not sure? Check **Jetpack > Dashboard** in your store to see whether it is connected to WordPress.com. If it is (and runs WooCommerce 11.4 or newer), use Hosted.',
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
@@ -251,7 +251,7 @@ function privacyNotes( config, id ) {
 	}
 	return [
 		`- ${ holds }`,
-		...( listed.includes( 'hosted' ) ? [ `- **${ hosted.label }:** the assistant talks to the store through \`public-api.wordpress.com\`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.` ] : [] ),
+		...( listed.includes( 'hosted' ) ? [ `- **${ hosted.label }:** the assistant talks to the store through \`public-api.wordpress.com\`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.` ] : [] ),
 		...( listed.includes( 'self-hosted' ) ? [ `- **${ selfHosted.label }:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.` ] : [] ),
 		...( bundled ? [ `- The bridge is inside the bundle, pinned to \`${ bridge }\`.` ] : [] ),
 		...( ! bundled && listed.includes( 'self-hosted' ) && config.platforms[ id ].generator !== 'mcp-registry'
@@ -344,7 +344,7 @@ export function submissionKit( config, id, files ) {
 		'## Privacy notes',
 		'',
 		...privacyNotes( config, id ),
-		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ 'turn off the MCP server in WooCommerce AI (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
+		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ 'revoke the app under WordPress.com Connected Applications (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
 		'',
 		'## Reviewer test store',
 		'',

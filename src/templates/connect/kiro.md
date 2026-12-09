@@ -4,19 +4,19 @@ In Kiro open **Powers**, choose **Import power from a repository URL**, and ente
 This adds the WooCommerce skills. The store itself is added in the next step.
 
 <!-- section: hosted -->
-Add this to `~/.kiro/settings/mcp.json`, with the URL you copied from your store:
+Add this to `~/.kiro/settings/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "{{app.name}}": {
-      "url": "PASTE-YOUR-STORE-CONNECTION-URL"
+      "url": "{{hosted.url}}"
     }
   }
 }
 ```
 
-Kiro opens the WordPress.com approval page the first time the store is used.
+Kiro opens the WordPress.com approval page the first time WooCommerce is used. Choose which store to work on in conversation.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.

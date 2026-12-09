@@ -75,20 +75,20 @@ export function connections( config, mode, secrets, options = {} ) {
 	} else {
 		// A platform holds the OAuth token after sign-in and sends it as a bearer header; the run does the same.
 		const headers = { Authorization: `Bearer ${ secrets.token }` };
+		const hostedUrl = config.modes.hosted.server.url;
 		for ( const connection of out ) {
 			connection.server = { ...connection.server, headers };
 		}
 		const openai = Object.values( readJson( `platforms/openai/${ config.app.name }/mcp.json` ).mcpServers )[ 0 ];
 		out.push( {
-			label: `platforms/openai/${ config.app.name }/mcp.json (per-store URL template)`,
+			label: `platforms/openai/${ config.app.name }/mcp.json`,
 			covers: [ 'openai', 'dots' ],
-			template: openai.extensions[ 'com.openai' ].urlTemplates[ 0 ],
-			server: { url: secrets.mcp_url, headers },
+			server: { url: openai.url, headers },
 		} );
 		out.push( {
-			label: 'Store connection URL added by hand (connect guides)',
+			label: 'Fixed WordPress.com MCP URL added by hand (connect guides)',
 			covers: [ 'grok-build', 'agent-plugins', 'copilot', 'vscode', 'kiro', 'muse-code', 'skills-cli', 'custom-connector', 'duet', 'mcp-registry' ],
-			server: { url: secrets.mcp_url, headers },
+			server: { url: hostedUrl, headers },
 		} );
 	}
 	return out;

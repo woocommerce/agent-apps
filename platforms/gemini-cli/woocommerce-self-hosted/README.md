@@ -16,7 +16,7 @@ gemini extensions install https://github.com/woocommerce/agent-apps --ref gemini
 gemini extensions install https://github.com/woocommerce/agent-apps --ref gemini-woocommerce-self-hosted
 ```
 
-Gemini CLI asks for the connection details during install.
+For Self-hosted, Gemini CLI asks for the connection details during install. For Hosted, no URL is needed.
 
 Those two branches are published with each release. If the command says the branch does not exist, there is no release yet: download this repository and install the folder instead, for example `gemini extensions install ./platforms/gemini-cli/woocommerce`.
 

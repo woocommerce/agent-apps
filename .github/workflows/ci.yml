@@ -112,12 +112,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The token lasts an hour and cannot renew itself (see e2e/README.md), so CI has the URL only:
-      # it runs the signed-out checks and reports the signed-in ones as NOT RUN.
+      # The fixed WordPress.com MCP URL is in app.config.yaml, so CI needs no credentials:
+      # it runs the signed-out discovery and 401 checks and reports the signed-in ones as NOT RUN.
       - name: Sign-in discovery
         run: pnpm e2e:hosted
-        env:
-          E2E_HOSTED_MCP_URL: ${{ secrets.E2E_HOSTED_MCP_URL }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

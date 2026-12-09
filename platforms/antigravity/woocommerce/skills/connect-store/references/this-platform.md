@@ -4,8 +4,8 @@ You are running from the **woocommerce** package, which is the Hosted one. If th
 
 ## Hosted
 
-1. Open the plugin's settings and paste the URL you copied from your store into **Store connection URL**.
-2. Switch the plugin on. Your browser opens the WordPress.com approval page.
+1. Install **woocommerce** above. No store URL is needed.
+2. When Antigravity connects to WooCommerce, your browser opens the WordPress.com approval page. Sign in and approve, then tell your assistant which store to work on in conversation.
 
 ## Self-hosted
 

@@ -4,10 +4,8 @@ You are running from the **woocommerce-self-hosted** package, which is the Self-
 
 ## Hosted
 
-1. Open **Plugins**, choose **Configure** on WooCommerce (in Grok Bot: open the app's page), and paste the URL you copied from your store into **Store connection URL**.
-2. Connect. Your browser opens the WordPress.com approval page.
-
-If Grok Bot says **Finish setting up**, the URL is still empty: fill it in on the app's page and connect again.
+1. Install **woocommerce** above. There is no store URL to fill in.
+2. Connect. Your browser opens the WordPress.com approval page. After approving, tell your assistant which store to work on in conversation.
 
 ## Self-hosted
 

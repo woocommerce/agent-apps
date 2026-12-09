@@ -103,6 +103,10 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 	if ( phases !== undefined && ! ( typeof phases?.one === 'string' && typeof phases?.two?.summary === 'string' && Array.isArray( phases.two.waits_on ) && phases.two.waits_on.length ) ) {
 		errors.push( 'phases needs one, two.summary and at least one entry in two.waits_on; delete the key when phase 2 is done' );
 	}
+	const hostedUrl = config.modes?.hosted?.server?.url;
+	if ( typeof hostedUrl !== 'string' || ! /^https:\/\/[^\s{}]+$/.test( hostedUrl ) ) {
+		errors.push( 'modes.hosted.server.url must be a fixed https URL without placeholders' );
+	}
 	const proxy = config.modes?.[ 'self-hosted' ]?.server?.proxy;
 	if ( ! /^\d+\.\d+\.\d+$/.test( proxy?.version ?? '' ) ) {
 		errors.push( 'modes.self-hosted.server.proxy.version must be pinned to an exact version' );

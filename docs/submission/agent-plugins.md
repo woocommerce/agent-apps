@@ -11,7 +11,6 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `platforms/agent-plugins/woocommerce`
 - **Validate first:** `pnpm validate` (runs: JSON Schemas from agent-plugins.org (vendored in validators/schemas/agent-plugins), checked with ajv.)
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/agent-plugins.md
-- **Hosted is limited since 2026-12-07:** it connects and reads, but changes nothing, and on WooCommerce 11.3 or newer it only shows reports. Say so in the listing wherever Hosted is mentioned. See docs/platforms.md.
 - **Also covers:** GitHub Copilot, VS Code, Kiro
 
 ## Listing copy
@@ -23,7 +22,7 @@ Nothing in this repository submits anything. This page collects what the person 
 | Short description (29 characters) | Manage your WooCommerce store |
 | One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
 | Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -57,20 +56,16 @@ Name up to 64 characters. Closed schema; only the listed top-level fields valida
 ## Privacy notes
 
 - The package contains instructions (skills) only; the merchant adds the connection by hand, following the connect guide. It has no code of its own that collects, stores or sends data, and no analytics.
-- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth); the platform holds the resulting token. No password is entered anywhere.
+- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.
 - **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
 - Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the computer that runs the connection: the merchant's own, unless the connect guide says the app runs it elsewhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
-- Revoking access: delete the application password or the assistant's user (Self-hosted), or turn off the MCP server in WooCommerce AI (Hosted).
+- Revoking access: delete the application password or the assistant's user (Self-hosted), or revoke the app under WordPress.com Connected Applications (Hosted).
 
 ## Reviewer test store
 
 Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
-
-## Known blockers for a full listing
-
-- A bundled connection needs one fixed hosted MCP URL for all stores; today the URL is per store.
 
 ## Not verified
 

@@ -21,29 +21,42 @@ const dialects = {
 		run: ( client, name, parameters ) => call( client, 'mcp-adapter-execute-ability', { ability_name: name, parameters } ),
 	},
 	hosted: {
-		async operations( client ) {
-			const { tools } = await client.listTools();
-			const direct = tools.map( ( tool ) => tool.name );
-			const loader = tools.find( ( tool ) => tool.name.endsWith( 'load-provider' ) );
-			return [ ...direct, ...( loader?.inputSchema?.properties?.tool?.enum ?? [] ) ];
-		},
-		async schema( client, name ) {
-			const { tools } = await client.listTools();
-			const direct = tools.find( ( tool ) => tool.name === name );
-			if ( direct ) {
-				return direct.inputSchema;
+		async operations( client, { site } = {} ) {
+			const args = site ? { query: '', wpcom_site: site } : { query: '' };
+			const { ok, data, text } = await call( client, 'search', args );
+			if ( ! ok ) {
+				throw new Error( `Hosted search failed: ${ text }` );
 			}
-			const { ok, data, text } = await call( client, 'load-provider', { tool: name } );
+			const found = new Set();
+			const walk = ( node ) => {
+				if ( typeof node === 'string' ) {
+					for ( const match of node.matchAll( /remote:[a-z0-9_-]+\/[a-z0-9_-]+/g ) ) {
+						found.add( match[ 0 ] );
+					}
+				} else if ( Array.isArray( node ) ) {
+					node.forEach( walk );
+				} else if ( node && typeof node === 'object' ) {
+					if ( typeof node.name === 'string' && node.name.startsWith( 'remote:' ) ) {
+						found.add( node.name );
+					}
+					Object.values( node ).forEach( walk );
+				}
+			};
+			walk( data );
+			walk( text );
+			return [ ...found ];
+		},
+		async schema( client, name, { site } = {} ) {
+			const args = site ? { names: [ name ], wpcom_site: site } : { names: [ name ] };
+			const { ok, data, text } = await call( client, 'describe', args );
 			if ( ! ok ) {
 				throw new Error( `No schema for ${ name }: ${ text }` );
 			}
-			const info = data.data ?? data;
-			return info.inputSchema ?? info.input_schema ?? info.schema;
+			const list = Array.isArray( data ) ? data : data?.abilities ?? data?.tools ?? data?.results ?? [ data ];
+			const entry = list.find( ( item ) => item?.name === name ) ?? list[ 0 ] ?? {};
+			return entry.input_schema ?? entry.inputSchema ?? entry.schema ?? {};
 		},
-		async run( client, name, params ) {
-			const { tools } = await client.listTools();
-			return tools.some( ( tool ) => tool.name === name ) ? call( client, name, params ) : call( client, 'execute-tool', { tool: name, params } );
-		},
+		run: ( client, name, input, { site } = {} ) => call( client, 'execute', site ? { name, input, wpcom_site: site } : { name, input } ),
 	},
 };
 
@@ -75,8 +88,8 @@ const pageOf = ( schema, size ) => {
 };
 
 // A search tool only counts what matched the term, so the store total comes from the stock report.
-async function countProducts( client, dialect, operations, productsOp, productsSchema ) {
-	const count = await dialect.run( client, productsOp, pageOf( productsSchema, 1 ) );
+async function countProducts( client, dialect, operations, productsOp, productsSchema, options = {} ) {
+	const count = await dialect.run( client, productsOp, pageOf( productsSchema, 1 ), options );
 	if ( ! count.ok ) {
 		return count;
 	}
@@ -84,7 +97,7 @@ async function countProducts( client, dialect, operations, productsOp, productsS
 	let total = totals.total ?? totals.total_pages ?? totals.total_found ?? rows( count.data, 'products' ).length;
 	const stockOp = pick( operations, [ /get-stock-health$/ ] );
 	if ( ! productsSchema?.properties?.per_page && stockOp ) {
-		const stock = await dialect.run( client, stockOp, {} );
+		const stock = await dialect.run( client, stockOp, {}, options );
 		total = stock.data?.totals?.products ?? total;
 	}
 	return { ...count, total };
@@ -108,9 +121,9 @@ const rows = ( data, key ) => {
  * @param {string} mode   'hosted' or 'self-hosted'.
  * @return {Promise<object>} What was observed, for the report.
  */
-export async function runScenario( client, mode ) {
+export async function runScenario( client, mode, options = {} ) {
 	const dialect = dialects[ mode ];
-	const operations = await dialect.operations( client );
+	const operations = await dialect.operations( client, options );
 	const report = { operations: operations.length };
 
 	// 1. Verify, as the connect-store skill does: product count from a one-row query, then the store name.
@@ -118,15 +131,15 @@ export async function runScenario( client, mode ) {
 	if ( ! productsOp ) {
 		throw new Error( `No product read operation among: ${ operations.join( ', ' ) }` );
 	}
-	const productsSchema = await dialect.schema( client, productsOp );
-	const count = await countProducts( client, dialect, operations, productsOp, productsSchema );
+	const productsSchema = await dialect.schema( client, productsOp, options );
+	const count = await countProducts( client, dialect, operations, productsOp, productsSchema, options );
 	if ( ! count.ok ) {
 		throw new Error( `Verify failed on ${ productsOp }: ${ count.text }` );
 	}
 	report.productCount = count.total;
 	report.storeName = null;
 	for ( const nameOp of [ pick( operations, [ /store-settings-get$/ ] ), pick( operations, [ /get-site-info$/ ] ) ].filter( Boolean ) ) {
-		const info = await dialect.run( client, nameOp, {} );
+		const info = await dialect.run( client, nameOp, {}, options );
 		const name = info.data?.data?.name ?? info.data?.name ?? info.data?.data?.store_name;
 		if ( info.ok && name ) {
 			report.storeName = name;
@@ -135,7 +148,7 @@ export async function runScenario( client, mode ) {
 	}
 
 	// 2. List products.
-	const list = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ) );
+	const list = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ), options );
 	const products = rows( list.data, 'products' );
 	if ( ! list.ok || ! products.length ) {
 		throw new Error( `Listing products returned nothing: ${ list.text.slice( 0, 300 ) }` );
@@ -147,7 +160,7 @@ export async function runScenario( client, mode ) {
 	if ( ! ordersOp ) {
 		throw new Error( `No order read operation among: ${ operations.join( ', ' ) }` );
 	}
-	const orders = await dialect.run( client, ordersOp, pageOf( await dialect.schema( client, ordersOp ), 1 ) );
+	const orders = await dialect.run( client, ordersOp, pageOf( await dialect.schema( client, ordersOp, options ), 1 ), options );
 	const order = rows( orders.data, 'orders' )[ 0 ];
 	if ( ! orders.ok || ! order?.id || ! order.status ) {
 		throw new Error( `Reading an order failed: ${ orders.text.slice( 0, 300 ) }` );
@@ -157,14 +170,9 @@ export async function runScenario( client, mode ) {
 	// 4. Dry-run a write: read first, build the change, check it against the live schema, send nothing.
 	const writeOp = pick( operations, [ /product-update$/, /products-update$/ ] );
 	if ( ! writeOp ) {
-		// Self-hosted is the mode that writes. If its update operation is gone, that is a failure, not a skip.
-		if ( mode === 'self-hosted' ) {
-			throw new Error( `No product update operation among: ${ operations.join( ', ' ) }` );
-		}
-		report.dryRun = 'skipped: this connection offers no product update operation';
-		return report;
+		throw new Error( `No product update operation among: ${ operations.join( ', ' ) }` );
 	}
-	const schema = await dialect.schema( client, writeOp );
+	const schema = await dialect.schema( client, writeOp, options );
 	const target = products[ 0 ];
 	const payload = { id: target.id, name: `${ target.name } (dry run)` };
 	const ajv = new Ajv( { strict: false, allErrors: true } );
@@ -173,7 +181,7 @@ export async function runScenario( client, mode ) {
 	if ( ! validate( payload ) ) {
 		throw new Error( `The prepared change does not match the store's schema for ${ writeOp }: ${ JSON.stringify( validate.errors ) }` );
 	}
-	const after = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ) );
+	const after = await dialect.run( client, productsOp, pageOf( productsSchema, 5 ), options );
 	const unchanged = rows( after.data, 'products' ).find( ( product ) => product.id === target.id );
 	if ( unchanged?.name !== target.name ) {
 		throw new Error( 'The product changed during a dry run' );
@@ -185,17 +193,18 @@ export async function runScenario( client, mode ) {
 /**
  * Run the verify call only, and say whether the store allowed it.
  *
- * @param {object} client MCP client.
- * @param {string} mode   'hosted' or 'self-hosted'.
+ * @param {object} client  MCP client.
+ * @param {string} mode    'hosted' or 'self-hosted'.
+ * @param {object} options Optional `{ site }` for Hosted mode.
  * @return {Promise<{ok: boolean, text: string}>} Outcome of the one-row product query.
  */
-export async function verifyOnly( client, mode ) {
+export async function verifyOnly( client, mode, options = {} ) {
 	const dialect = dialects[ mode ];
-	const operations = await dialect.operations( client );
+	const operations = await dialect.operations( client, options );
 	const productsOp = pick( operations, [ /products-query$/, /products-list$/, /search-products$/ ] );
 	if ( ! productsOp ) {
 		return { ok: false, text: 'no product read operation is offered' };
 	}
-	const { ok, text } = await dialect.run( client, productsOp, pageOf( await dialect.schema( client, productsOp ), 1 ) );
+	const { ok, text } = await dialect.run( client, productsOp, pageOf( await dialect.schema( client, productsOp, options ), 1 ), options );
 	return { ok, text };
 }

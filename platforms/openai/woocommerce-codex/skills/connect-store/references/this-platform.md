@@ -4,24 +4,26 @@
 
 **ChatGPT**
 
-When you turn the plugin on, ChatGPT asks for your store's URL. Paste the URL you copied from your store, then approve on the WordPress.com page.
+When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: the URL you copied from your store. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
 
 **Codex**
 
-Run these once, with the URL you copied from your store:
+Run these once:
 
 ```sh
-codex mcp add woocommerce --url "PASTE-YOUR-STORE-CONNECTION-URL"
+codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
 codex mcp login woocommerce
 ```
+
+Then tell Codex which store to work on in conversation.
 
 ## Self-hosted
 
 **ChatGPT**
 
-Not available. ChatGPT can only sign in to a store through WordPress.com; it has no place to enter an application password. ChatGPT uses Hosted, which can only read for now (see the note at the top). To change things, use Codex with Self-hosted.
+Not available. ChatGPT can only sign in through WordPress.com; it has no place to enter an application password. For Self-hosted, use Codex.
 
 **Codex** (needs Node.js 18 or newer)
 

@@ -139,7 +139,7 @@ test( 'both modes point at the same two servers everywhere, never at a fork', ()
 	for ( const [ rel, content ] of files ) {
 		const text = content.toString();
 		for ( const url of text.match( /https:\/\/public-api\.wordpress\.com\/wpcom\/v2\/[^\s"'`)]+/g ) ?? [] ) {
-			assert.ok( url.replace( /\/sites\/[^/]+\//, '/sites/{site}/' ).startsWith( hosted.urlTemplate ) , `${ rel }: ${ url }` );
+			assert.equal( url, hosted.url, `${ rel }: ${ url }` );
 		}
 		for ( const path of text.match( /\/wp-json\/mcp\/[\w-]+/g ) ?? [] ) {
 			assert.equal( path, endpoint, rel );

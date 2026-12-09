@@ -41,7 +41,7 @@ export default function generate( config, id ) {
 		const variables = fields.map( ( field ) => ( { name: field.env, title: field.title, description: field.description } ) );
 		const server =
 			mode === 'hosted'
-				? { serverUrl: ref( fields[ 0 ] ), variables }
+				? { serverUrl: config.modes.hosted.server.url }
 				: { command: proxyLauncher( config ).command, args: proxyLauncher( config ).args, env: proxyEnv( config, ref ), variables };
 		// Antigravity prefixes tool names with `mcp_<plugin>_<server>_` and drops tools whose full
 		// name passes 64 characters, so the server name is kept short here.

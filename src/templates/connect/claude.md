@@ -18,14 +18,14 @@ The first is for Hosted, the second for Self-hosted.
 <!-- section: hosted -->
 **Claude Code**
 
-1. When you install **{{hosted.plugin}}**, Claude Code asks for the **Store connection URL**. Paste the URL you copied from your store.
-2. Type `/mcp`, choose **woocommerce**, then **Authenticate**. Your browser opens the WordPress.com approval page.
+1. Install **{{hosted.plugin}}** above. There is no store URL to enter.
+2. Type `/mcp`, choose **woocommerce**, then **Authenticate**. Your browser opens the WordPress.com approval page. After approving, tell Claude which store to work on in conversation.
 
 **Claude on the web, Claude Desktop and Cowork**
 
 1. Go to https://claude.ai/customize/connectors and choose **Add > Add custom connector**.
-2. Name: `WooCommerce`. URL: the URL you copied from your store. Choose **Add**.
-3. Choose **Connect** on the new connector and approve on the WordPress.com page.
+2. Name: `WooCommerce`. URL: `{{hosted.url}}`. Choose **Add**.
+3. Choose **Connect** on the new connector and approve on the WordPress.com page. Tell Claude which store to work on in conversation.
 
 <!-- section: self-hosted -->
 **Claude Code** (needs Node.js 18 or newer on your computer)

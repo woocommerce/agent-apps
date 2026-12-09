@@ -6,14 +6,14 @@ You are running from the **woocommerce** package, which is the Hosted one. If th
 
 **Claude Code**
 
-1. When you install **woocommerce**, Claude Code asks for the **Store connection URL**. Paste the URL you copied from your store.
-2. Type `/mcp`, choose **woocommerce**, then **Authenticate**. Your browser opens the WordPress.com approval page.
+1. Install **woocommerce** above. There is no store URL to enter.
+2. Type `/mcp`, choose **woocommerce**, then **Authenticate**. Your browser opens the WordPress.com approval page. After approving, tell Claude which store to work on in conversation.
 
 **Claude on the web, Claude Desktop and Cowork**
 
 1. Go to https://claude.ai/customize/connectors and choose **Add > Add custom connector**.
-2. Name: `WooCommerce`. URL: the URL you copied from your store. Choose **Add**.
-3. Choose **Connect** on the new connector and approve on the WordPress.com page.
+2. Name: `WooCommerce`. URL: `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Choose **Add**.
+3. Choose **Connect** on the new connector and approve on the WordPress.com page. Tell Claude which store to work on in conversation.
 
 ## Self-hosted
 

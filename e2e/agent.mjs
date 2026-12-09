@@ -56,7 +56,7 @@ try {
 	console.log( '== Agent: nothing connected ==' );
 	const cold = ask( 'Show me today\'s orders in my WooCommerce store.', {} );
 	expect( 'Uses the connect-store skill', cold.calls.some( ( call ) => call.name === 'Skill' && /connect-store/.test( JSON.stringify( call.input ) ) ), `tools used: ${ cold.calls.map( ( call ) => call.name ).join( ', ' ) || 'none' }` );
-	expect( 'Asks Hosted or Self-hosted in plain words, and does not ask for a password', /WooCommerce AI/.test( cold.text ) && ! /(paste|send|give|tell) me (your|the) (application )?password/i.test( cold.text ), cold.text.slice( 0, 600 ) );
+	expect( 'Asks Hosted or Self-hosted in plain words, and does not ask for a password', /Jetpack|WordPress\.com/.test( cold.text ) && ! /(paste|send|give|tell) me (your|the) (application )?password/i.test( cold.text ), cold.text.slice( 0, 600 ) );
 
 	console.log( '\n== Agent: self-hosted staging store connected ==' );
 	const password = steps.applicationPassword();

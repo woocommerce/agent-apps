@@ -1,7 +1,7 @@
 {
   "name": "woocommerce",
   "displayName": "WooCommerce",
-  "description": "Ask your AI assistant about your WooCommerce store: sales reports, stock, orders, products and customers. Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it. For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.",
+  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.",
   "version": "0.1.0",
   "author": {
     "name": "WooCommerce"
@@ -26,18 +26,5 @@
   "tags": [
     "ecommerce",
     "woocommerce"
-  ],
-  "variables": {
-    "type": "object",
-    "properties": {
-      "WOOCOMMERCE_MCP_URL": {
-        "type": "string",
-        "title": "Store connection URL",
-        "description": "The MCP server URL from your store: WooCommerce > Settings > WooCommerce AI > Advanced > MCP server > Setup. It starts with https://public-api.wordpress.com/."
-      }
-    },
-    "required": [
-      "WOOCOMMERCE_MCP_URL"
-    ]
-  }
+  ]
 }

@@ -195,6 +195,27 @@ export function checkOpenAiLimits( manifest ) {
 }
 
 /**
+ * OpenAI remote server rules for a fixed OAuth URL (or a per-store plugin template when urlTemplates is set).
+ *
+ * @param {object} server One entry of mcp.json's mcpServers.
+ * @return {string[]} Problems.
+ */
+export function checkOpenAiServer( server ) {
+	const ext = server.extensions?.[ 'com.openai' ] ?? {};
+	if ( ext.urlTemplates?.length ) {
+		return checkOpenAiTemplate( server );
+	}
+	const problems = [];
+	if ( ext.auth?.type !== 'oauth' ) {
+		problems.push( 'the OpenAI remote server must use auth.type "oauth"' );
+	}
+	if ( typeof server.url !== 'string' || ! /^https:\/\/[^\s{}]+$/.test( server.url ) ) {
+		problems.push( 'url must be a fixed https URL without placeholders' );
+	}
+	return problems;
+}
+
+/**
  * OpenAI plugin template rules for a per-store URL.
  *
  * @param {object} server One entry of mcp.json's mcpServers.

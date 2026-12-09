@@ -15,7 +15,7 @@ This repository holds instructions for assistants (skills), connection settings 
 - a generated package that starts a program that is not pinned to an exact version;
 - a credential committed to the repository.
 
-Problems in the servers the apps connect to belong with those projects, and the same HackerOne programme takes them: WooCommerce, the MCP Adapter plugin, the WooCommerce AI hosted service and `@automattic/mcp-wordpress-remote`.
+Problems in the servers the apps connect to belong with those projects, and the same HackerOne programme takes them: WooCommerce, the MCP Adapter plugin, the WordPress.com MCP server and `@automattic/mcp-wordpress-remote`.
 
 ## If you pasted a secret somewhere by mistake
 

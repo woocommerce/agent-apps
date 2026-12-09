@@ -8,9 +8,9 @@ const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
 /**
  * ChatGPT and Codex plugins.
  *
- * `woocommerce` is the directory plugin: a plugin template with a per-store URL and OAuth.
- * `woocommerce-codex` is skills only, for Codex, where the store is added with `codex mcp add`
- * (Codex has no install-time prompt for a per-store URL or a secret).
+ * `woocommerce` is the directory plugin: a fixed Hosted MCP URL with OAuth.
+ * `woocommerce-codex` is skills only, for Codex, where the server is added with `codex mcp add`
+ * (Codex has no install-time prompt for Self-hosted secrets).
  *
  * @param {object} config Manifest.
  * @param {string} id     Platform id.
@@ -65,11 +65,9 @@ export default function generate( config, id ) {
 			mcpServers: {
 				[ hosted.name ]: {
 					type: 'streamable-http',
-					// A concrete example that matches the template; each merchant supplies their own on activation.
-					url: hosted.urlExample,
+					url: hosted.url,
 					extensions: {
 						'com.openai': {
-							urlTemplates: [ hosted.urlTemplate ],
 							auth: { type: 'oauth', client: { mode: 'dcr' } },
 						},
 					},

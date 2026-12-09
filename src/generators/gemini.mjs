@@ -21,7 +21,7 @@ export default function generate( config, id ) {
 		const extension = new Map();
 		const server =
 			mode === 'hosted'
-				? { url: ref( fields[ 0 ] ), type: 'http' }
+				? { url: config.modes.hosted.server.url, type: 'http' }
 				: { command: proxyLauncher( config ).command, args: proxyLauncher( config ).args, env: proxyEnv( config, ref ) };
 		extension.set(
 			'gemini-extension.json',
@@ -30,12 +30,16 @@ export default function generate( config, id ) {
 				version: app.version,
 				description: describe( config, mode ),
 				mcpServers: { [ config.modes[ mode ].server.name ]: server },
-				settings: fields.map( ( field ) => ( {
-					name: field.title,
-					description: field.description,
-					envVar: field.env,
-					sensitive: field.secret,
-				} ) ),
+				...( fields.length
+					? {
+							settings: fields.map( ( field ) => ( {
+								name: field.title,
+								description: field.description,
+								envVar: field.env,
+								sensitive: field.secret,
+							} ) ),
+					  }
+					: {} ),
 			} )
 		);
 		extension.set( 'README.md', readme( config, id, { title: `${ displayName( config, mode ) } for Gemini CLI`, modes: [ mode ] } ) );

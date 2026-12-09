@@ -3,8 +3,8 @@ Ask your assistant "Why can't you reach my store?" and it will work out which st
 | What you see | What to do |
 | --- | --- |
 | The assistant says it has no WooCommerce tools | The connection was not saved, or the app needs a restart or a new chat. Repeat step 3. |
-| "Not found" (404) | Hosted: check the MCP server is turned on (and, on WooCommerce 11.3 or newer, that the MCP Adapter plugin is active), then copy the URL again. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `{{selfHosted.endpointPath}}`. |
-| "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that owns the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
+| "Not found" (404) | Hosted: check the server URL is `{{hosted.url}}`, or if your store is missing after sign-in check **Jetpack > Dashboard** and your WooCommerce version (11.4 or newer). Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `{{selfHosted.endpointPath}}`. |
+| "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that manages the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
 | "Permission denied" (403) | The user's role is too low. Set the assistant's user to **Shop manager**. |
 | "Application passwords are not available" | The store needs `https://`, or a security plugin has turned application passwords off. |
 | Timeout or "could not connect" | The store is not reachable from the app, for example a store on a private network. |

@@ -1,14 +1,18 @@
-// Signs in to a hosted staging store the way an MCP client does (dynamic registration, PKCE, browser
-// approval) and saves the access token to a file outside the repository.
-// Usage: node e2e/hosted-login.mjs <store connection URL> <token file>
+// Signs in to the WordPress.com MCP server the way an MCP client does (dynamic registration, PKCE,
+// browser approval) and saves the access token to a file outside the repository.
+// Usage: node e2e/hosted-login.mjs <token file>
+//    or: node e2e/hosted-login.mjs <resource URL> <token file>
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { rmSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import { loadConfig } from '../src/lib/config.mjs';
 const AS = 'https://public-api.wordpress.com/oauth2-1';
-const resource = process.argv[ 2 ];
-const out = process.argv[ 3 ];
-if ( ! /^https:\/\//.test( resource ?? '' ) || ! out ) { console.error( 'Usage: node e2e/hosted-login.mjs <store connection URL> <token file>' ); process.exit( 2 ); }
+const defaultResource = loadConfig().modes.hosted.server.url;
+const hasUrl = /^https:\/\//.test( process.argv[ 2 ] ?? '' );
+const resource = hasUrl ? process.argv[ 2 ] : defaultResource;
+const out = hasUrl ? process.argv[ 3 ] : process.argv[ 2 ];
+if ( ! /^https:\/\//.test( resource ?? '' ) || ! out ) { console.error( 'Usage: node e2e/hosted-login.mjs [<resource URL>] <token file>' ); process.exit( 2 ); }
 const port = 8765;
 const redirect = `http://127.0.0.1:${ port }/callback`;
 const reg = await ( await fetch( `${ AS }/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { client_name: 'WooCommerce agent apps e2e', redirect_uris: [ redirect ], grant_types: [ 'authorization_code', 'refresh_token' ], response_types: [ 'code' ], token_endpoint_auth_method: 'none' } ) } ) ).json();

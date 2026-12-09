@@ -2,14 +2,14 @@
 
 ## Hosted
 
-Run these once, with the URL you copied from your store:
+Run these once:
 
 ```sh
-muse mcp add woocommerce --url "PASTE-YOUR-STORE-CONNECTION-URL" --user
+muse mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/mcp/v1" --user
 muse mcp login woocommerce
 ```
 
-Your browser opens the WordPress.com approval page.
+Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 ## Self-hosted
 

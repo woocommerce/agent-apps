@@ -37,11 +37,20 @@ test( 'every skill sends the agent to the shared rules and to connect-store when
 	}
 } );
 
+test( 'the shared rules cover Hosted search/describe/execute, wpcom_site and user_confirmed', () => {
+	assert.match( shared, /`search`, `describe`, `execute`, `docs`/ );
+	assert.match( shared, /wpcom_site/ );
+	assert.match( shared, /remote:/ );
+	assert.match( shared, /user_confirmed: true/ );
+	assert.match( shared, /Approval required\. Nothing was changed\./ );
+} );
+
 test( 'connect-store asks Hosted or Self-hosted, never takes a password in chat, and verifies read-only', () => {
 	const text = read( 'connect-store' );
 	assert.match( text, /Never ask for a password in the chat/ );
 	assert.doesNotMatch( text, /secret field/, 'not every app has one; the platform steps say where the password goes' );
-	assert.match( text, /WooCommerce > Settings > WooCommerce AI/ );
+	assert.match( text, /Jetpack > Dashboard/ );
+	assert.match( text, /https:\/\/public-api\.wordpress\.com\/wpcom\/v2\/mcp\/v1/ );
 	assert.match( text, /Shop manager/ );
 	assert.match( text, /Application Passwords/ );
 	assert.match( text, /per_page: 1/ );

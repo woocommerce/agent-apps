@@ -9,11 +9,11 @@ agy plugin install {{repo.url}}/tree/trunk/platforms/antigravity/{{hosted.plugin
 agy plugin install {{repo.url}}/tree/trunk/platforms/antigravity/{{selfHosted.plugin}}
 ```
 
-The plugin installs switched off until you fill in its connection details.
+The Self-hosted plugin installs switched off until you fill in its connection details. The Hosted plugin installs ready to sign in with no URL to enter.
 
 <!-- section: hosted -->
-1. Open the plugin's settings and paste the URL you copied from your store into **Store connection URL**.
-2. Switch the plugin on. Your browser opens the WordPress.com approval page.
+1. Install **{{hosted.plugin}}** above. No store URL is needed.
+2. When Antigravity connects to WooCommerce, your browser opens the WordPress.com approval page. Sign in and approve, then tell your assistant which store to work on in conversation.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer. Open the plugin's settings and fill in:

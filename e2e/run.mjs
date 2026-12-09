@@ -43,11 +43,11 @@ async function expectStep( mode, name, url, headers, wanted ) {
 	} );
 }
 
-async function scenario( mode, connection ) {
+async function scenario( mode, connection, options = {} ) {
 	return check( mode, `${ connection.label } [${ connection.covers.join( ', ' ) }]`, async () => {
 		const client = await connect( connection.server );
 		try {
-			const report = await runScenario( client, mode );
+			const report = await runScenario( client, mode, options );
 			const dry = typeof report.dryRun === 'string' ? report.dryRun : `prepared ${ report.dryRun.operation } for product ${ report.dryRun.product }, not sent`;
 			return `store: ${ report.storeName ?? '(name not readable by this user; address used)' }; products: ${ report.productCount }; listed ${ report.listedProducts }; order ${ report.order.id } is ${ report.order.status }; dry run: ${ dry }`;
 		} finally {
@@ -103,12 +103,12 @@ async function selfHosted() {
 async function hosted() {
 	const mode = 'hosted';
 	const server = config.modes.hosted.server;
-	const example = new URL( server.urlExample );
-	const pattern = new RegExp( server.urlPattern );
+	const url = server.url;
+	const endpoint = new URL( url );
 
-	console.log( '\n== Hosted: what can be checked without a store ==' );
+	console.log( '\n== Hosted: what can be checked without credentials ==' );
 	await check( mode, 'Sign-in can be discovered (protected resource metadata, dynamic registration, PKCE)', async () => {
-		const prm = await ( await fetch( `${ example.origin }/.well-known/oauth-protected-resource${ example.pathname }` ) ).json();
+		const prm = await ( await fetch( `${ endpoint.origin }/.well-known/oauth-protected-resource${ endpoint.pathname }` ) ).json();
 		const issuer = prm.authorization_servers?.[ 0 ];
 		if ( ! issuer ) {
 			throw new Error( 'No authorization server in the protected resource metadata' );
@@ -119,35 +119,16 @@ async function hosted() {
 		}
 		return `authorization server ${ issuer }`;
 	} );
-	// A reserved `.invalid` name can never be a store, so WordPress.com must refuse it as an unknown site.
-	const unknown = server.urlExample.replace( example.pathname.split( '/' )[ 4 ], 'no-such-store.invalid' );
-	await expectStep( mode, 'An address WordPress.com does not know: diagnosis points at the URL', unknown, {}, 'not-a-connected-store' );
-	await check( mode, 'Every hosted package takes a URL of the documented shape', () => {
-		const sample = connections( config, mode, { mcp_url: server.urlExample, token: 'x' } );
+	await check( mode, 'Every hosted package points at the fixed WordPress.com MCP address', () => {
+		const sample = connections( config, mode, { token: 'x' } );
 		for ( const connection of sample ) {
-			if ( ! pattern.test( connection.server.url ) ) {
+			if ( connection.server.url !== url ) {
 				throw new Error( `${ connection.label } resolves to ${ connection.server.url }` );
-			}
-			if ( connection.template && connection.template !== server.urlTemplate ) {
-				throw new Error( `${ connection.label } uses template ${ connection.template }` );
 			}
 		}
 		return `${ sample.length } connections`;
 	} );
-
-	console.log( '\n== Hosted: onboarding and store checks against a staging store ==' );
-	const url = process.env.E2E_HOSTED_MCP_URL;
-	const token = process.env.E2E_HOSTED_TOKEN;
-	if ( ! url ) {
-		record( mode, 'Onboarding, list products, read an order, dry-run a write', requireHosted ? 'FAIL' : 'NOT RUN', 'Set E2E_HOSTED_MCP_URL (the store connection URL of a WordPress.com-connected staging store) and E2E_HOSTED_TOKEN (an OAuth access token for it). See e2e/README.md.' );
-		return;
-	}
-	if ( ! pattern.test( url ) ) {
-		record( mode, 'E2E_HOSTED_MCP_URL has the documented shape', 'FAIL', 'The value does not match the documented store connection URL. It is not printed here because it is a secret in CI.' );
-		return;
-	}
-	// Signed out: the store must send the client to sign in. This needs the URL only.
-	await check( mode, 'Not signed in: the store answers 401 and says where to sign in', async () => {
+	await check( mode, 'Not signed in: the server answers 401 and says where to sign in', async () => {
 		const result = await probe( url );
 		if ( diagnose( mode, result ) !== 'sign-in' || ! /resource_metadata=/.test( result.challenge ) ) {
 			throw new Error( `HTTP ${ result.status } ${ result.code }, challenge: ${ result.challenge || 'none' }` );
@@ -155,13 +136,17 @@ async function hosted() {
 		return `HTTP 401 ${ result.code }, WWW-Authenticate points at the protected resource metadata`;
 	} );
 	await expectStep( mode, 'A token that is not valid: diagnosis points at sign-in', url, { Authorization: 'Bearer not-a-token' }, 'sign-in' );
-	if ( ! token ) {
-		record( mode, 'Signed in: verify, list products, read an order, dry-run a write', requireHosted ? 'FAIL' : 'NOT RUN', 'Set E2E_HOSTED_TOKEN to an OAuth access token for the staging store (approve the WordPress.com screen once with any MCP client). See e2e/README.md.' );
+
+	console.log( '\n== Hosted: signed-in checks against a staging store ==' );
+	const token = process.env.E2E_HOSTED_TOKEN;
+	const site = process.env.E2E_HOSTED_SITE;
+	if ( ! token || ! site ) {
+		record( mode, 'Signed in: verify, list products, read an order, dry-run a write', requireHosted ? 'FAIL' : 'NOT RUN', 'Set E2E_HOSTED_TOKEN (an OAuth access token from `pnpm e2e:hosted:login`) and E2E_HOSTED_SITE (the staging store domain, URL or site ID for wpcom_site). See e2e/README.md.' );
 		return;
 	}
 	await expectStep( mode, 'Signed in: connected', url, { Authorization: `Bearer ${ token }` }, 'connected' );
-	for ( const connection of connections( config, mode, { mcp_url: url, token } ) ) {
-		await scenario( mode, connection );
+	for ( const connection of connections( config, mode, { token } ) ) {
+		await scenario( mode, connection, { site } );
 	}
 }
 

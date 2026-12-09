@@ -4,8 +4,8 @@ You are running from the **woocommerce-self-hosted** package, which is the Self-
 
 ## Hosted
 
-1. During install, paste the URL you copied from your store when asked for **Store connection URL**.
-2. Start `gemini` and type `/mcp auth woocommerce`. Your browser opens the WordPress.com approval page.
+1. Install **woocommerce** above. There is no store URL to enter.
+2. Start `gemini` and type `/mcp auth woocommerce`. Your browser opens the WordPress.com approval page. After approving, tell Gemini which store to work on in conversation.
 
 ## Self-hosted
 

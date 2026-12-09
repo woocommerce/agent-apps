@@ -7,7 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { ROOT, loadConfig, pluginName } from './lib/config.mjs';
 import { readTree } from './lib/files.mjs';
-import { checkOpenAiLimits, checkOpenAiTemplate, checkPinnedLaunchers, checkPlaceholders, checkSkills, scanSecrets } from './lib/checks.mjs';
+import { checkOpenAiLimits, checkOpenAiServer, checkPinnedLaunchers, checkPlaceholders, checkSkills, scanSecrets } from './lib/checks.mjs';
 import { build } from './build.mjs';
 
 // Exact versions of the validators that are fetched on demand.
@@ -63,7 +63,7 @@ const platformChecks = {
 	claude() {
 		for ( const dir of dirs( 'claude' ) ) {
 			external( 'claude', `claude plugin validate ${ dir }`, 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', dir, '--strict', '--profile', 'directory' ], { via: 'npx' } );
-			record( 'claude', `placeholders declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/.mcp.json` ), Object.keys( readJson( `${ dir }/.claude-plugin/plugin.json` ).userConfig ), /\$\{user_config\.(\w+)\}/g ) );
+			record( 'claude', `placeholders declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/.mcp.json` ), Object.keys( readJson( `${ dir }/.claude-plugin/plugin.json` ).userConfig ?? {} ), /\$\{user_config\.(\w+)\}/g ) );
 		}
 		external( 'claude', 'claude plugin validate . (marketplace)', 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', '.', '--strict' ], { via: 'npx' } );
 	},
@@ -78,7 +78,7 @@ const platformChecks = {
 		for ( const dir of dirs( 'cursor' ) ) {
 			const manifest = readJson( `${ dir }/.cursor-plugin/plugin.json` );
 			schemaCheck( 'cursor', `${ dir } plugin.json against the Cursor schema`, 'cursor/plugin.schema.json', manifest );
-			record( 'cursor', `variables declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/mcp.json` ), Object.keys( manifest.variables.properties ) ) );
+			record( 'cursor', `variables declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/mcp.json` ), Object.keys( manifest.variables?.properties ?? {} ) ) );
 		}
 		schemaCheck( 'cursor', 'marketplace.json against the Cursor schema', 'cursor/marketplace.schema.json', readJson( '.cursor-plugin/marketplace.json' ) );
 	},
@@ -94,7 +94,7 @@ const platformChecks = {
 		}
 		const mcp = readJson( `${ base }/${ config.app.name }/mcp.json` );
 		const servers = Object.values( mcp.mcpServers );
-		record( 'openai', 'one remote server, as a plugin template', servers.length === 1 ? checkOpenAiTemplate( servers[ 0 ] ) : [ 'exactly one MCP server is allowed' ] );
+		record( 'openai', 'one remote OAuth server', servers.length === 1 ? checkOpenAiServer( servers[ 0 ] ) : [ 'exactly one MCP server is allowed' ] );
 		// The published schema has no per-server `extensions`, which OpenAI's own documentation uses; validate the rest.
 		const portable = { ...mcp, mcpServers: Object.fromEntries( Object.entries( mcp.mcpServers ).map( ( [ key, { extensions, ...server } ] ) => [ key, server ] ) ) };
 		schemaCheck( 'openai', 'mcp.json (without OpenAI extensions) against the Agent Plugins schema', 'agent-plugins/mcp.schema.json', portable );
@@ -103,7 +103,7 @@ const platformChecks = {
 		for ( const dir of dirs( 'gemini-cli' ) ) {
 			const manifest = readJson( `${ dir }/gemini-extension.json` );
 			record( 'gemini-cli', `settings declared in ${ dir }`, [
-				...checkPlaceholders( manifest.mcpServers, manifest.settings.map( ( setting ) => setting.envVar ) ),
+				...checkPlaceholders( manifest.mcpServers, ( manifest.settings ?? [] ).map( ( setting ) => setting.envVar ) ),
 				...( manifest.name === path.basename( dir ) ? [] : [ 'the extension name must equal its folder name' ] ),
 			] );
 			external( 'gemini-cli', `gemini extensions validate ${ dir }`, 'gemini', [ '-y', GEMINI_CLI, 'extensions', 'validate', dir ], { via: 'npx' } );

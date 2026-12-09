@@ -2,7 +2,7 @@
 These assistants have no app to install. You add your store on the assistant's own "connectors" or "integrations" screen.
 
 <!-- section: hosted -->
-Add a custom connector (also called a custom MCP server) with the URL you copied from your store, and sign in when the WordPress.com approval page opens.
+Add a custom connector (also called a custom MCP server) with the URL `{{hosted.url}}`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
 
 | Assistant | Where |
 | --- | --- |
@@ -29,7 +29,7 @@ Only assistants that let you add a request header can use an application passwor
 
 {{> basic-header}}
 
-Grok, the Gemini app, Notion, Manus and Lovable only document sign-in, so only Hosted works there, and for now that means reading only (see the note at the top).
+Grok, the Gemini app, Notion, Manus and Lovable only document OAuth sign-in, so use Hosted there.
 
 <!-- section: notes -->
 These assistants do not load the WooCommerce skills. They can still use the store, but without the step-by-step guidance and the confirm-before-writing habits the skills add, so check each change they propose with extra care.

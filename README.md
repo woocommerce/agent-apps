@@ -8,9 +8,9 @@ With the app installed and a store connected, a merchant can ask their assistant
 
 - **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
 - **Self-hosted** connections work on every platform that has a package. CI connects to a real store with each package's connection settings and runs the onboarding checks; it does not run the assistant apps themselves.
-- **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
+- **Hosted** connections use the fixed WordPress.com MCP server (`https://public-api.wordpress.com/wpcom/v2/mcp/v1`) with OAuth sign-in for stores running WooCommerce 11.4 or newer connected through Jetpack. Hosted can read and change the store, asking for approval before every write; sign-in covers the WordPress.com account and the store is chosen in conversation. See [Two ways to connect](#two-ways-to-connect).
 
-The work is in two phases. Phase 1 is everything above: the merchant gives the store's address once during setup. Phase 2 adds one-click listings in the directories that accept only one server address for all stores, and it waits on the WooCommerce AI hosted service. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
+The work is in two phases. Phase 1 is everything above: Hosted uses one fixed address with no store URL to paste during setup, and Self-hosted connects directly with an application password. Phase 2 adds curated directory listings (such as the Claude connectors directory and the ChatGPT directory) that require one tool per operation with read/write hints instead of a catch-all `execute` tool. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
 
 ## For merchants
 
@@ -32,17 +32,10 @@ Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
-| **Hosted** | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
+| **Hosted** | Stores on WooCommerce 11.4 or newer connected to WordPress.com through Jetpack | `https://public-api.wordpress.com/wpcom/v2/mcp/v1` | OAuth through WordPress.com (account-wide; store chosen in conversation) |
 | **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server`, from the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin | A WordPress application password for a dedicated Shop manager user |
 
-What Hosted can do today is less than Self-hosted:
-
-- It has no tool that changes anything.
-- On WooCommerce 11.3 or newer it needs the MCP Adapter plugin, and then offers sales and stock reports only: no product, order, customer or coupon lookups.
-
-Both are reported to the WooCommerce AI team ([docs/upstream-gaps.md](docs/upstream-gaps.md), gaps 10 and 11). The guides and the connect skill tell merchants this before they choose a mode.
-
-Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
+On Hosted, reads run directly and any write returns an approval summary and waits for the merchant's explicit confirmation before changing anything. Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 
 ## Platforms
 

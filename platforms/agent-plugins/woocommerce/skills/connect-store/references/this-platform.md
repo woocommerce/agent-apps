@@ -6,13 +6,13 @@ This package runs in several apps. Use the section for the app you are running i
 
 ### Hosted
 
-Run this once, with the URL you copied from your store:
+Run this once:
 
 ```sh
-copilot mcp add --transport http woocommerce "PASTE-YOUR-STORE-CONNECTION-URL"
+copilot mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
 ```
 
-Then start `copilot` and type `/mcp auth woocommerce`. Your browser opens the WordPress.com approval page.
+Then start `copilot` and type `/mcp auth woocommerce`. Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
 
 The Copilot cloud agent cannot sign in to a store this way; use Self-hosted there.
 
@@ -98,21 +98,21 @@ Restart Copilot after connecting so the store tools load.
 
 ### Hosted
 
-Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace), with the URL you copied from your store:
+Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace):
 
 ```json
 {
   "mcpServers": {
     "woocommerce": {
       "type": "http",
-      "url": "PASTE-YOUR-STORE-CONNECTION-URL",
+      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
       "tools": ["*"]
     }
   }
 }
 ```
 
-VS Code opens the WordPress.com approval page the first time the store is used.
+VS Code opens the WordPress.com approval page the first time WooCommerce is used. Choose which store to work on in conversation.
 
 ### Self-hosted
 
@@ -173,19 +173,19 @@ Do not put this in `.vscode/mcp.json`: that older format is no longer read by ag
 
 ### Hosted
 
-Add this to `~/.kiro/settings/mcp.json`, with the URL you copied from your store:
+Add this to `~/.kiro/settings/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "woocommerce": {
-      "url": "PASTE-YOUR-STORE-CONNECTION-URL"
+      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
     }
   }
 }
 ```
 
-Kiro opens the WordPress.com approval page the first time the store is used.
+Kiro opens the WordPress.com approval page the first time WooCommerce is used. Choose which store to work on in conversation.
 
 ### Self-hosted
 
@@ -245,7 +245,7 @@ Restart Kiro after connecting so the store tools load.
 
 ### Hosted
 
-In your app's MCP settings add a remote (HTTP) server named `woocommerce` whose URL is the one you copied from your store, and sign in when the WordPress.com approval page opens.
+In your app's MCP settings add a remote (HTTP) server named `woocommerce` with the URL `https://public-api.wordpress.com/wpcom/v2/mcp/v1`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
 
 ### Self-hosted
 

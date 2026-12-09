@@ -27,13 +27,7 @@ export default function generate( config, id ) {
 			remotes: [
 				{
 					type: 'streamable-http',
-					url: hosted.urlTemplate,
-					variables: {
-						site: {
-							description: `Hosted (store connected to WordPress.com${ config.modes.hosted.limited ? ', read-only today' : '' }): your store address without https://, for example example.com.`,
-							isRequired: true,
-						},
-					},
+					url: hosted.url,
 				},
 				{
 					type: 'streamable-http',
