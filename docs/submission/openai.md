@@ -59,7 +59,7 @@ Name up to 64 characters. Display name and short description up to 30. Long desc
 - **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
-- Revoking access: revoke the app under WordPress.com Connected Applications (Hosted).
+- Revoking access: remove the connection in the assistant app and turn off Enable MCP access (or add the store under Site exceptions) in WordPress.com under Preferences > AI and MCP (Hosted).
 
 ## Reviewer test store
 

@@ -71,12 +71,12 @@ export function connectGuide( config, id ) {
 		'',
 		'| | Use it when | You will need |',
 		'| --- | --- | --- |',
-		`| **${ hosted.label }** | Your store runs WooCommerce 11.4 or newer and is connected to WordPress.com through **Jetpack**. | A WordPress.com account that manages the store. No passwords or store URLs to copy. |`,
+		`| **${ hosted.label }** | Your store runs WooCommerce 11.4 or newer and is connected to WordPress.com. | A WordPress.com account that manages the store. No passwords or store URLs to copy. |`,
 		`| **${ selfHosted.label }** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |`,
 		'',
 		hosted.limited
 			? `**${ hosted.label } has limits today.** ${ hosted.limited.merchant }`
-			: 'Not sure? Check **Jetpack > Dashboard** in your store to see whether it is connected to WordPress.com. If it is (and runs WooCommerce 11.4 or newer), use Hosted.',
+			: 'Not sure? Check **WooCommerce > Settings > AI tools** in your store (on the **Overview**, under **Manage your store from your own agent**; a store already connected through the Jetpack plugin also counts). If your store runs WooCommerce 11.4 or newer and is connected to WordPress.com, use Hosted.',
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
@@ -185,6 +185,22 @@ export function platformsDoc( config, files ) {
 		`- **${ config.modes.hosted.label }.** ${ config.modes.hosted.summary }`,
 		`- **${ config.modes[ 'self-hosted' ].label }.** ${ config.modes[ 'self-hosted' ].summary }`,
 		'',
+		...( config.modes.hosted.unverified?.length
+			? [
+					`**Not verified (${ config.modes.hosted.label }):**`,
+					'',
+					...config.modes.hosted.unverified.map( ( u ) => `- ${ u }` ),
+					'',
+			  ]
+			: [] ),
+		...( config.modes.hosted.sources?.length
+			? [
+					`**Sources (${ config.modes.hosted.label }):**`,
+					'',
+					...config.modes.hosted.sources.map( ( s ) => `- ${ s }` ),
+					'',
+			  ]
+			: [] ),
 		...( config.modes.hosted.limited
 			? [
 					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Merchants can connect with ${ config.modes.hosted.label } and read. Any listing that mentions ${ config.modes.hosted.label } has to say it is read-only for now.`,
@@ -344,7 +360,7 @@ export function submissionKit( config, id, files ) {
 		'## Privacy notes',
 		'',
 		...privacyNotes( config, id ),
-		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ 'revoke the app under WordPress.com Connected Applications (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
+		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ 'remove the connection in the assistant app and turn off Enable MCP access (or add the store under Site exceptions) in WordPress.com under Preferences > AI and MCP (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
 		'',
 		'## Reviewer test store',
 		'',

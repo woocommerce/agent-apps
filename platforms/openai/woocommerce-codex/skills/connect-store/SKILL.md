@@ -24,14 +24,14 @@ Look at your tools (see `references/store-tools.md`). If WooCommerce store tools
 
 Ask one question:
 
-> Is your store connected to WordPress.com through **Jetpack** (running WooCommerce 11.4 or newer)? Check **Jetpack > Dashboard** in your store's dashboard. If it is, we can sign in with WordPress.com. If not, or if you prefer not to use WordPress.com, we'll use the other way, which works with any store.
+> Is your store running WooCommerce 11.4 or newer and connected to WordPress.com? Check **WooCommerce > Settings > AI tools** in your store's dashboard (on the **Overview**, under **Manage your store from your own agent**; a store already connected through the Jetpack plugin also counts). If it is, or if you want to connect it there, we can sign in with WordPress.com. If not, or if you prefer not to use WordPress.com, we'll use the other way, which works with any store.
 
-- Connected to WordPress.com through **Jetpack** on WooCommerce 11.4 or newer: **Hosted**, step 3. Say in one sentence that sign-in covers their WordPress.com account (they choose which store to work on in chat), and that the assistant reads by default and always shows any change for approval before writing.
+- Connected to WordPress.com on WooCommerce 11.4 or newer: **Hosted**, step 3. Say in one sentence that sign-in covers their WordPress.com account (they choose which store to work on in chat), and that the assistant reads by default and always shows any change for approval before writing.
 - Not connected, older WooCommerce, or they prefer not to use WordPress.com: **Self-hosted**, step 4.
 
 ## 3. Hosted setup
 
-1. Check in the store's dashboard that the store runs **WooCommerce 11.4 or newer** and is connected to WordPress.com under **Jetpack > Dashboard**.
+1. Check in the store's dashboard that the store runs **WooCommerce 11.4 or newer** and is connected to WordPress.com under **WooCommerce > Settings > AI tools** (on the **Overview**, under **Manage your store from your own agent**, choose **Connect to WordPress.com** if it is not connected yet; a store already connected through the Jetpack plugin also counts).
 2. Add the Hosted connection in this app. `references/this-platform.md` says exactly where; give the merchant those steps. Every Hosted store uses the same address (`https://public-api.wordpress.com/wpcom/v2/mcp/v1`), so there is no store URL to copy.
 3. A WordPress.com page opens asking to approve access. Sign in with the WordPress.com account that manages the store and choose **Approve**.
 4. Ask the merchant which store (domain or URL) they want to work on if they have not named it yet.
@@ -84,12 +84,12 @@ Match what you got against this table, tell the merchant which step it is, and g
 | "Permission denied" on one thing only | Not a connection problem | That role cannot do that one thing; say so and carry on |
 | `410` and a message about `woocommerce/mcp` | The old address is in use | Replace the URL with the one ending `/wp-json/mcp/mcp-adapter-default-server` |
 | Hosted: sign-in page never opened, or `401` | Hosted step 3 | Start the sign-in again from this app and choose **Approve** while logged in to the WordPress.com account that manages the store |
-| Hosted: signed in, but the store cannot be found for `wpcom_site` or `search` returns no `remote:woocommerce/*` abilities | Hosted step 1: Jetpack connection or WooCommerce version | Check the store runs WooCommerce 11.4 or newer, is connected to this WordPress.com account under **Jetpack > Dashboard**, and that the store domain/URL is right (consult `docs` topic `connect-woocommerce-site` or `select-site`). Otherwise offer **Self-hosted** setup (step 4) |
-| Hosted: `403` or "Permission denied" on a store call | Account role on the store | The signed-in WordPress.com account does not have a high enough role on that store; sign in with an account that is an Administrator or Shop manager on the store |
+| Hosted: signed in, but the store cannot be found for `wpcom_site` or `search` returns no `remote:woocommerce/*` abilities | Hosted step 1: WordPress.com connection or WooCommerce version | Check the store runs WooCommerce 11.4 or newer, is connected to this WordPress.com account under **WooCommerce > Settings > AI tools** (or already connected through the Jetpack plugin), and that the store domain/URL is right (consult `docs` topic `connect-woocommerce-site` or `select-site`). Otherwise offer **Self-hosted** setup (step 4) |
+| Hosted: `403` or "Permission denied" on a store call | Store permissions or WordPress.com MCP settings | The signed-in WordPress.com account does not have permission for that action on the store, or MCP access or that tool is turned off in WordPress.com (**Preferences > AI and MCP**, or the store's site-level **AI tools** settings). Sign in with a WordPress.com account that manages the store, or check those settings |
 | Timeout, "could not connect", or a certificate error | The store cannot be reached from this app | Check the address opens in a browser from another network; a store on a private network or with an expired certificate cannot be connected |
 
 If nothing matches, show the exact error text and say which step you last confirmed as working.
 
 ## Disconnecting
 
-If the merchant wants to stop: remove the connection in this app, then in WordPress delete the application password (self-hosted) or revoke the app under WordPress.com Connected Applications (hosted). Deleting the assistant's user removes self-hosted access completely.
+If the merchant wants to stop: remove the connection in this app, then in WordPress delete the application password (self-hosted), or in WordPress.com under **Preferences > AI and MCP** turn off **Enable MCP access** or add the store under **Site exceptions** (hosted). Deleting the assistant's user removes self-hosted access completely.

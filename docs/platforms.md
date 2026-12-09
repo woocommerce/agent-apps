@@ -14,6 +14,17 @@ Two modes reach the same WooCommerce abilities:
 - **Hosted.** For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.
 - **Self-hosted.** For any WooCommerce store. Uses your store address and a WordPress application password.
 
+**Not verified (Hosted):**
+
+- Whether an OAuth client registered through the WordPress.com MCP sign-in flow also appears under WordPress.com Connected Applications for per-app revocation.
+- Which exact store roles (such as Shop manager vs. Administrator) can call Hosted WooCommerce abilities without a 403; WordPress.com documents that MCP follows site user role permissions and site-level AI tools settings, but per-role boundaries on Hosted were not measured.
+
+**Sources (Hosted):**
+
+- https://wordpress.com/support/mcp/
+- https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/src/Internal/AgentReadiness/AgenticCommerceSettingsPage.php
+- https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/client/admin/client/sales-readiness/components/agent-connect.tsx
+
 ## Phases
 
 **Phase 1, now.** Everything marked Ready, Covered or Guide only. Hosted uses one fixed WordPress.com MCP address and signs in to the WordPress.com account (the store is chosen in conversation); Self-hosted connects directly with an application password. Both modes can read and change the store with the merchant's approval. Nothing in this phase waits on another team.

@@ -62,7 +62,7 @@ Plugin name up to 64 characters, kebab-case. README of 40 words or more. Files u
 - Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the computer that runs the connection: the merchant's own, unless the connect guide says the app runs it elsewhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
-- Revoking access: delete the application password or the assistant's user (Self-hosted), or revoke the app under WordPress.com Connected Applications (Hosted).
+- Revoking access: delete the application password or the assistant's user (Self-hosted), or remove the connection in the assistant app and turn off Enable MCP access (or add the store under Site exceptions) in WordPress.com under Preferences > AI and MCP (Hosted).
 
 ## Reviewer test store
 

@@ -35,7 +35,7 @@ To run against another store, set `E2E_STORE_URL`. The onboarding part needs WP-
 
 Hosted points every store at the fixed WordPress.com MCP server (`https://public-api.wordpress.com/wpcom/v2/mcp/v1`). With no environment variables set, `pnpm e2e:hosted` runs the signed-out checks (protected resource metadata discovery, dynamic client registration and PKCE support, verifying every hosted package uses the fixed URL, a signed-out `401` with `WWW-Authenticate: Bearer resource_metadata=...`, and rejecting an invalid token) and reports the signed-in checks as `NOT RUN`.
 
-To also run the signed-in checks against a Jetpack-connected staging store running WooCommerce 11.4 or newer:
+To also run the signed-in checks against a WordPress.com-connected staging store running WooCommerce 11.4 or newer:
 
 ```sh
 E2E_HOSTED_SITE="example.com" \
@@ -45,7 +45,7 @@ pnpm e2e:hosted
 
 Add `-- --require-hosted` to fail when `E2E_HOSTED_TOKEN` or `E2E_HOSTED_SITE` is missing.
 
-The staging store needs WooCommerce 11.4 or newer connected to WordPress.com through Jetpack, with at least one product and one order. Get a token with `pnpm e2e:hosted:login ~/.woo-e2e-token`, which opens the WordPress.com approval page in your browser and saves the token to that file (then `export E2E_HOSTED_TOKEN="$(cat ~/.woo-e2e-token)"`). Keep both values in your shell. Never commit them.
+The staging store needs WooCommerce 11.4 or newer connected to WordPress.com (under **WooCommerce > Settings > AI tools**, or already connected through the Jetpack plugin), with at least one product and one order. Get a token with `pnpm e2e:hosted:login ~/.woo-e2e-token`, which opens the WordPress.com approval page in your browser and saves the token to that file (then `export E2E_HOSTED_TOKEN="$(cat ~/.woo-e2e-token)"`). Keep both values in your shell. Never commit them.
 
 The token lasts one hour. WordPress.com also issues a refresh token, but each one works once and is replaced when used, so CI runs only the credential-free signed-out checks; run the signed-in checks by hand before a release.
 

@@ -84,7 +84,7 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 
 **Status:** superseded for Hosted on 2026-12-08 by switching to `https://public-api.wordpress.com/wpcom/v2/mcp/v1`.
 
-**Note.** This applied to the previous per-store WooCommerce AI hosted server on WooCommerce 11.3.1. Tested on 2026-12-08 against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` with a Jetpack-connected store on WooCommerce 11.4.0-beta.2, `search` returned 82 read-only and 34 writing WooCommerce abilities (including `remote:woocommerce/products-query` and `remote:woocommerce/orders-query`).
+**Note.** This applied to the previous per-store WooCommerce AI hosted server on WooCommerce 11.3.1. Tested on 2026-12-08 against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` with a WordPress.com-connected store on WooCommerce 11.4.0-beta.2, `search` returned 82 read-only and 34 writing WooCommerce abilities (including `remote:woocommerce/products-query` and `remote:woocommerce/orders-query`).
 
 ## 11. Superseded for Hosted: no tool changes anything
 

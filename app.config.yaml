@@ -67,6 +67,13 @@ modes:
       url: https://public-api.wordpress.com/wpcom/v2/mcp/v1
       auth: oauth
     fields: []
+    sources:
+      - https://wordpress.com/support/mcp/
+      - https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/src/Internal/AgentReadiness/AgenticCommerceSettingsPage.php
+      - https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/client/admin/client/sales-readiness/components/agent-connect.tsx
+    unverified:
+      - Whether an OAuth client registered through the WordPress.com MCP sign-in flow also appears under WordPress.com Connected Applications for per-app revocation.
+      - Which exact store roles (such as Shop manager vs. Administrator) can call Hosted WooCommerce abilities without a 403; WordPress.com documents that MCP follows site user role permissions and site-level AI tools settings, but per-role boundaries on Hosted were not measured.
   self-hosted:
     label: Self-hosted
     pluginSuffix: -self-hosted

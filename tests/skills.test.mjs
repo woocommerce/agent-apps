@@ -49,7 +49,7 @@ test( 'connect-store asks Hosted or Self-hosted, never takes a password in chat,
 	const text = read( 'connect-store' );
 	assert.match( text, /Never ask for a password in the chat/ );
 	assert.doesNotMatch( text, /secret field/, 'not every app has one; the platform steps say where the password goes' );
-	assert.match( text, /Jetpack > Dashboard/ );
+	assert.match( text, /WooCommerce > Settings > AI tools/ );
 	assert.match( text, /https:\/\/public-api\.wordpress\.com\/wpcom\/v2\/mcp\/v1/ );
 	assert.match( text, /Shop manager/ );
 	assert.match( text, /Application Passwords/ );
