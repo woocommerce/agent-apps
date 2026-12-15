@@ -8,4 +8,4 @@ In ChatGPT, turn on the WooCommerce plugin (or add `{{hosted.url}}` as a custom 
 Not available. Dots sign in the same way ChatGPT does, through WordPress.com only. For Self-hosted, use an assistant that supports application passwords.
 
 <!-- section: notes -->
-OpenAI has not said which plugins count as "supported" for dots. If your dot does not see the store, use ChatGPT itself, where the same plugin works.
+OpenAI has not said which plugins count as "supported" for dots. If your dot does not see the store, try the connection in ChatGPT itself, which uses the same plugin.

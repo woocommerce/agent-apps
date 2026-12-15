@@ -127,7 +127,7 @@ Start a new chat and ask:
 
 > Connect my WooCommerce store.
 
-With the WooCommerce plugin or skills installed, your assistant first lists the stores on your WordPress.com account and asks which one to check, even if there is only one. Then it reads that store's name and counts its products. It should answer with something like:
+On Hosted, with the WooCommerce plugin or skills installed, your assistant first lists the stores on your WordPress.com account and asks which one to check, even if there is only one. Then it reads that store's name and counts its products. On Self-hosted there is one store and no list: it goes straight to the name and the count. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
 
@@ -135,7 +135,7 @@ It may show your store's address instead of its name.
 
 The skills tell it to only read at this point, so nothing in your store should change.
 
-If you added the address by hand as a custom MCP server, the skills are not there to tell it any of this. Ask instead:
+If you added the Hosted address by hand as a custom MCP server, the skills are not there to tell it any of this. Ask instead:
 
 > List my WooCommerce stores and wait for me to choose one. Then tell me that store's name and how many products it has. Do not change anything.
 
@@ -149,7 +149,7 @@ Ask your assistant "Why can't you reach my store?" and it will work out which st
 | Hosted: WordPress.com refuses your account right after sign-in | This connection is in limited testing and does not accept every account yet. It is not something you did wrong. Where this app offers Self-hosted, you can use that instead. |
 | Hosted: your store is not in the list the assistant shows | Check **WooCommerce > Settings > AI tools** in the store (or its Jetpack connection), that it runs WooCommerce 11.4 or newer, and that you signed in with the WordPress.com account that manages it. |
 | Hosted: the assistant can read but every change is refused | One possible cause is that you chose **Read only** when signing in, or in WordPress.com under **Preferences > AI and MCP**. Another is that your role on the store does not allow the change. Before you change the setting, know that it applies to every AI app connected to your account. |
-| "Not found" (404) | Hosted: check the server URL is `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
+| "Not found" (404) | Hosted: if you typed the server URL by hand, check it is `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`; otherwise note the exact error, since this connection is in limited testing and may have moved. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
 | "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that manages the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
 | "Permission denied" (403) | Hosted: possibly the WordPress.com account you signed in with does not have permission for that action on the store; if every request is refused, see the limited-testing row above. Self-hosted: the user's role is too low; set the assistant's user to **Shop manager**. |
 | "Application passwords are not available" | The store needs `https://`, or a security plugin has turned application passwords off. |
