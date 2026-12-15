@@ -6,7 +6,7 @@ Find the app you are running in below. If it is not listed, look for a settings 
 
 ## Hosted (store connected to WordPress.com)
 
-Add a remote (HTTP) MCP server with the URL `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Choose OAuth or "sign in" when asked. No password or per-store URL is needed; the store is chosen in conversation.
+Add a remote (HTTP) MCP server with the URL `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Choose OAuth or "sign in" when asked. No password or per-store URL is needed; after signing in, the assistant lists the stores on the account and the merchant says which one.
 
 ## Self-hosted
 

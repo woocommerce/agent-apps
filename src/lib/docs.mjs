@@ -135,7 +135,7 @@ export function connectGuide( config, id ) {
 // While Hosted is limited, say so in every cell that offers it.
 const hostedCell = ( config, platform ) => {
 	const text = cell( platform.modes.hosted );
-	return config.modes.hosted.limited && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `Read-only for now. ${ text }` : text;
+	return config.modes.hosted.limited && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `${ config.modes.hosted.limited.label.trim() } ${ text }` : text;
 };
 
 // The two delivery phases, and which blocked platforms belong to neither.
@@ -203,7 +203,7 @@ export function platformsDoc( config, files ) {
 			: [] ),
 		...( config.modes.hosted.limited
 			? [
-					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Merchants can connect with ${ config.modes.hosted.label } and read. Any listing that mentions ${ config.modes.hosted.label } has to say it is read-only for now.`,
+					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Any listing that mentions ${ config.modes.hosted.label } has to say so.`,
 					'',
 			  ]
 			: [] ),
@@ -267,7 +267,7 @@ function privacyNotes( config, id ) {
 	}
 	return [
 		`- ${ holds }`,
-		...( listed.includes( 'hosted' ) ? [ `- **${ hosted.label }:** the assistant talks to the store through \`public-api.wordpress.com\`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.` ] : [] ),
+		...( listed.includes( 'hosted' ) ? [ `- **${ hosted.label }:** the assistant talks to the store through \`public-api.wordpress.com\`. The merchant signs in with WordPress.com (OAuth). The sign-in covers the WordPress.com account, so the assistant can reach every store on it; the merchant says which store to work on. The platform holds the resulting token. No password is entered anywhere.` ] : [] ),
 		...( listed.includes( 'self-hosted' ) ? [ `- **${ selfHosted.label }:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.` ] : [] ),
 		...( bundled ? [ `- The bridge is inside the bundle, pinned to \`${ bridge }\`.` ] : [] ),
 		...( ! bundled && listed.includes( 'self-hosted' ) && config.platforms[ id ].generator !== 'mcp-registry'
@@ -311,7 +311,7 @@ export function submissionKit( config, id, files ) {
 		`- **Connect guide to link from the listing:** ${ app.repository }/blob/trunk/docs/connect/${ id }.md`,
 	];
 	if ( config.modes.hosted.limited && listed.includes( 'hosted' ) ) {
-		out.push( `- **${ config.modes.hosted.label } is limited since ${ config.modes.hosted.limited.since }:** it connects and reads, but changes nothing, and on WooCommerce 11.3 or newer it only shows reports. Say so in the listing wherever ${ config.modes.hosted.label } is mentioned. See docs/platforms.md.` );
+		out.push( `- **${ config.modes.hosted.label } is limited since ${ config.modes.hosted.limited.since }:** ${ config.modes.hosted.limited.reason.trim() } Say so in the listing wherever ${ config.modes.hosted.label } is mentioned. See docs/platforms.md.` );
 	}
 	if ( covered.length ) {
 		out.push( `- **Also covers:** ${ covered.map( ( [ , p ] ) => p.name ).join( ', ' ) }` );

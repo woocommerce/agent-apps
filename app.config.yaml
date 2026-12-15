@@ -59,12 +59,41 @@ modes:
   hosted:
     label: Hosted
     pluginSuffix: ""
+    # Set while the hosted address offers less than Self-hosted, or is not open
+    # to everyone. The docs, guides and the connect skill say what works today.
+    # Delete the key and run `pnpm build:all` when it catches up.
+    limited:
+      since: "2026-12-15"
+      # Shown in front of every Hosted cell of the platform table.
+      label: Limited testing.
+      reason: >-
+        The hosted address is in limited testing. WordPress.com does not accept
+        every account on it yet, and the address may change before it opens to
+        everyone. It offers no sales or stock report tools.
+      merchant: >-
+        Hosted is in limited testing: WordPress.com may refuse your account,
+        and it has no sales reports yet. If it refuses, or you need reports,
+        use Self-hosted in an assistant that offers it.
+      # What a Hosted-only package says about itself while the limit is set, in place of the app copy.
+      # 30 characters or fewer, like app.shortDescription.
+      shortDescription: Manage your WooCommerce store
+      description: >-
+        Check orders, update products and stock, create coupons and look up
+        customers in your WooCommerce store. Your assistant shows you every
+        change and waits for your yes before it writes anything.
+      longDescription: >-
+        WooCommerce for AI assistants connects your assistant to your own
+        stores through WordPress.com: sign in once, no passwords to copy. Ask
+        about today's orders, find a product by name or SKU, see what is out
+        of stock, set up a coupon or look up a customer. Your assistant only
+        reads by default. Before it changes anything it names the store, shows
+        you the exact change and waits for you to confirm.
     summary: For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.
     works: stores connected to WordPress.com (sign in once in your browser, no passwords to copy)
     server:
       name: woocommerce
       transport: http
-      url: https://public-api.wordpress.com/wpcom/v2/mcp/v1
+      url: https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1
       auth: oauth
     fields: []
     sources:
@@ -72,8 +101,12 @@ modes:
       - https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/src/Internal/AgentReadiness/AgenticCommerceSettingsPage.php
       - https://github.com/woocommerce/woocommerce/blob/release/11.4/plugins/woocommerce/client/admin/client/sales-readiness/components/agent-connect.tsx
     unverified:
-      - Whether an OAuth client registered through the WordPress.com MCP sign-in flow also appears under WordPress.com Connected Applications for per-app revocation.
-      - Which exact store roles (such as Shop manager vs. Administrator) can call Hosted WooCommerce abilities without a 403; WordPress.com documents that MCP follows site user role permissions and site-level AI tools settings, but per-role boundaries on Hosted were not measured.
+      - "Any write through the hosted address. Only two reads were run against it (orders and products, on a store with a WooCommerce 11.4 beta, 2026-12-11)."
+      - Whether choosing **Read only** on the WordPress.com approval page blocks every tool that changes the store.
+      - "Any assistant app end to end. The address was checked with a script client only; ChatGPT, Claude and the others were not connected to it."
+      - Whether the list of stores the server returns is complete for an account with many sites.
+      - Which store roles (such as Shop manager or Administrator) can call each tool without a 403.
+      - Which tools a store on WooCommerce older than 11.4 answers.
   self-hosted:
     label: Self-hosted
     pluginSuffix: -self-hosted
@@ -129,16 +162,18 @@ skills:
 phases:
   one: >-
     Everything marked Ready, Covered or Guide only. Hosted uses one fixed
-    WordPress.com MCP address and signs in to the WordPress.com account (the
-    store is chosen in conversation); Self-hosted connects directly with an
-    application password. Both modes can read and change the store with the
-    merchant's approval. Nothing in this phase waits on another team.
+    address and signs in to the WordPress.com account; the assistant then
+    lists the account's stores and the merchant says which one to work on.
+    Self-hosted connects directly with an application password. Both modes
+    can read and change the store with the merchant's approval. Hosted is in
+    limited testing, within the limits above.
   two:
     summary: >-
-      Curated directory listings that require one tool per operation with
-      read/write hints from the hosted MCP server.
+      Directory listings, which need the hosted address open to everyone.
     waits_on:
-      - One tool per operation, with read and write hints, instead of a catch-all execute tool (gap 3 in docs/upstream-gaps.md).
+      - The hosted address open to every WordPress.com account, at its final address.
+      - Sales and stock report tools on the hosted address.
+      - One end-to-end run in each assistant before its listing is submitted.
 
 # Research date for every `sources` list below.
 researched: 2026-12-07
@@ -158,7 +193,7 @@ platforms:
     generator: claude
     package: platforms/claude
     modes:
-      hosted: Plugin with the fixed WordPress.com MCP address and browser sign-in in Claude Code (no URL prompt). In chat, Cowork and Desktop the plugin's skills load and the fixed address can be added as a custom connector.
+      hosted: Plugin with the fixed hosted address and browser sign-in in Claude Code (no URL prompt). In chat, Cowork and Desktop the plugin's skills load and the fixed address can be added as a custom connector.
       self-hosted: Plugin with a settings form in Claude Code. In chat, Cowork and Desktop the store is added as a custom connector with a request header.
     format: "`.claude-plugin/plugin.json`, `.mcp.json`, `skills/<name>/SKILL.md`; catalog in `.claude-plugin/marketplace.json`."
     auth: >-
@@ -190,9 +225,9 @@ platforms:
     vendor: Anthropic
     surfaces: claude.ai, Claude Desktop, Claude mobile, Cowork, Duet
     status: blocked
-    phase_2: "The listing itself: each operation as its own tool with read and write hints. Refund tools still need a policy check."
+    phase_2: "The listing itself, once the hosted address is open to every account. Refund tools still need a policy check."
     modes:
-      hosted: Would be a directory connector on the fixed WordPress.com MCP address once each operation is its own tool.
+      hosted: Would be a directory connector on the fixed hosted address, where each operation is its own tool with a read-only or destructive hint.
       self-hosted: Not possible in the directory (OAuth only, and the server domain must be the publisher's).
     format: No file. A remote MCP server URL plus listing details entered in the portal.
     auth: OAuth 2.0 only for listed connectors. Hosted now uses one fixed URL, so no URL pattern is needed.
@@ -207,8 +242,8 @@ platforms:
       - https://claude.com/docs/connectors/building/review-criteria.md
     unverified: []
     blockers:
-      - The directory rejects a catch-all tool that selects an operation by parameter; the WordPress.com MCP exposes `search`, `describe`, `execute` and `docs` rather than one tool per operation with read and write hints (gap 3 in docs/upstream-gaps.md).
-      - Connectors that transfer money are not accepted; refund tools (such as `order-refund-create`) need a policy check first.
+      - The hosted address is in limited testing and not open to every WordPress.com account, and Claude has not been connected to it.
+      - Connectors that transfer money are not accepted; the hosted address offers a refund tool, which needs a policy check first.
 
   claude-desktop:
     name: Claude Desktop extension
@@ -266,7 +301,7 @@ platforms:
     generator: cursor
     package: platforms/cursor
     modes:
-      hosted: Plugin with the fixed WordPress.com MCP address and browser sign-in (no URL setting to fill in).
+      hosted: Plugin with the fixed hosted address and browser sign-in (no URL setting to fill in).
       self-hosted: Plugin with settings for the store URL, username and application password.
     format: "`.cursor-plugin/plugin.json`, `mcp.json`, `skills/<name>/SKILL.md`; catalog in `.cursor-plugin/marketplace.json`."
     auth: >-
@@ -299,7 +334,7 @@ platforms:
     generator: grok
     package: platforms/grok-build
     modes:
-      hosted: Plugin with skills. The WordPress.com MCP server is added once with `grok mcp add`; sign-in opens in the browser.
+      hosted: Plugin with skills. The fixed hosted address is added once with `grok mcp add`; sign-in opens in the browser.
       self-hosted: Plugin with skills. The store is added once with `grok mcp add`, with the application password read from an environment variable.
     format: "`.grok-plugin/plugin.json`, `.mcp.json`, `skills/<name>/SKILL.md`; catalog in `.grok-plugin/marketplace.json`."
     auth: OAuth in the browser for HTTP servers. No settings form for plugins; `${VAR}` expands from the shell environment in the user's own MCP configuration.
@@ -321,11 +356,11 @@ platforms:
     vendor: OpenAI
     surfaces: ChatGPT (web, desktop, mobile), Codex CLI, Codex in the ChatGPT desktop app
     status: ready
-    phase_2: "A directory listing once the hosted server exposes one tool per operation with read and write hints."
+    phase_2: "A directory listing, once the hosted address is open to every account and ChatGPT has been run against it end to end."
     generator: openai
     package: platforms/openai
     modes:
-      hosted: Plugin with the fixed WordPress.com MCP address and OAuth sign-in (untested in ChatGPT). Outside the directory, people add it with "Add custom MCP server" or `codex mcp add`.
+      hosted: Plugin with the fixed hosted address and OAuth sign-in (untested in ChatGPT). Outside the directory, people add it with "Add custom MCP server" or `codex mcp add`.
       self-hosted: Codex only, through a local marketplace plugin or `codex mcp add`. ChatGPT cannot send an application password.
     format: "Agent Plugins layout: root `plugin.json` and `mcp.json` with OpenAI settings under `extensions.com.openai`, plus `skills/`; catalog in `.agents/plugins/marketplace.json`."
     auth: >-
@@ -347,9 +382,9 @@ platforms:
       - No offline validator is documented; the portal validates on upload.
       - The published `mcp.schema.json` forbids the per-server `extensions` key that OpenAI's own examples use.
       - How Codex collects secrets for a plugin-bundled stdio server.
-      - ChatGPT's plugin and custom-connector flow against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` has not been tested end to end.
+      - ChatGPT's plugin and custom-connector flow against `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` has not been tested end to end.
     blockers:
-      - Guideline 6.2b bans a generic executor; the WordPress.com MCP exposes a catch-all `execute` tool rather than one tool per operation (gap 3 in docs/upstream-gaps.md).
+      - The hosted address is in limited testing and not open to every WordPress.com account, so a reviewer's account may be refused.
 
   dots:
     name: OpenAI dots
@@ -382,7 +417,7 @@ platforms:
     generator: gemini
     package: platforms/gemini-cli
     modes:
-      hosted: Extension with the fixed WordPress.com MCP address; signs in through the browser with no URL prompt.
+      hosted: Extension with the fixed hosted address; signs in through the browser with no URL prompt.
       self-hosted: Extension that asks for the store URL, username and application password at install; the password goes to the system keychain.
     format: "`gemini-extension.json` at the extension root, plus `skills/<name>/SKILL.md`."
     auth: "OAuth with automatic discovery for remote servers. Hosted uses one fixed URL with no settings; Self-hosted collects per-install values through `settings` (`sensitive: true` stores in the OS keychain), substituted as `${ENV_VAR}`."
@@ -408,7 +443,7 @@ platforms:
     generator: antigravity
     package: platforms/antigravity
     modes:
-      hosted: Plugin with the fixed WordPress.com MCP address and browser sign-in; installs ready to connect with no URL variable.
+      hosted: Plugin with the fixed hosted address and browser sign-in; installs ready to connect with no URL variable.
       self-hosted: Plugin that asks for the store URL, username and application password.
     format: "`plugin.json`, `mcp_config.json`, `skills/<name>/SKILL.md`."
     auth: OAuth with PKCE for remote servers. Hosted uses one fixed URL with no variables. Self-hosted declares per-install values in a server's `variables` list and substitutes them as `${NAME}`; a plugin with variables installs disabled until they are filled in.
@@ -435,7 +470,7 @@ platforms:
     generator: agent-plugins
     package: platforms/agent-plugins
     modes:
-      hosted: Skills package. The fixed WordPress.com MCP server is added once in the client's own MCP settings; the connect skill gives the exact step.
+      hosted: Skills package. The fixed hosted address is added once in the client's own MCP settings; the connect skill gives the exact step.
       self-hosted: Skills package. The store is added once in the client's own MCP settings; the connect skill gives the exact step.
     format: "Root `plugin.json` and `skills/<name>/SKILL.md` (Agent Plugins 1.0.0); catalog in `marketplace.json`."
     auth: >-
@@ -466,7 +501,7 @@ platforms:
     status: covered
     uses: agent-plugins
     modes:
-      hosted: Agent Plugins package plus `copilot mcp add --transport http` with the fixed WordPress.com MCP URL (untested in Copilot). Not available in the cloud agent (no OAuth servers there).
+      hosted: Agent Plugins package plus `copilot mcp add --transport http` with the fixed hosted address (untested in Copilot). Not available in the cloud agent (no OAuth servers there).
       self-hosted: Agent Plugins package plus `copilot mcp add`; the cloud agent uses a `COPILOT_MCP_` secret.
     format: Agent Plugins 1.0.0, installed with `copilot plugin install OWNER/REPO:PATH`.
     auth: OAuth for remote servers in the CLI and VS Code. Environment references only; no prompts. The cloud agent cannot use OAuth servers but can send a Basic header from a `COPILOT_MCP_*` secret.
@@ -482,7 +517,7 @@ platforms:
       - https://github.blog/changelog/2025-09-24-deprecate-github-copilot-extensions-github-apps/
     unverified:
       - Whether a `copilot plugin validate` command exists.
-      - Hosted connection against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` has not been tested in Copilot.
+      - Hosted connection against `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` has not been tested in Copilot.
     blockers: []
 
   vscode:
@@ -579,7 +614,7 @@ platforms:
       - The Connector Platform's form fields, MCP transport, redirect URI, and whether one listing can serve a per-store URL (all behind the login).
       - Sections of the Poppy spec past its first quarter were read from a summary, not verbatim (transport and MCP version, skills index, DPoP).
     blockers:
-      - "A store has to serve `poppy.json` on its own domain and offer an OAuth sign-in that accepts Client ID Metadata Documents and signed client assertions. Neither WooCommerce nor the MCP Adapter does that today, and the WordPress.com MCP signs in through dynamic registration. This belongs in WooCommerce core or the hosted service, not here; see gap 13 in docs/upstream-gaps.md."
+      - "A store has to serve `poppy.json` on its own domain and offer an OAuth sign-in that accepts Client ID Metadata Documents and signed client assertions. Neither WooCommerce nor the MCP Adapter does that today, and the hosted address signs in through dynamic registration. This belongs in WooCommerce core or the hosted service, not here; see gap 13 in docs/upstream-gaps.md."
       - "The Connector Platform route is behind a Meta business login, so its transport, OAuth flow and review requirements are unverified."
 
   instinct:
@@ -616,7 +651,7 @@ platforms:
     generator: mcp-registry
     package: platforms/mcp-registry
     modes:
-      hosted: Remote entry pointing at the fixed WordPress.com MCP address (no URL variable to fill in).
+      hosted: Remote entry pointing at the fixed hosted address (no URL variable to fill in).
       self-hosted: Remote entry with a `{store_domain}` URL variable and a secret `Authorization` header.
     format: "`server.json` (schema 2025-12-11)."
     auth: OAuth is discovered by the client and not declared. Headers can be marked `isSecret`; the schema has no way to encode Basic credentials, so the value is entered pre-encoded.
@@ -638,7 +673,7 @@ platforms:
     vendor: Microsoft
     surfaces: Microsoft 365 Copilot, Copilot Cowork, Copilot Studio
     status: blocked
-    phase_2: "A Hosted package becomes reviewable once the hosted server exposes one tool per operation and Microsoft's OAuth registration is tested."
+    phase_2: "A Hosted package becomes reviewable once the hosted address is open to every account and Microsoft's OAuth registration is tested."
     modes:
       hosted: Hosted now has a fixed MCP URL, but no Microsoft 365 package has been built or tested against Partner Center auth registration yet.
       self-hosted: Not possible (no Basic or API-key auth for MCP, no per-user URL).
@@ -655,9 +690,9 @@ platforms:
       - https://learn.microsoft.com/en-us/plugins/publish-plugin-publicly
     unverified:
       - Whether a Copilot Studio API-key header can carry `Authorization` with a Basic value.
-      - How Microsoft 365 Copilot handles the WordPress.com MCP OAuth flow and catch-all `execute` tool (not tested).
+      - How Microsoft 365 Copilot handles the WordPress.com OAuth flow (not tested).
     blockers:
-      - No Microsoft 365 package has been built or tested against the fixed WordPress.com MCP server yet, and the server still exposes a catch-all `execute` tool (gap 3 in docs/upstream-gaps.md).
+      - No Microsoft 365 package has been built or tested against the fixed hosted address yet, and the address is not open to every WordPress.com account.
       - Application passwords cannot be sent (no Basic auth; API keys are not supported for MCP actions).
 
   docker-mcp-catalog:
@@ -665,7 +700,7 @@ platforms:
     vendor: Docker
     surfaces: Docker Desktop MCP Toolkit
     status: blocked
-    phase_2: "A Hosted remote entry becomes reviewable once one tool per operation is available and a `server.yaml` submission is prepared. Self-hosted stays blocked by the license rule."
+    phase_2: "A Hosted remote entry becomes reviewable once the hosted address is open to every account and a `server.yaml` submission is prepared. Self-hosted stays blocked by the license rule."
     modes:
       hosted: Hosted now has a fixed MCP URL, so a remote `server.yaml` entry is possible once prepared and tested.
       self-hosted: Would be a containerized local server, which the catalog accepts only under a permissive license.
@@ -680,7 +715,7 @@ platforms:
       - https://github.com/docker/mcp-registry/blob/main/CONTRIBUTING.md
     unverified: []
     blockers:
-      - No remote `server.yaml` entry has been built or tested against Docker MCP Toolkit for the fixed WordPress.com MCP server yet.
+      - No remote `server.yaml` entry has been built or tested against Docker MCP Toolkit for the fixed hosted address yet.
       - Local servers must be permissively licensed (the contributing guide says GPL is not accepted) and this repository is GPL-3.0-or-later.
 
   skills-cli:
@@ -713,7 +748,7 @@ platforms:
     surfaces: Grok (grok.com), Gemini app, Mistral Work, Notion agents, Manus, Replit Agent, Lovable, Poke, Dust, n8n, Copilot Studio
     status: guide
     modes:
-      hosted: The person pastes `https://public-api.wordpress.com/wpcom/v2/mcp/v1` into the assistant's "add custom connector" screen and signs in.
+      hosted: The person pastes `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` into the assistant's "add custom connector" screen and signs in.
       self-hosted: Only where the screen accepts a Basic or custom Authorization header (Mistral, Replit, Dust, n8n).
     format: None. These products take an MCP server URL in a settings screen; there is nothing to package or submit.
     auth: Varies by product; most accept OAuth with dynamic client registration.

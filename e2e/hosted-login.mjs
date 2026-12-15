@@ -1,4 +1,4 @@
-// Signs in to the WordPress.com MCP server the way an MCP client does (dynamic registration, PKCE,
+// Signs in to the hosted address the way an MCP client does (dynamic registration, PKCE,
 // browser approval) and saves the access token to a file outside the repository.
 // Usage: node e2e/hosted-login.mjs <token file>
 //    or: node e2e/hosted-login.mjs <resource URL> <token file>

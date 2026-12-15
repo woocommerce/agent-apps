@@ -12,7 +12,7 @@ You are running from the **woocommerce** package, which is the Hosted one. If th
 **Claude on the web, Claude Desktop and Cowork**
 
 1. Go to https://claude.ai/customize/connectors and choose **Add > Add custom connector**.
-2. Name: `WooCommerce`. URL: `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Choose **Add**.
+2. Name: `WooCommerce`. URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Choose **Add**.
 3. Choose **Connect** on the new connector and approve on the WordPress.com page. Tell Claude which store to work on in conversation.
 
 ## Self-hosted

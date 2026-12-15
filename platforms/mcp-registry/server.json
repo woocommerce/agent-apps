@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+      "url": "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
     },
     {
       "type": "streamable-http",

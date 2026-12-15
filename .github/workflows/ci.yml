@@ -112,7 +112,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The fixed WordPress.com MCP URL is in app.config.yaml, so CI needs no credentials:
+      # The fixed hosted address is in app.config.yaml, so CI needs no credentials:
       # it runs the signed-out discovery and 401 checks and reports the signed-in ones as NOT RUN.
       - name: Sign-in discovery
         run: pnpm e2e:hosted

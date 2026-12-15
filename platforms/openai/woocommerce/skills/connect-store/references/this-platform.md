@@ -6,14 +6,14 @@
 
 When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
 
 **Codex**
 
 Run these once:
 
 ```sh
-codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
 codex mcp login woocommerce
 ```
 

@@ -5,7 +5,7 @@
 Run these once:
 
 ```sh
-muse mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/mcp/v1" --user
+muse mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1" --user
 muse mcp login woocommerce
 ```
 

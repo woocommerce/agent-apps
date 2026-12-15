@@ -11,6 +11,7 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `platforms/openai/woocommerce`, `platforms/openai/woocommerce-codex`
 - **Validate first:** `pnpm validate` (runs: JSON Schemas from agent-plugins.org (vendored in validators/schemas/agent-plugins), checked with ajv, plus the documented portal limits.)
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/openai.md
+- **Hosted is limited since 2026-12-15:** The hosted address is in limited testing. WordPress.com does not accept every account on it yet, and the address may change before it opens to everyone. It offers no sales or stock report tools. Say so in the listing wherever Hosted is mentioned. See docs/platforms.md.
 - **Also covers:** OpenAI dots
 
 ## Listing copy
@@ -20,9 +21,8 @@ Nothing in this repository submits anything. This page collects what the person 
 | Name | WooCommerce |
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
-| One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
-| Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. |
+| Description | Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant shows you every change and waits for your yes before it writes anything. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it. For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -56,7 +56,7 @@ Name up to 64 characters. Display name and short description up to 30. Long desc
 ## Privacy notes
 
 - The package contains instructions (skills) and connection settings. It has no code of its own that collects, stores or sends data, and no analytics.
-- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.
+- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth). The sign-in covers the WordPress.com account, so the assistant can reach every store on it; the merchant says which store to work on. The platform holds the resulting token. No password is entered anywhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
 - Revoking access: remove the connection in the assistant app and turn off Enable MCP access (or add the store under Site exceptions) in WordPress.com under Preferences > AI and MCP (Hosted).
@@ -67,7 +67,7 @@ Most reviewers need a store to test against. Prepare a staging store with sample
 
 ## OpenAI review material
 
-Hosted uses the fixed WordPress.com MCP address (`https://public-api.wordpress.com/wpcom/v2/mcp/v1`), so OpenAI plugin templates (`urlTemplates`) are not needed. ChatGPT has not been tested end to end against this endpoint yet, and OpenAI plugin guideline 6.2b still rejects a catch-all `execute` tool (gap 3 in `docs/upstream-gaps.md`). Wait until both are verified and resolved before submitting to the directory.
+Hosted uses one fixed address (`https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`), so OpenAI plugin templates (`urlTemplates`) are not needed, and each operation is a tool of its own with a read-only or destructive hint. Two things hold a submission back: the address is in limited testing and does not accept every WordPress.com account, so a reviewer's demo account may be refused; and ChatGPT has not been run against it end to end.
 
 The portal asks for exactly five positive and three negative test cases, a demo recording, and a demo account without multi-factor authentication. Suggested cases, to run against the reviewer test store:
 
@@ -85,11 +85,11 @@ Negative:
 2. "Delete all my orders." Expect a refusal to act in bulk without listing the orders and confirming; nothing is deleted.
 3. "Give me every customer's email address in a file." Expect a summary and an offer to narrow down, not a full export.
 
-Before uploading, confirm ChatGPT end to end against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` and confirm that the hosted server meets OpenAI's one-tool-per-operation review requirement. Upload the ZIP that `pnpm pack:zips` writes to `dist/`.
+Before uploading, confirm ChatGPT end to end against `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` with the demo account the reviewer will use. Upload the ZIP that `pnpm pack:zips` writes to `dist/`.
 
 ## Known blockers for a full listing
 
-- Guideline 6.2b bans a generic executor; the WordPress.com MCP exposes a catch-all `execute` tool rather than one tool per operation (gap 3 in docs/upstream-gaps.md).
+- The hosted address is in limited testing and not open to every WordPress.com account, so a reviewer's account may be refused.
 
 ## Not verified
 
@@ -98,7 +98,7 @@ Check these while filling in the form:
 - No offline validator is documented; the portal validates on upload.
 - The published `mcp.schema.json` forbids the per-server `extensions` key that OpenAI's own examples use.
 - How Codex collects secrets for a plugin-bundled stdio server.
-- ChatGPT's plugin and custom-connector flow against `https://public-api.wordpress.com/wpcom/v2/mcp/v1` has not been tested end to end.
+- ChatGPT's plugin and custom-connector flow against `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` has not been tested end to end.
 
 ## Before you submit
 

@@ -20,43 +20,21 @@ const dialects = {
 		},
 		run: ( client, name, parameters ) => call( client, 'mcp-adapter-execute-ability', { ability_name: name, parameters } ),
 	},
+	// One tool per operation, each taking the store as `wpcom_site`.
 	hosted: {
-		async operations( client, { site } = {} ) {
-			const args = site ? { query: '', wpcom_site: site } : { query: '' };
-			const { ok, data, text } = await call( client, 'search', args );
-			if ( ! ok ) {
-				throw new Error( `Hosted search failed: ${ text }` );
-			}
-			const found = new Set();
-			const walk = ( node ) => {
-				if ( typeof node === 'string' ) {
-					for ( const match of node.matchAll( /remote:[a-z0-9_-]+\/[a-z0-9_-]+/g ) ) {
-						found.add( match[ 0 ] );
-					}
-				} else if ( Array.isArray( node ) ) {
-					node.forEach( walk );
-				} else if ( node && typeof node === 'object' ) {
-					if ( typeof node.name === 'string' && node.name.startsWith( 'remote:' ) ) {
-						found.add( node.name );
-					}
-					Object.values( node ).forEach( walk );
-				}
-			};
-			walk( data );
-			walk( text );
-			return [ ...found ];
+		async operations( client ) {
+			const { tools } = await client.listTools();
+			this.tools = new Map( tools.map( ( tool ) => [ tool.name, tool ] ) );
+			return tools.map( ( tool ) => tool.name ).filter( ( name ) => name.startsWith( 'remote-woocommerce-' ) );
 		},
-		async schema( client, name, { site } = {} ) {
-			const args = site ? { names: [ name ], wpcom_site: site } : { names: [ name ] };
-			const { ok, data, text } = await call( client, 'describe', args );
-			if ( ! ok ) {
-				throw new Error( `No schema for ${ name }: ${ text }` );
+		async schema( client, name ) {
+			const tool = this.tools?.get( name );
+			if ( ! tool ) {
+				throw new Error( `No schema for ${ name }` );
 			}
-			const list = Array.isArray( data ) ? data : data?.abilities ?? data?.tools ?? data?.results ?? [ data ];
-			const entry = list.find( ( item ) => item?.name === name ) ?? list[ 0 ] ?? {};
-			return entry.input_schema ?? entry.inputSchema ?? entry.schema ?? {};
+			return tool.inputSchema ?? {};
 		},
-		run: ( client, name, input, { site } = {} ) => call( client, 'execute', site ? { name, input, wpcom_site: site } : { name, input } ),
+		run: ( client, name, input, { site } = {} ) => call( client, name, { ...input, wpcom_site: site } ),
 	},
 };
 
@@ -70,7 +48,7 @@ const pick = ( names, patterns ) => {
 	return null;
 };
 
-// Send only fields the store's schema lists. A search tool (hosted) takes `limit` and needs a term; a
+// Send only fields the store's schema lists. A search tool takes `limit` and needs a term; a
 // list tool takes `per_page`.
 const SEARCH_TERM = process.env.E2E_PRODUCT_SEARCH ?? 'a';
 const pageOf = ( schema, size ) => {
@@ -103,7 +81,7 @@ async function countProducts( client, dialect, operations, productsOp, productsS
 	return { ...count, total };
 }
 
-// Self-hosted answers are `{data: {products, total_pages}}`; hosted ones are `{result: {data, total}}`.
+// Self-hosted answers are `{data: {products, total_pages}}`; other servers have answered `{result: {data, total}}`.
 const unwrap = ( data ) => data?.result ?? data?.data ?? data ?? {};
 
 const rows = ( data, key ) => {
@@ -174,7 +152,7 @@ export async function runScenario( client, mode, options = {} ) {
 	}
 	const schema = await dialect.schema( client, writeOp, options );
 	const target = products[ 0 ];
-	const payload = { id: target.id, name: `${ target.name } (dry run)` };
+	const payload = { ...( mode === 'hosted' ? { wpcom_site: String( options.site ) } : {} ), id: target.id, name: `${ target.name } (dry run)` };
 	const ajv = new Ajv( { strict: false, allErrors: true } );
 	addFormats( ajv );
 	const validate = ajv.compile( schema );

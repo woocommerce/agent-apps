@@ -9,7 +9,7 @@ This package runs in several apps. Use the section for the app you are running i
 Run this once:
 
 ```sh
-copilot mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+copilot mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
 ```
 
 Then start `copilot` and type `/mcp auth woocommerce`. Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
@@ -105,7 +105,7 @@ Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-con
   "mcpServers": {
     "woocommerce": {
       "type": "http",
-      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+      "url": "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1",
       "tools": ["*"]
     }
   }
@@ -179,7 +179,7 @@ Add this to `~/.kiro/settings/mcp.json`:
 {
   "mcpServers": {
     "woocommerce": {
-      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+      "url": "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
     }
   }
 }
@@ -245,7 +245,7 @@ Restart Kiro after connecting so the store tools load.
 
 ### Hosted
 
-In your app's MCP settings add a remote (HTTP) server named `woocommerce` with the URL `https://public-api.wordpress.com/wpcom/v2/mcp/v1`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
+In your app's MCP settings add a remote (HTTP) server named `woocommerce` with the URL `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
 
 ### Self-hosted
 

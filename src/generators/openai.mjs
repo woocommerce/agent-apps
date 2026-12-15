@@ -42,7 +42,7 @@ export default function generate( config, id ) {
 					longDescription: describeLong( config, { modes: hostedOnly ? [ 'hosted' ] : MODES } ),
 					developerName: app.publisher,
 					category: app.category,
-					capabilities: hostedOnly && config.modes.hosted.limited ? [ 'Read' ] : [ 'Read', 'Write' ],
+					capabilities: hostedOnly && config.modes.hosted.limited?.readOnly ? [ 'Read' ] : [ 'Read', 'Write' ],
 					websiteURL: app.homepage,
 					supportURL: app.urls.support,
 					privacyPolicyURL: app.urls.privacy,

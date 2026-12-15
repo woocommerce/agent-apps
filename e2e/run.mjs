@@ -119,7 +119,7 @@ async function hosted() {
 		}
 		return `authorization server ${ issuer }`;
 	} );
-	await check( mode, 'Every hosted package points at the fixed WordPress.com MCP address', () => {
+	await check( mode, 'Every hosted package points at the fixed hosted address', () => {
 		const sample = connections( config, mode, { token: 'x' } );
 		for ( const connection of sample ) {
 			if ( connection.server.url !== url ) {

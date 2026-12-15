@@ -86,7 +86,7 @@ export function connections( config, mode, secrets, options = {} ) {
 			server: { url: openai.url, headers },
 		} );
 		out.push( {
-			label: 'Fixed WordPress.com MCP URL added by hand (connect guides)',
+			label: 'Fixed hosted address added by hand (connect guides)',
 			covers: [ 'grok-build', 'agent-plugins', 'copilot', 'vscode', 'kiro', 'muse-code', 'skills-cli', 'custom-connector', 'duet', 'mcp-registry' ],
 			server: { url: hostedUrl, headers },
 		} );

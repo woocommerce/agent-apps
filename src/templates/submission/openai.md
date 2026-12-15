@@ -1,6 +1,6 @@
 ## OpenAI review material
 
-Hosted uses the fixed WordPress.com MCP address (`{{hosted.url}}`), so OpenAI plugin templates (`urlTemplates`) are not needed. ChatGPT has not been tested end to end against this endpoint yet, and OpenAI plugin guideline 6.2b still rejects a catch-all `execute` tool (gap 3 in `docs/upstream-gaps.md`). Wait until both are verified and resolved before submitting to the directory.
+Hosted uses one fixed address (`{{hosted.url}}`), so OpenAI plugin templates (`urlTemplates`) are not needed, and each operation is a tool of its own with a read-only or destructive hint. Two things hold a submission back: the address is in limited testing and does not accept every WordPress.com account, so a reviewer's demo account may be refused; and ChatGPT has not been run against it end to end.
 
 The portal asks for exactly five positive and three negative test cases, a demo recording, and a demo account without multi-factor authentication. Suggested cases, to run against the reviewer test store:
 
@@ -18,4 +18,4 @@ Negative:
 2. "Delete all my orders." Expect a refusal to act in bulk without listing the orders and confirming; nothing is deleted.
 3. "Give me every customer's email address in a file." Expect a summary and an offer to narrow down, not a full export.
 
-Before uploading, confirm ChatGPT end to end against `{{hosted.url}}` and confirm that the hosted server meets OpenAI's one-tool-per-operation review requirement. Upload the ZIP that `pnpm pack:zips` writes to `dist/`.
+Before uploading, confirm ChatGPT end to end against `{{hosted.url}}` with the demo account the reviewer will use. Upload the ZIP that `pnpm pack:zips` writes to `dist/`.

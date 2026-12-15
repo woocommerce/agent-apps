@@ -4,6 +4,8 @@
 
 WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.
 
+**Hosted has limits today.** Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it.
+
 ## Install
 
 Install the package from this repository in your app. It is in `platforms/agent-plugins/woocommerce`. This adds the WooCommerce skills; the store itself is added in your app's MCP settings.
@@ -12,7 +14,7 @@ Install the package from this repository in your app. It is in `platforms/agent-
 
 For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.
 
-In your app's MCP settings add a remote (HTTP) server named `woocommerce` with the URL `https://public-api.wordpress.com/wpcom/v2/mcp/v1`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
+In your app's MCP settings add a remote (HTTP) server named `woocommerce` with the URL `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`, and sign in when the WordPress.com approval page opens. Choose which store to work on in conversation.
 
 ## Connect: Self-hosted
 

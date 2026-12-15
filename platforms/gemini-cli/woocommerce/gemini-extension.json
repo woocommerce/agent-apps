@@ -1,10 +1,10 @@
 {
   "name": "woocommerce",
   "version": "0.1.0",
-  "description": "Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.",
+  "description": "Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant shows you every change and waits for your yes before it writes anything. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it. For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.",
   "mcpServers": {
     "woocommerce": {
-      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+      "url": "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1",
       "type": "http"
     }
   }

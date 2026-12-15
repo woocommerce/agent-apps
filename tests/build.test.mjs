@@ -55,7 +55,7 @@ test( 'docs/platforms.md lists every target with its status', () => {
 
 test( 'the Hosted limits show in the guides and kits only while they are set', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', label: 'Limited.', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
 	const on = await generateAll( limited );
@@ -66,9 +66,9 @@ test( 'the Hosted limits show in the guides and kits only while they are set', a
 	}
 } );
 
-test( 'a Hosted-only package says it is read-only and claims no write while Hosted is limited', async () => {
+test( 'a Hosted-only package says it is read-only and claims no write while Hosted is limited to reading', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', label: 'Limited.', readOnly: true, reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
 	const on = await generateAll( limited );

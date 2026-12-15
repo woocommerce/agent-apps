@@ -11,6 +11,7 @@ Nothing in this repository submits anything. This page collects what the person 
 - **Package:** `skills`
 - **Validate first:** `pnpm validate` (runs: skills-ref validate <skill-dir> (from github.com/agentskills/agentskills))
 - **Connect guide to link from the listing:** https://github.com/woocommerce/agent-apps/blob/trunk/docs/connect/skills-cli.md
+- **Hosted is limited since 2026-12-15:** The hosted address is in limited testing. WordPress.com does not accept every account on it yet, and the address may change before it opens to everyone. It offers no sales or stock report tools. Say so in the listing wherever Hosted is mentioned. See docs/platforms.md.
 
 ## Listing copy
 
@@ -21,7 +22,7 @@ Nothing in this repository submits anything. This page collects what the person 
 | Short description (29 characters) | Manage your WooCommerce store |
 | One-line description (86 characters) | Manage orders, products, stock, coupons, customers and reports in a WooCommerce store. |
 | Description | Check orders, update products and stock, create coupons, look up customers and read sales reports in your WooCommerce store. Reads are the default; your assistant shows you every change and waits for your yes before it writes anything. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -55,7 +56,7 @@ Skill name up to 64 characters and equal to its folder name. Description up to 1
 ## Privacy notes
 
 - The package contains instructions (skills) only; the merchant adds the connection by hand, following the connect guide. It has no code of its own that collects, stores or sends data, and no analytics.
-- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth), granting access to the WordPress.com account (the store is chosen in conversation); the platform holds the resulting token. No password is entered anywhere.
+- **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth). The sign-in covers the WordPress.com account, so the assistant can reach every store on it; the merchant says which store to work on. The platform holds the resulting token. No password is entered anywhere.
 - **Self-hosted:** the assistant talks directly to the merchant's own store, as a dedicated WordPress user with the Shop manager role. That role can read and change orders, products, coupons and customers, refunds included; it is not an administrator. The merchant enters that user's application password where the connect guide says: the platform's secret field where it has one, otherwise their own computer. It is never entered in a chat.
 - Where Self-hosted needs a local bridge, it is `@automattic/mcp-wordpress-remote@0.5.6`, pinned to that version and downloaded from registry.npmjs.org by `npx` on the computer that runs the connection: the merchant's own, unless the connect guide says the app runs it elsewhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.

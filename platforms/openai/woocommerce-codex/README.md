@@ -4,6 +4,8 @@
 
 WooCommerce for AI assistants connects your assistant to your own store. Ask about today's orders, find a product by name or SKU, see what is running low, set up a coupon, look up a customer or pull a sales report. It works with stores connected to WordPress.com (sign in once in your browser, no passwords to copy) and with any self-hosted store (your store address plus a WordPress application password). Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.
 
+**Hosted has limits today.** Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it.
+
 ## Install
 
 **ChatGPT**
@@ -29,14 +31,14 @@ For stores connected to WordPress.com. One fixed address, browser sign-in, no pa
 
 When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
 
 **Codex**
 
 Run these once:
 
 ```sh
-codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
 codex mcp login woocommerce
 ```
 

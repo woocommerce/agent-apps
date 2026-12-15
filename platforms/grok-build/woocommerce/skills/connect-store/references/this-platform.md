@@ -5,7 +5,7 @@
 Run this once:
 
 ```sh
-grok mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+grok mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
 ```
 
 The first time Grok uses WooCommerce, your browser opens the WordPress.com approval page. Choose which store to work on in conversation.

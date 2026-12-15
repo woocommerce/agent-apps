@@ -8,9 +8,9 @@ With the app installed and a store connected, a merchant can ask their assistant
 
 - **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
 - **Self-hosted** connections work on every platform that has a package. CI connects to a real store with each package's connection settings and runs the onboarding checks; it does not run the assistant apps themselves.
-- **Hosted** connections use the fixed WordPress.com MCP server (`https://public-api.wordpress.com/wpcom/v2/mcp/v1`) with OAuth sign-in for stores running WooCommerce 11.4 or newer connected to WordPress.com (under **WooCommerce > Settings > AI tools**, or already connected through the Jetpack plugin). Hosted can read and change the store, asking for approval before every write; sign-in covers the WordPress.com account and the store is chosen in conversation. See [Two ways to connect](#two-ways-to-connect).
+- **Hosted** connections use one fixed address (`https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`) with WordPress.com sign-in, for stores running WooCommerce 11.4 or newer connected to WordPress.com (under **WooCommerce > Settings > AI tools**, or already connected through the Jetpack plugin). Hosted is in limited testing: WordPress.com does not accept every account on that address yet, the address may change, and it has no sales or stock reports. See [Two ways to connect](#two-ways-to-connect).
 
-The work is in two phases. Phase 1 is everything above: Hosted uses one fixed address with no store URL to paste during setup, and Self-hosted connects directly with an application password. Phase 2 adds curated directory listings (such as the Claude connectors directory and the ChatGPT directory) that require one tool per operation with read/write hints instead of a catch-all `execute` tool. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
+The work is in two phases. Phase 1 is everything above: Hosted uses one fixed address with no store URL to paste during setup, and Self-hosted connects directly with an application password. Phase 2 is the directory listings, which wait for the hosted address to open to everyone. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
 
 ## For merchants
 
@@ -32,10 +32,12 @@ Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
-| **Hosted** | Stores on WooCommerce 11.4 or newer connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/mcp/v1` | OAuth through WordPress.com (account-wide; store chosen in conversation) |
+| **Hosted** | Stores on WooCommerce 11.4 or newer connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` | OAuth through WordPress.com. The sign-in covers the account: the assistant lists its stores and the merchant says which one |
 | **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server`, from the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin | A WordPress application password for a dedicated Shop manager user |
 
-On Hosted, reads run directly and any write returns an approval summary and waits for the merchant's explicit confirmation before changing anything. Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
+On Hosted each operation is a tool of its own, marked as read-only or not, and every store call names the store. In ChatGPT and Claude the approval page lets the merchant choose **Full access** or **Read only**, and that choice applies to every AI app on the account; other apps use the account's existing AI settings. Hosted has no sales or stock report tools today.
+
+Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 
 ## Platforms
 
