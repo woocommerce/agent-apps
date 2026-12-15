@@ -29,9 +29,9 @@ For stores connected to WordPress.com. One address for every store, browser sign
 
 **ChatGPT**
 
-When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
+Hosted here uses one fixed address and no store URL. The WordPress.com sign-in covers your whole account, so the assistant can reach every store on it; you choose which store to work on in conversation. When you turn the plugin on, approve on the WordPress.com page.
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page. A server added this way comes without the WooCommerce skills, which are what tell the assistant to ask which store and to show a change and wait for your yes. Until the plugin is in the list, name the store yourself in each chat and check every change it proposes, or choose **Read only** when you sign in.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page. A server added this way comes without the WooCommerce skills, which are what tell the assistant to ask which store and to show a change and wait for your yes. Until the plugin is in the list, name the store yourself in each chat and check every change it proposes. Do that even if you choose **Read only** when you sign in: it has not been verified that Read only blocks every change.
 
 **Codex**
 
@@ -42,7 +42,7 @@ codex mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/woo-c
 codex mcp login woocommerce
 ```
 
-Then tell Codex which store to work on in conversation.
+The sign-in covers your whole WordPress.com account. Then tell Codex which store to work on in conversation.
 
 ## Full guide
 
@@ -50,7 +50,7 @@ The step-by-step guide, including how to get your store ready, is at https://git
 
 ## What it can reach
 
-This package connects your assistant to your own store, through WordPress.com (Hosted). It has no analytics and sends nothing to its publisher.
+This package connects your assistant to your own store, through WordPress.com (Hosted). The Hosted sign-in covers your whole WordPress.com account, so the assistant can reach every store on it. It has no analytics and sends nothing to its publisher.
 
 What you ask and what your store answers pass through your assistant, under that assistant's own data policy.
 

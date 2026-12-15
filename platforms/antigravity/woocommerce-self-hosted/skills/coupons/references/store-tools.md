@@ -10,7 +10,7 @@ A store is connected in one of three ways. Find out which by looking at the tool
 | --- | --- | --- |
 | `mcp-adapter-discover-abilities`, `mcp-adapter-get-ability-info`, `mcp-adapter-execute-ability` | Self-hosted (MCP Adapter plugin on the store) | 1. `mcp-adapter-discover-abilities` with no arguments lists what the store offers. 2. `mcp-adapter-get-ability-info` with `ability_name` returns the input schema. 3. `mcp-adapter-execute-ability` with `ability_name` and `parameters` runs it. |
 | `load-provider`, `execute-tool`, and often more tools with plain names | Hosted (WooCommerce AI through WordPress.com) | 1. The tool IDs are the allowed values of the `tool` argument. 2. `load-provider` with `tool` returns what it does and its input schema. 3. `execute-tool` with `tool` and `params` runs it. Tools listed on their own are called directly. |
-| `wpcom-user-sites` and tools whose names start with `remote-woocommerce-` | Hosted through one fixed address (ChatGPT and Codex) | 1. Each operation is a tool of its own, for example `remote-woocommerce-products-query`, with its input schema in the tool list. 2. Every store tool needs `wpcom_site`: the store to act on (see below). 3. Call the tool directly with `wpcom_site` and its other arguments. |
+| `wpcom-user-sites` and tools named `remote-woocommerce-…` (after any prefix the app adds) | Hosted through one fixed address (ChatGPT and Codex) | 1. Each operation is a tool of its own, for example `remote-woocommerce-products-query`, with its input schema in the tool list. 2. Every store tool needs `wpcom_site`: the store to act on (see below). 3. Call the tool directly with `wpcom_site` and its other arguments. |
 | None of these | Not connected | Use the `connect-store` skill. |
 
 On a hosted store reached with `load-provider` and `execute-tool`, the tool IDs look like `woocommerce-ai/products-list` and `woocommerce-ai/orders-get`, results come back under `result` (rows in `result.data`, the count in `result.total`), and sales and stock reports are tools of their own (`get-store-kpis`, `get-low-stock-report` and others). Such a store may offer no tool that changes anything; then the connection is read-only, so say that instead of looking for a workaround.
@@ -21,7 +21,7 @@ Operations are WordPress abilities with IDs such as `woocommerce/products-query`
 
 With `wpcom-user-sites` and `remote-woocommerce-` tools, the sign-in covers the merchant's WordPress.com account, not one store.
 
-1. Call `wpcom-user-sites` once per conversation. It lists the stores on the account.
+1. Call `wpcom-user-sites` once per conversation. It lists the stores on the account. Call it again only if the merchant says a store is missing or was just connected.
 2. Show the names and addresses and ask the merchant which one, even when the list has one store: the list may be incomplete, and the one site in it may not be the store they mean. Never pick for them. If the list is empty or their store is missing, use the `connect-store` skill.
 3. Pass that store as `wpcom_site` on every store call: its site ID as a string, or its domain.
 4. Keep to that store until the merchant names another. Before any change, say which store it is.

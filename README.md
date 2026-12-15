@@ -8,7 +8,7 @@ With the app installed and a store connected, a merchant can ask their assistant
 
 - **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
 - **Self-hosted** connections work on every platform that has a package. CI connects to a real store with each package's connection settings and runs the onboarding checks; it does not run the assistant apps themselves.
-- **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
+- **Hosted** connections (through WordPress.com, with the per-store address) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
 - **Hosted in ChatGPT and Codex** uses one fixed address for every store, with no URL to paste. The sign-in covers the merchant's whole WordPress.com account. The address offers tools that change the store, but no change has been run through it yet, and neither ChatGPT nor Codex has been connected to it end to end. It is in limited testing: WordPress.com does not accept every account on it yet, and it has no sales or stock reports. [docs/platforms.md](docs/platforms.md) lists what is not verified.
 
 The work is in two phases. Phase 1 is everything above: the merchant gives the store's address once during setup (except Hosted in ChatGPT and Codex, which has no address to give). Phase 2 adds one-click listings in the directories that accept only one server address for all stores, and it waits on the WooCommerce AI hosted service. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
@@ -29,7 +29,7 @@ If your assistant is not listed, [docs/connect/custom-connector.md](docs/connect
 
 ## Two ways to connect
 
-Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/abilities-api/) that WooCommerce registers. An assistant reaches them over [MCP](https://modelcontextprotocol.io) through one of two servers. This repository does not define or change any ability.
+Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/abilities-api/) that WooCommerce registers. An assistant reaches them over [MCP](https://modelcontextprotocol.io) through one of two servers, with one exception described below the table. This repository does not define or change any ability.
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
@@ -44,7 +44,6 @@ What Hosted can do today is less than Self-hosted:
 Both limits above are reported to the WooCommerce AI team ([docs/upstream-gaps.md](docs/upstream-gaps.md), gaps 10 and 11). The guides and the connect skill tell merchants this before they choose a mode.
 
 ChatGPT and Codex are the exception. Their directory takes one address for every merchant, so those packages use `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`: the merchant signs in with WordPress.com, the assistant lists the stores on the account, and the merchant says which one. Each operation there is a tool of its own, marked read-only or not, including tools that change the store (no change has been run through it yet). The sign-in covers the whole WordPress.com account, not one store. It needs WooCommerce 11.4 or newer on the store, has no report tools, and is in limited testing. Its limits are gaps 14 to 16 in [docs/upstream-gaps.md](docs/upstream-gaps.md). Every other assistant keeps the per-store address until a general fixed one exists.
-
 
 Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 

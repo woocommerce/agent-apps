@@ -83,11 +83,11 @@ export function connectGuide( config, id ) {
 		'',
 		hosted.limited
 			? `**${ hosted.label } has limits today.** ${ hosted.limited.merchant }`
-			: 'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
+			: hosted.isFixed ? 'Not sure? Look for **AI tools** under **WooCommerce > Settings**. If it is there and the store is connected to WordPress.com, use Hosted.' : 'Not sure? Look for **WooCommerce AI** under **WooCommerce > Settings**. If it is there, use Hosted.',
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
-		`If adding it asks for your store's details${ hosted.isFixed ? ' (only Self-hosted does)' : '' }, do Step 2 first and come back: Step 2 is where you get them.`,
+		`If adding it asks for your store's details${ hosted.isFixed && ! /^Not available/.test( parts[ 'self-hosted' ] ?? 'Not available' ) ? ' (only Self-hosted does)' : '' }, do Step 2 first and come back: Step 2 is where you get them.`,
 		'',
 		parts.install,
 		'',
