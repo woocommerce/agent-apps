@@ -369,11 +369,13 @@ export function submissionKit( config, id, files ) {
 		'## Privacy notes',
 		'',
 		...privacyNotes( config, id ),
-		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ config.modes.hosted.isFixed ? 'remove the connection in the app, or turn off MCP access in WordPress.com under Preferences > AI and MCP (Hosted)' : 'turn off the MCP server in WooCommerce AI (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
+		`- Revoking access: ${ [ ...( listed.includes( 'self-hosted' ) ? [ 'delete the application password or the assistant\'s user (Self-hosted)' ] : [] ), ...( listed.includes( 'hosted' ) ? [ config.modes.hosted.isFixed ? 'remove the connection in the app and the app under Security > Connected applications in WordPress.com, or turn off MCP access for every AI app under Preferences > AI and MCP (Hosted)' : 'turn off the MCP server in WooCommerce AI (Hosted)' ] : [] ) ].join( ', or ' ) }.`,
 		'',
 		'## Reviewer test store',
 		'',
-		'Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.',
+		config.modes.hosted.isFixed && listed.length === 1
+			? 'Most reviewers need a store to test against. Prepare a staging store on WooCommerce 11.4 or newer with sample products and orders, connected to a WordPress.com demo account without two-factor authentication that manages only that store. Check that the account can sign in on the fixed address before you submit. Enter its details in the submission form only. Never add them to this repository.'
+			: 'Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.',
 		''
 	);
 	if ( hasTemplate( `submission/${ id }.md` ) ) {

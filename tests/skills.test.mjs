@@ -52,6 +52,7 @@ test( 'connect-store asks Hosted or Self-hosted, never takes a password in chat,
 test( 'connect-store routes a fixed-address app before the per-store question, and store-tools never picks a store or trusts Read only', () => {
 	const text = read( 'connect-store' );
 	const step2 = text.slice( text.indexOf( '## 2.' ), text.indexOf( '## 3.' ) );
+	assert.ok( step2.includes( 'one fixed address' ) && step2.includes( 'WooCommerce > Settings > WooCommerce AI' ) );
 	assert.ok( step2.indexOf( 'one fixed address' ) < step2.indexOf( 'WooCommerce > Settings > WooCommerce AI' ), 'the fixed-address branch comes first' );
 	assert.match( step2, /WooCommerce > Settings > AI tools/ );
 	assert.match( step2, /step 3b/ );

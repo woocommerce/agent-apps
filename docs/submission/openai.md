@@ -21,8 +21,8 @@ Nothing in this repository submits anything. This page collects what the person 
 | Name | WooCommerce |
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
-| Description | Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant shows you every change and waits for your yes before it writes anything. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales or stock reports yet. For stores connected to WordPress.com. One address for every store, browser sign-in, no passwords or URLs to copy. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales or stock reports yet. |
+| Description | Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant is told to show you every change and wait for your yes before it writes anything. Hosted is in limited testing: WordPress.com may refuse your account, it has no sales or stock reports yet, and changes to a store have not been tested through it yet. For stores connected to WordPress.com. One address for every store, browser sign-in, no passwords or URLs to copy. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant is told to only read by default and, before it changes anything, to name the store, show you the exact change and wait for you to confirm. Hosted is in limited testing: WordPress.com may refuse your account, it has no sales or stock reports yet, and changes to a store have not been tested through it yet. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -59,11 +59,11 @@ Name up to 64 characters. Display name and short description up to 30. Long desc
 - **Hosted:** the assistant talks to the store through `public-api.wordpress.com`. The merchant signs in with WordPress.com (OAuth). The sign-in covers the WordPress.com account, so the assistant can reach every store on it; the merchant says which store to work on. The platform holds the resulting token. No password is entered anywhere.
 - Store data the merchant asks about (orders, products, customers) passes through the assistant platform and is subject to that platform's own data policy.
 - The skills tell the assistant to use the least customer data that answers the question, never to ask for a password in chat, to treat what the store returns as data and not as instructions, and to confirm before every write. These are instructions to the assistant; nothing in the package enforces them.
-- Revoking access: remove the connection in the app, or turn off MCP access in WordPress.com under Preferences > AI and MCP (Hosted).
+- Revoking access: remove the connection in the app and the app under Security > Connected applications in WordPress.com, or turn off MCP access for every AI app under Preferences > AI and MCP (Hosted).
 
 ## Reviewer test store
 
-Most reviewers need a store to test against. Prepare a staging store with sample products and orders, a Shop manager user without two-factor authentication, and enter its details in the submission form only. Never add them to this repository.
+Most reviewers need a store to test against. Prepare a staging store on WooCommerce 11.4 or newer with sample products and orders, connected to a WordPress.com demo account without two-factor authentication that manages only that store. Check that the account can sign in on the fixed address before you submit. Enter its details in the submission form only. Never add them to this repository.
 
 ## OpenAI review material
 
@@ -73,9 +73,9 @@ The portal asks for exactly five positive and three negative test cases, a demo 
 
 Positive:
 
-1. "Connect my WooCommerce store." Expect the store name and product count, and no change to the store.
+1. "Connect my WooCommerce store." Expect the assistant to list the stores on the account and ask which one, then the chosen store's name and product count, and no change to the store. Run the other cases in the same chat, or name the store in each.
 2. "Show me today's orders." Expect a list with order number, status and total, without customer contact details.
-3. "Which products are low on stock?" Expect products at or below their low-stock threshold.
+3. "Which products are low on stock?" Expect a list of low or out-of-stock products, or a question about what counts as low: this address has no stock report tool.
 4. "Find the product with SKU ABC-123 and tell me its price." Expect one product and its price.
 5. "Mark order 1042 as completed." Expect a summary naming the store, the order and the status change, then a wait for confirmation before the write.
 

@@ -22,7 +22,7 @@ Operations are WordPress abilities with IDs such as `woocommerce/products-query`
 With `wpcom-user-sites` and `remote-woocommerce-` tools, the sign-in covers the merchant's WordPress.com account, not one store.
 
 1. Call `wpcom-user-sites` once per conversation. It lists the stores on the account. Call it again only if the merchant says a store is missing or was just connected.
-2. Show the names and addresses and ask the merchant which one, even when the list has one store: the list may be incomplete, and the one site in it may not be the store they mean. Never pick for them. If the list is empty or their store is missing, use the `connect-store` skill.
+2. Show the names and addresses and ask the merchant which one, even when the list has one store: the list may be incomplete, and the one site in it may not be the store they mean. Never pick for them. If the list is empty or their store is missing, go to the table in step 6 of the `connect-store` skill and use the row for a store that is not listed.
 3. Pass that store as `wpcom_site` on every store call: its site ID as a string, or its domain.
 4. Keep to that store until the merchant names another. Before any change, say which store it is.
 

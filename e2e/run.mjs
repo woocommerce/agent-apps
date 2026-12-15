@@ -152,7 +152,7 @@ async function hosted() {
 			return `HTTP 401 ${ result.code }, WWW-Authenticate points at the protected resource metadata`;
 		} );
 		await expectStep( mode, 'Fixed address, a token that is not valid: diagnosis points at sign-in', fixed, { Authorization: 'Bearer not-a-token' }, 'sign-in' );
-		record( mode, 'Fixed address, signed in: list stores, list products, read an order, dry-run a write', 'NOT RUN', 'No signed-in run exists for the fixed address yet. See e2e/README.md.' );
+		record( mode, 'Fixed address, signed in: list stores, list products, read an order, dry-run a write', 'NOT RUN', 'This suite has no signed-in scenario for the fixed address yet. See e2e/README.md.' );
 	}
 
 	console.log( '\n== Hosted: onboarding and store checks against a staging store ==' );

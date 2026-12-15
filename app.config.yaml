@@ -125,19 +125,20 @@ modes:
           opens to everyone. It offers no sales or stock report tools.
         merchant: >-
           Hosted is in limited testing: WordPress.com may refuse your account,
-          and it has no sales or stock reports yet.
+          it has no sales or stock reports yet, and changes to a store have not
+          been tested through it yet.
         shortDescription: Manage your WooCommerce store
         description: >-
           Check orders, update products and stock, create coupons and look up
-          customers in your WooCommerce store. Your assistant shows you every
-          change and waits for your yes before it writes anything.
+          customers in your WooCommerce store. Your assistant is told to show you
+          every change and wait for your yes before it writes anything.
         longDescription: >-
           WooCommerce for AI assistants connects your assistant to your own
           stores through WordPress.com: sign in once, no passwords to copy. Ask
           about today's orders, find a product by name or SKU, see what is out
-          of stock, set up a coupon or look up a customer. Your assistant only
-          reads by default. Before it changes anything it names the store,
-          shows you the exact change and waits for you to confirm.
+          of stock, set up a coupon or look up a customer. Your assistant is told
+          to only read by default and, before it changes anything, to name the
+          store, show you the exact change and wait for you to confirm.
       unverified:
         - "Any write through the fixed address. Only two reads were run against it (orders and products, on a store with a WooCommerce 11.4 beta, 2026-12-11)."
         - Whether choosing **Read only** on the WordPress.com approval page blocks every tool that changes the store.
