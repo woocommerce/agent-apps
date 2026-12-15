@@ -14,7 +14,7 @@ Two modes reach the same WooCommerce abilities:
 - **Hosted.** For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.
 - **Self-hosted.** For any WooCommerce store. Uses your store address and a WordPress application password.
 
-**Hosted mode is limited since 2026-12-07.** The WooCommerce AI hosted server only reads: it offers no tool that changes anything. On WooCommerce 11.3 or newer it also needs the MCP Adapter plugin, and then offers only sales and stock reports (no products, orders, customers or coupons). Both are reported to the WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md. Merchants can connect with Hosted and read. Any listing that mentions Hosted has to say it is read-only for now.
+**Hosted mode is limited since 2026-12-07.** The WooCommerce AI hosted server only reads: it offers no tool that changes anything. On WooCommerce 11.3 or newer it also needs the MCP Adapter plugin, and then offers only sales and stock reports (no products, orders, customers or coupons). Both are reported to the WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md. Merchants can connect with Hosted and read. Any listing that mentions Hosted through the per-store address has to say it is read-only for now.
 
 **Hosted through one fixed address ([ChatGPT and Codex](#openai), [OpenAI dots](#dots)).** These platforms use `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` in place of the per-store address: the merchant signs in, the assistant lists the stores on the account, and the merchant says which one. The fixed address is in limited testing. WordPress.com does not accept every account on it yet, and the address may change before it opens to everyone. It offers no sales or stock report tools.
 
@@ -29,7 +29,7 @@ Two modes reach the same WooCommerce abilities:
 
 ## Phases
 
-**Phase 1, now.** Everything marked Ready, Covered or Guide only. The merchant gives the store's address once, while setting up the app. Self-hosted is complete. Hosted connects and reads, within the limits above. Nothing in this phase waits on another team.
+**Phase 1, now.** Everything marked Ready, Covered or Guide only. The merchant gives the store's address once, while setting up the app. Self-hosted is complete. Hosted connects and reads, within the limits above. Nothing in this phase waits on another team. Hosted in ChatGPT and Codex is the exception: it has no address to give and is in limited testing.
 
 **Phase 2, later.** Listings that need more from the WooCommerce AI hosted service than it offers today. It waits on:
 
@@ -44,7 +44,7 @@ What phase 2 adds:
 - [ChatGPT and Codex](#openai): A directory listing, once the fixed address is open to every account and ChatGPT has been run against it end to end.
 - [Agent Plugins (portable)](#agent-plugins): A bundled Hosted connection in the package, in place of an entry added by hand.
 - [MCP Registry](#mcp-registry): A Hosted entry with no URL variable to fill in.
-- [Microsoft 365 Copilot](#microsoft-365-copilot): A Hosted package becomes possible: the fixed address goes in the app package.
+- [Microsoft 365 Copilot](#microsoft-365-copilot): A Hosted package becomes possible: a general fixed address goes in the app package (the ChatGPT one is not for other assistants).
 - [Docker MCP Catalog](#docker-mcp-catalog): A Hosted remote entry becomes possible. Self-hosted stays blocked by the license rule.
 
 **In neither phase:** [Muse](#muse), [Instinct](#instinct). Their blockers are not part of the hosted work above; see each entry.

@@ -87,7 +87,7 @@ export function connectGuide( config, id ) {
 		'',
 		`## Step 1. Add WooCommerce to ${ platform.name }`,
 		'',
-		'If adding it asks for your store\'s details, do Step 2 first and come back: Step 2 is where you get them.',
+		`If adding it asks for your store's details${ hosted.isFixed ? ' (only Self-hosted does)' : '' }, do Step 2 first and come back: Step 2 is where you get them.`,
 		'',
 		parts.install,
 		'',
@@ -146,7 +146,6 @@ const hostedCell = ( config, id, platform ) => {
 	return limited && ! /^(Not |Unknown|Would |Needs )/.test( text ) ? `${ limited.label ?? 'Read-only for now.' } ${ text }` : text;
 };
 
-// The two delivery phases, and which blocked platforms belong to neither.
 // The platforms that reach Hosted through one fixed address, and what is not yet known about it.
 function fixedSection( config ) {
 	const { fixed, label } = config.modes.hosted;
@@ -161,6 +160,7 @@ function fixedSection( config ) {
 	];
 }
 
+// The two delivery phases, and which blocked platforms belong to neither.
 function phasesSection( config ) {
 	if ( ! config.phases ) {
 		return [];
@@ -209,7 +209,7 @@ export function platformsDoc( config, files ) {
 		'',
 		...( config.modes.hosted.limited
 			? [
-					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Merchants can connect with ${ config.modes.hosted.label } and read. Any listing that mentions ${ config.modes.hosted.label } has to say it is read-only for now.`,
+					`**${ config.modes.hosted.label } mode is limited since ${ config.modes.hosted.limited.since }.** ${ config.modes.hosted.limited.reason } Merchants can connect with ${ config.modes.hosted.label } and read. Any listing that mentions ${ config.modes.hosted.label } through the per-store address has to say it is read-only for now.`,
 					'',
 			  ]
 			: [] ),
@@ -382,8 +382,9 @@ export function submissionKit( config, id, files ) {
 	if ( platform.blockers.length ) {
 		out.push( '## Known blockers for a full listing', '', ...platform.blockers.map( ( b ) => `- ${ b }` ), '' );
 	}
-	if ( platform.unverified.length ) {
-		out.push( '## Not verified', '', 'Check these while filling in the form:', '', ...platform.unverified.map( ( u ) => `- ${ u }` ), '' );
+	const unverified = [ ...platform.unverified, ...( config.modes.hosted.unverified ?? [] ) ];
+	if ( unverified.length ) {
+		out.push( '## Not verified', '', 'Check these while filling in the form:', '', ...unverified.map( ( u ) => `- ${ u }` ), '' );
 	}
 	out.push( '## Before you submit', '', '- [ ] `pnpm build:all` leaves no changes', '- [ ] `pnpm validate` passes', '- [ ] `pnpm e2e` passes against a staging store in each mode this platform supports', '- [ ] The version in `app.config.yaml` is the one being submitted', '' );
 	return out.join( '\n' );

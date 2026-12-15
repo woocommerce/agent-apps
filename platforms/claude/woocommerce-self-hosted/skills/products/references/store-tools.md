@@ -13,7 +13,7 @@ A store is connected in one of three ways. Find out which by looking at the tool
 | `wpcom-user-sites` and tools whose names start with `remote-woocommerce-` | Hosted through one fixed address (ChatGPT and Codex) | 1. Each operation is a tool of its own, for example `remote-woocommerce-products-query`, with its input schema in the tool list. 2. Every store tool needs `wpcom_site`: the store to act on (see below). 3. Call the tool directly with `wpcom_site` and its other arguments. |
 | None of these | Not connected | Use the `connect-store` skill. |
 
-On a hosted store the tool IDs look like `woocommerce-ai/products-list` and `woocommerce-ai/orders-get`, results come back under `result` (rows in `result.data`, the count in `result.total`), and sales and stock reports are tools of their own (`get-store-kpis`, `get-low-stock-report` and others). A hosted store may offer no tool that changes anything; then the connection is read-only, so say that instead of looking for a workaround.
+On a hosted store reached with `load-provider` and `execute-tool`, the tool IDs look like `woocommerce-ai/products-list` and `woocommerce-ai/orders-get`, results come back under `result` (rows in `result.data`, the count in `result.total`), and sales and stock reports are tools of their own (`get-store-kpis`, `get-low-stock-report` and others). Such a store may offer no tool that changes anything; then the connection is read-only, so say that instead of looking for a workaround.
 
 Operations are WordPress abilities with IDs such as `woocommerce/products-query`. The skills name the abilities to look for. Names on the hosted server can differ (for example a search tool instead of a query tool): choose by the description, never guess an ID that is not in the list.
 
@@ -22,13 +22,13 @@ Operations are WordPress abilities with IDs such as `woocommerce/products-query`
 With `wpcom-user-sites` and `remote-woocommerce-` tools, the sign-in covers the merchant's WordPress.com account, not one store.
 
 1. Call `wpcom-user-sites` once per conversation. It lists the stores on the account.
-2. If there is one store, use it. If there are several, show their names and addresses and ask the merchant which one. Never pick for them.
+2. Show the names and addresses and ask the merchant which one, even when the list has one store: the list may be incomplete, and the one site in it may not be the store they mean. Never pick for them. If the list is empty or their store is missing, use the `connect-store` skill.
 3. Pass that store as `wpcom_site` on every store call: its site ID as a string, or its domain.
 4. Keep to that store until the merchant names another. Before any change, say which store it is.
 
 An ability such as `woocommerce/products-query` is the tool `remote-woocommerce-products-query` here: put `remote-` in front and write the slash as a dash. The tool list is the same for every store. A store answers with an error for a tool its WooCommerce version does not have (the tools need WooCommerce 11.4 or newer). There are no sales or stock report tools.
 
-The merchant may have chosen **Read only** when they signed in, or in their WordPress.com settings. Tools that change the store are then refused. If that happens, say so; the merchant can change it in WordPress.com under **Preferences > AI and MCP**. Do not look for a workaround.
+The merchant may have chosen **Read only** when they signed in, or in their WordPress.com settings. Tools that change the store should then be refused, but that has not been verified, so never rely on it: the rules under "Reading comes first, writing needs a yes" apply whatever the merchant chose. If a change is refused, say so; the choice is in WordPress.com under **Preferences > AI and MCP** and applies to every AI app connected to the account. Do not look for a workaround.
 
 Do not count on the server to ask the merchant for you: a tool that changes the store may run as soon as you call it. The rules under "Reading comes first, writing needs a yes" are the only check.
 
@@ -72,5 +72,6 @@ Use the least personal data that answers the question.
 | What you get | What it means | What to do |
 | --- | --- | --- |
 | No WooCommerce tools, a 401, "not allowed", or a 404 on the store URL | The connection is missing or broken | Use the `connect-store` skill to find the failing step |
+| With one fixed address: no stores listed, or a 403 or "not available" on every call | The account is not accepted yet, or the store is not connected or too old | Use the `connect-store` skill to find the failing step |
 | "Permission denied" on one operation while others work | The connected user's role does not allow it | Tell the merchant which operation, and that a store admin can change the user's role |
 | A validation error | A field is wrong | Re-read the schema, fix the field, and for a write confirm again before retrying |

@@ -66,12 +66,15 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 	errors.push( ...checkListingCopy( config.app ) );
 	// Listing copy is assembled from these too, so they are held to the same wording rules, and none may be missing.
 	const limitedCopy = config.modes?.hosted?.limited ?? {};
+	const fixedCopy = config.modes?.hosted?.fixed;
 	const pieces = {
 		'app.promise': config.app?.promise,
 		'app.longPromise': config.app?.longPromise,
 		'modes.hosted.works': config.modes?.hosted?.works,
 		'modes.self-hosted.works': config.modes?.[ 'self-hosted' ]?.works,
 		...( config.modes?.hosted?.limited ? { 'modes.hosted.limited.merchant': limitedCopy.merchant, 'modes.hosted.limited.description': limitedCopy.description, 'modes.hosted.limited.longDescription': limitedCopy.longDescription, 'modes.hosted.limited.shortDescription': limitedCopy.shortDescription } : {} ),
+		...( fixedCopy ? { 'modes.hosted.fixed.summary': fixedCopy.summary, 'modes.hosted.fixed.works': fixedCopy.works } : {} ),
+		...( fixedCopy?.limited ? { 'modes.hosted.fixed.limited.merchant': fixedCopy.limited.merchant, 'modes.hosted.fixed.limited.description': fixedCopy.limited.description, 'modes.hosted.fixed.limited.longDescription': fixedCopy.limited.longDescription, 'modes.hosted.fixed.limited.shortDescription': fixedCopy.limited.shortDescription } : {} ),
 	};
 	for ( const [ name, text ] of Object.entries( pieces ) ) {
 		if ( typeof text !== 'string' || ! text.trim() ) {
@@ -86,6 +89,9 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 	}
 	if ( ( limitedCopy.shortDescription ?? '' ).length > COPY_LIMITS.shortDescription ) {
 		errors.push( `modes.hosted.limited.shortDescription must be ${ COPY_LIMITS.shortDescription } characters or fewer` );
+	}
+	if ( ( fixedCopy?.limited?.shortDescription ?? '' ).length > COPY_LIMITS.shortDescription ) {
+		errors.push( `modes.hosted.fixed.limited.shortDescription must be ${ COPY_LIMITS.shortDescription } characters or fewer` );
 	}
 	if ( ( config.app?.starterPrompts ?? [] ).length > 3 ) {
 		errors.push( 'app.starterPrompts allows at most 3 entries' );
@@ -104,6 +110,12 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 		errors.push( 'phases needs one, two.summary and at least one entry in two.waits_on; delete the key when phase 2 is done' );
 	}
 	const fixed = config.modes?.hosted?.fixed;
+	// The ChatGPT and dots guides and the ChatGPT package are written for the fixed address only.
+	for ( const id of [ 'openai', 'dots' ] ) {
+		if ( config.platforms?.[ id ] && ! fixed?.platforms?.includes( id ) ) {
+			errors.push( `modes.hosted.fixed.platforms must list ${ id }: its package and guide have no per-store form` );
+		}
+	}
 	if ( fixed !== undefined ) {
 		if ( typeof fixed.url !== 'string' || ! /^https:\/\/[^\s{}]+$/.test( fixed.url ) ) {
 			errors.push( 'modes.hosted.fixed.url must be a fixed https URL without placeholders' );
@@ -154,13 +166,6 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 }
 
 /**
- * The plugin name for a mode: `woocommerce` for hosted, `woocommerce-self-hosted` for self-hosted.
- *
- * @param {object} config Manifest.
- * @param {string} mode   Mode key.
- * @return {string} Plugin name.
- */
-/**
  * The manifest as one platform sees it. Platforms listed under `modes.hosted.fixed.platforms`
  * reach Hosted through one fixed address, with its own copy and limits; every other platform
  * gets the manifest unchanged.
@@ -193,6 +198,13 @@ export function forPlatform( config, id ) {
 	};
 }
 
+/**
+ * The plugin name for a mode: `woocommerce` for hosted, `woocommerce-self-hosted` for self-hosted.
+ *
+ * @param {object} config Manifest.
+ * @param {string} mode   Mode key.
+ * @return {string} Plugin name.
+ */
 export function pluginName( config, mode ) {
 	return config.app.name + config.modes[ mode ].pluginSuffix;
 }

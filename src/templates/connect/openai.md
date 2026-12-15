@@ -19,7 +19,7 @@ This adds the WooCommerce skills. The store itself is added with one more comman
 
 When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `{{hosted.url}}`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `{{hosted.url}}`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page. A server added this way comes without the WooCommerce skills, which are what tell the assistant to ask which store and to show a change and wait for your yes. Until the plugin is in the list, name the store yourself in each chat and check every change it proposes, or choose **Read only** when you sign in.
 
 **Codex**
 

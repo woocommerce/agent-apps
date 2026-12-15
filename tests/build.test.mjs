@@ -150,6 +150,9 @@ test( 'only the platforms listed for the fixed Hosted address use it, with its o
 		assert.ok( ! uses || allowed, `${ rel } names the fixed address` );
 	}
 	assert.equal( Object.values( json( 'platforms/mcp-registry/server.json' ).remotes )[ 0 ].url, server.urlTemplate );
+	assert.ok( files.get( 'docs/connect/dots.md' ).toString().includes( fixed.url ) );
+	assert.doesNotMatch( files.get( 'docs/platforms.md' ).toString(), /mentions Hosted has to say/ );
+	assert.match( files.get( 'docs/submission/openai.md' ).toString(), /Any write through the fixed address/ );
 	assert.match( files.get( 'docs/connect/openai.md' ).toString(), /WooCommerce > Settings > AI tools/ );
 	assert.match( files.get( 'docs/platforms.md' ).toString(), /Limited testing\. Plugin with one fixed address/ );
 } );

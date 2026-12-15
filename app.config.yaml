@@ -124,8 +124,8 @@ modes:
           accept every account on it yet, and the address may change before it
           opens to everyone. It offers no sales or stock report tools.
         merchant: >-
-          This connection is in limited testing: WordPress.com may refuse your
-          account, and it has no sales reports yet.
+          Hosted is in limited testing: WordPress.com may refuse your account,
+          and it has no sales or stock reports yet.
         shortDescription: Manage your WooCommerce store
         description: >-
           Check orders, update products and stock, create coupons and look up
@@ -202,7 +202,8 @@ phases:
     Everything marked Ready, Covered or Guide only. The merchant gives the
     store's address once, while setting up the app. Self-hosted is complete.
     Hosted connects and reads, within the limits above. Nothing in this phase
-    waits on another team.
+    waits on another team. Hosted in ChatGPT and Codex is the exception: it
+    has no address to give and is in limited testing.
   two:
     summary: >-
       Listings that need more from the WooCommerce AI hosted service than it
@@ -715,7 +716,7 @@ platforms:
     vendor: Microsoft
     surfaces: Microsoft 365 Copilot, Copilot Cowork, Copilot Studio
     status: blocked
-    phase_2: "A Hosted package becomes possible: the fixed address goes in the app package."
+    phase_2: "A Hosted package becomes possible: a general fixed address goes in the app package (the ChatGPT one is not for other assistants)."
     modes:
       hosted: Needs one fixed MCP URL for all stores.
       self-hosted: Not possible (no Basic or API-key auth for MCP, no per-user URL).

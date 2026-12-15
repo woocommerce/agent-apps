@@ -63,7 +63,7 @@ const platformChecks = {
 	claude() {
 		for ( const dir of dirs( 'claude' ) ) {
 			external( 'claude', `claude plugin validate ${ dir }`, 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', dir, '--strict', '--profile', 'directory' ], { via: 'npx' } );
-			record( 'claude', `placeholders declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/.mcp.json` ), Object.keys( readJson( `${ dir }/.claude-plugin/plugin.json` ).userConfig ?? {} ), /\$\{user_config\.(\w+)\}/g ) );
+			record( 'claude', `placeholders declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/.mcp.json` ), Object.keys( readJson( `${ dir }/.claude-plugin/plugin.json` ).userConfig ), /\$\{user_config\.(\w+)\}/g ) );
 		}
 		external( 'claude', 'claude plugin validate . (marketplace)', 'claude', [ '-y', CLAUDE_CODE, 'plugin', 'validate', '.', '--strict' ], { via: 'npx' } );
 	},
@@ -78,7 +78,7 @@ const platformChecks = {
 		for ( const dir of dirs( 'cursor' ) ) {
 			const manifest = readJson( `${ dir }/.cursor-plugin/plugin.json` );
 			schemaCheck( 'cursor', `${ dir } plugin.json against the Cursor schema`, 'cursor/plugin.schema.json', manifest );
-			record( 'cursor', `variables declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/mcp.json` ), Object.keys( manifest.variables?.properties ?? {} ) ) );
+			record( 'cursor', `variables declared in ${ dir }`, checkPlaceholders( readJson( `${ dir }/mcp.json` ), Object.keys( manifest.variables.properties ) ) );
 		}
 		schemaCheck( 'cursor', 'marketplace.json against the Cursor schema', 'cursor/marketplace.schema.json', readJson( '.cursor-plugin/marketplace.json' ) );
 	},
@@ -103,7 +103,7 @@ const platformChecks = {
 		for ( const dir of dirs( 'gemini-cli' ) ) {
 			const manifest = readJson( `${ dir }/gemini-extension.json` );
 			record( 'gemini-cli', `settings declared in ${ dir }`, [
-				...checkPlaceholders( manifest.mcpServers, ( manifest.settings ?? [] ).map( ( setting ) => setting.envVar ) ),
+				...checkPlaceholders( manifest.mcpServers, manifest.settings.map( ( setting ) => setting.envVar ) ),
 				...( manifest.name === path.basename( dir ) ? [] : [ 'the extension name must equal its folder name' ] ),
 			] );
 			external( 'gemini-cli', `gemini extensions validate ${ dir }`, 'gemini', [ '-y', GEMINI_CLI, 'extensions', 'validate', dir ], { via: 'npx' } );

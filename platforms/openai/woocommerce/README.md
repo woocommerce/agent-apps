@@ -4,7 +4,7 @@
 
 WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.
 
-**Hosted has limits today.** This connection is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet.
+**Hosted has limits today.** Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales or stock reports yet.
 
 ## Install
 
@@ -31,7 +31,7 @@ For stores connected to WordPress.com. One address for every store, browser sign
 
 When you turn the plugin on, approve on the WordPress.com page (there is no store URL to enter; choose which store to work on in conversation).
 
-If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page.
+If WooCommerce is not in the plugin list yet: open https://chatgpt.com/plugins, choose the plus button, then **Add custom MCP server**. Name: `WooCommerce`. Server URL: `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`. Authentication: **OAuth**. Choose **Create as a plugin** and approve on the WordPress.com page. A server added this way comes without the WooCommerce skills, which are what tell the assistant to ask which store and to show a change and wait for your yes. Until the plugin is in the list, name the store yourself in each chat and check every change it proposes, or choose **Read only** when you sign in.
 
 **Codex**
 

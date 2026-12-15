@@ -21,8 +21,8 @@ Nothing in this repository submits anything. This page collects what the person 
 | Name | WooCommerce |
 | Tagline | Run your WooCommerce store from your AI assistant. |
 | Short description (29 characters) | Manage your WooCommerce store |
-| Description | Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant shows you every change and waits for your yes before it writes anything. This connection is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. For stores connected to WordPress.com. One address for every store, browser sign-in, no passwords or URLs to copy. |
-| Long description | WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. This connection is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. |
+| Description | Check orders, update products and stock, create coupons and look up customers in your WooCommerce store. Your assistant shows you every change and waits for your yes before it writes anything. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales or stock reports yet. For stores connected to WordPress.com. One address for every store, browser sign-in, no passwords or URLs to copy. |
+| Long description | WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm. Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales or stock reports yet. |
 | Category | Business & Operations |
 | Keywords | woocommerce, ecommerce, store, orders, products, inventory, coupons, customers, reports |
 | Publisher | WooCommerce |
@@ -99,6 +99,12 @@ Check these while filling in the form:
 - No offline validator is documented; the portal validates on upload.
 - The published `mcp.schema.json` forbids the per-server `extensions` key that OpenAI's own examples use.
 - How Codex collects secrets for a plugin-bundled stdio server.
+- Any write through the fixed address. Only two reads were run against it (orders and products, on a store with a WooCommerce 11.4 beta, 2026-12-11).
+- Whether choosing **Read only** on the WordPress.com approval page blocks every tool that changes the store.
+- ChatGPT and Codex end to end. The address was checked with a script client only.
+- Whether the list of stores the server returns is complete for an account with many sites.
+- Which store roles (such as Shop manager or Administrator) can call each tool without a 403.
+- Which tools a store on WooCommerce older than 11.4 answers.
 
 ## Before you submit
 
