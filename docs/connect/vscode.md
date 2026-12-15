@@ -10,10 +10,10 @@ The WooCommerce skills tell your assistant to only read your store until you ask
 
 | | Use it when | You will need |
 | --- | --- | --- |
-| **Hosted** | Your store runs WooCommerce 11.4 or newer and is connected to WordPress.com. | A WordPress.com account that manages the store. No passwords or store URLs to copy. |
+| **Hosted** | You see **WooCommerce > Settings > WooCommerce AI** in your store's dashboard (your store is connected to WordPress.com). | A WordPress.com account that manages the store. No passwords to copy. |
 | **Self-hosted** | Any other store, or you prefer not to use WordPress.com. | About ten minutes, and permission to install a plugin and add a user. |
 
-**Hosted has limits today.** Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it.
+**Hosted has limits today.** Hosted can only read your store today, and on WooCommerce 11.3 or newer it only shows sales and stock reports. To change anything, or to look up products and orders on a newer WooCommerce, use Self-hosted in an assistant that offers it.
 
 ## Step 1. Add WooCommerce to VS Code
 
@@ -28,9 +28,9 @@ This adds the WooCommerce skills. The store itself is added in the next step.
 
 ### Hosted
 
-1. Check that your store runs **WooCommerce 11.4 or newer** and is connected to WordPress.com. In your store's dashboard, go to **WooCommerce > Settings > AI tools**; on the **Overview**, under **Manage your store from your own agent**, choose **Connect to WordPress.com** if it is not connected yet (a store already connected through the Jetpack plugin also counts).
-2. Make sure you can sign in to the WordPress.com account that manages the store.
-3. There is no store URL to copy: Hosted uses one fixed address (`https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`), and your assistant lists the stores on your account and asks which one to work on.
+1. In your store's dashboard go to **WooCommerce > Settings > WooCommerce AI**.
+2. Open **Advanced**, then **MCP server**, and turn it on. If your store runs WooCommerce 11.3 or newer, also install and activate the **MCP Adapter** plugin under **Plugins > Add New**.
+3. Under **Setup**, copy the URL. It starts with `https://public-api.wordpress.com/`. This is your **store connection URL**.
 
 ### Self-hosted
 
@@ -48,21 +48,21 @@ Never paste the application password into a chat. It only goes where the next st
 
 ### Hosted
 
-Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace):
+Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace), with the URL you copied from your store:
 
 ```json
 {
   "mcpServers": {
     "woocommerce": {
       "type": "http",
-      "url": "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1",
+      "url": "PASTE-YOUR-STORE-CONNECTION-URL",
       "tools": ["*"]
     }
   }
 }
 ```
 
-VS Code opens the WordPress.com approval page the first time WooCommerce is used. Choose which store to work on in conversation.
+VS Code opens the WordPress.com approval page the first time the store is used.
 
 ### Self-hosted
 
@@ -123,7 +123,7 @@ Start a new chat and ask:
 
 > Connect my WooCommerce store.
 
-Your assistant checks the connection by reading your store's name and counting your products (on Hosted it first asks which store, if your WordPress.com account has more than one). It should answer with something like:
+Your assistant checks the connection by reading your store's name and counting your products. It should answer with something like:
 
 > Connected to **Example Store**: 42 products.
 
@@ -138,13 +138,12 @@ Ask your assistant "Why can't you reach my store?" and it will work out which st
 | What you see | What to do |
 | --- | --- |
 | The assistant says it has no WooCommerce tools | The connection was not saved, or the app needs a restart or a new chat. Repeat step 3. |
-| "Not found" (404) | Hosted: check the server URL is `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`, or if your store is missing after sign-in check **WooCommerce > Settings > AI tools** (or your existing Jetpack connection) and your WooCommerce version (11.4 or newer). Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
-| "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that manages the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
-| Hosted: WordPress.com refuses your account right after sign-in | Hosted is in limited testing and does not accept every account yet. Use Self-hosted for now. |
-| "Permission denied" (403) | Hosted: check that you signed in with a WordPress.com account that has permission on the store and that MCP access is enabled under WordPress.com **Preferences > AI and MCP**. Self-hosted: the user's role is too low; set the assistant's user to **Shop manager**. |
+| "Not found" (404) | Hosted: check the MCP server is turned on (and, on WooCommerce 11.3 or newer, that the MCP Adapter plugin is active), then copy the URL again. Self-hosted: check the MCP Adapter plugin is active, permalinks are not **Plain**, and the URL ends with `/wp-json/mcp/mcp-adapter-default-server`. |
+| "Not allowed" or a sign-in error (401) | Hosted: sign in again with the WordPress.com account that owns the store. Self-hosted: check the username, and that you entered the application password, not the account password. |
+| "Permission denied" (403) | The user's role is too low. Set the assistant's user to **Shop manager**. |
 | "Application passwords are not available" | The store needs `https://`, or a security plugin has turned application passwords off. |
 | Timeout or "could not connect" | The store is not reachable from the app, for example a store on a private network. |
 
 ## Disconnect
 
-Remove WooCommerce from the app. Then delete the application password under **Users** in your store (Self-hosted), or in WordPress.com under **Preferences > AI and MCP** turn off **Enable MCP access** or add the store under **Site exceptions** (Hosted). Deleting the assistant's user removes self-hosted access completely.
+Remove WooCommerce from the app. Then, in your store, delete the application password under **Users** (Self-hosted) or turn off the MCP server under **WooCommerce > Settings > WooCommerce AI** (Hosted). Deleting the assistant's user removes its access completely.

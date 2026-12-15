@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, pluginName, proxyLauncher } from './config.mjs';
+import { ROOT, forPlatform, pluginName, proxyLauncher } from './config.mjs';
 import { connectSections } from './templates.mjs';
 
 export const MODES = [ 'hosted', 'self-hosted' ];
@@ -165,6 +165,7 @@ export function proxyEnv( config, ref ) {
  * @return {string} Markdown.
  */
 export function readme( config, id, { title, modes = MODES, note = '' } ) {
+	config = forPlatform( config, id );
 	const platform = config.platforms[ id ];
 	const parts = connectSections( config, id );
 	const hostedLimited = modes.length === 1 && modes[ 0 ] === 'hosted' && config.modes.hosted.limited;

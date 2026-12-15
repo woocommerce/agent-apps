@@ -8,9 +8,10 @@ With the app installed and a store connected, a merchant can ask their assistant
 
 - **Version 0.1.0.** Nothing here is listed in a marketplace or directory yet. Packages are installed from this repository; each connect guide says how.
 - **Self-hosted** connections work on every platform that has a package. CI connects to a real store with each package's connection settings and runs the onboarding checks; it does not run the assistant apps themselves.
-- **Hosted** connections use one fixed address (`https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`) with WordPress.com sign-in, for stores running WooCommerce 11.4 or newer connected to WordPress.com (under **WooCommerce > Settings > AI tools**, or already connected through the Jetpack plugin). Hosted is in limited testing: WordPress.com does not accept every account on that address yet, the address may change, and it has no sales or stock reports. See [Two ways to connect](#two-ways-to-connect).
+- **Hosted** connections (through WordPress.com) work, but are read-only for now, and on WooCommerce 11.3 or newer they only show sales and stock reports. See [Two ways to connect](#two-ways-to-connect).
+- **Hosted in ChatGPT and Codex** uses one fixed address for every store, with no URL to paste, and can change the store. It is in limited testing: WordPress.com does not accept every account on it yet, and it has no sales or stock reports.
 
-The work is in two phases. Phase 1 is everything above: Hosted uses one fixed address with no store URL to paste during setup, and Self-hosted connects directly with an application password. Phase 2 is the directory listings, which wait for the hosted address to open to everyone. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
+The work is in two phases. Phase 1 is everything above: the merchant gives the store's address once during setup. Phase 2 adds one-click listings in the directories that accept only one server address for all stores, and it waits on the WooCommerce AI hosted service. [docs/platforms.md](docs/platforms.md#phases) says what each platform gains.
 
 ## For merchants
 
@@ -32,10 +33,17 @@ Store operations are [WordPress Abilities](https://developer.wordpress.org/apis/
 
 | Mode | For | Server | Sign-in |
 | --- | --- | --- | --- |
-| **Hosted** | Stores on WooCommerce 11.4 or newer connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` | OAuth through WordPress.com. The sign-in covers the account: the assistant lists its stores and the merchant says which one |
+| **Hosted** | Stores connected to WordPress.com | `https://public-api.wordpress.com/wpcom/v2/sites/{site}/woocommerce-ai-mcp/v1` | OAuth through WordPress.com |
 | **Self-hosted** | Any store | `{store}/wp-json/mcp/mcp-adapter-default-server`, from the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin | A WordPress application password for a dedicated Shop manager user |
 
-On Hosted each operation is a tool of its own, marked as read-only or not, and every store call names the store. In ChatGPT and Claude the approval page lets the merchant choose **Full access** or **Read only**, and that choice applies to every AI app on the account; other apps use the account's existing AI settings. Hosted has no sales or stock report tools today.
+What Hosted can do today is less than Self-hosted:
+
+- It has no tool that changes anything.
+- On WooCommerce 11.3 or newer it needs the MCP Adapter plugin, and then offers sales and stock reports only: no product, order, customer or coupon lookups.
+
+ChatGPT and Codex are the exception. Their directory takes one address for every merchant, so those packages use `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`: the merchant signs in with WordPress.com, the assistant lists the stores on the account, and the merchant says which one. Each operation there is a tool of its own, marked read-only or not, including tools that change the store. It needs WooCommerce 11.4 or newer on the store, has no report tools, and is in limited testing. Every other assistant keeps the per-store address until a general fixed one exists.
+
+Both limits above are reported to the WooCommerce AI team ([docs/upstream-gaps.md](docs/upstream-gaps.md), gaps 10 and 11). The guides and the connect skill tell merchants this before they choose a mode.
 
 Assistants that can only start a local server reach a self-hosted store through [`@automattic/mcp-wordpress-remote`](https://www.npmjs.com/package/@automattic/mcp-wordpress-remote), pinned to an exact version.
 

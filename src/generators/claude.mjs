@@ -19,9 +19,8 @@ export default function generate( config, id ) {
 	for ( const mode of MODES ) {
 		const name = pluginName( config, mode );
 		const plugin = new Map();
-		const fields = config.modes[ mode ].fields;
 		const userConfig = {};
-		for ( const field of fields ) {
+		for ( const field of config.modes[ mode ].fields ) {
 			userConfig[ field.key ] = {
 				type: 'string',
 				title: field.title,
@@ -48,13 +47,13 @@ export default function generate( config, id ) {
 				privacyPolicyUrl: app.urls.privacy,
 				termsOfServiceUrl: app.urls.terms,
 				// What the plugin reaches. A self-hosted store's own address is not known in advance.
-				network: { hosts: mode === 'hosted' ? [ new URL( config.modes.hosted.server.url ).hostname ] : [ 'registry.npmjs.org' ] },
-				...( fields.length ? { userConfig } : {} ),
+				network: { hosts: mode === 'hosted' ? [ new URL( config.modes.hosted.server.urlExample ).hostname ] : [ 'registry.npmjs.org' ] },
+				userConfig,
 			} )
 		);
 		const server =
 			mode === 'hosted'
-				? { type: 'http', url: config.modes.hosted.server.url }
+				? { type: 'http', url: ref( config.modes.hosted.fields[ 0 ] ) }
 				: { command: proxyLauncher( config ).command, args: proxyLauncher( config ).args, env: proxyEnv( config, ref ) };
 		plugin.set( '.mcp.json', json( { mcpServers: { [ config.modes[ mode ].server.name ]: server } } ) );
 		plugin.set( 'README.md', readme( config, id, { title: `${ displayName( config, mode ) } for Claude`, modes: [ mode ] } ) );

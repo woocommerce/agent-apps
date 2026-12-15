@@ -16,7 +16,7 @@ Read `references/store-tools.md` first: it explains how to call store tools on e
 | The merchant wants | Ability to look for | Writes? |
 | --- | --- | --- |
 | What is in stock, out of stock or on backorder | `woocommerce/products-query` with its stock status filter | No |
-| A low-stock or stock-health report | A stock report tool, where the store offers one (a hosted connection has none today) | No |
+| A low-stock or stock-health report | A stock report tool, where the store offers one (hosted stores usually do) | No |
 | Change a quantity or stock status | `woocommerce/product-update` | Yes |
 
 ## Reading

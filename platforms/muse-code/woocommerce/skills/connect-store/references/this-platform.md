@@ -2,14 +2,14 @@
 
 ## Hosted
 
-Run these once:
+Run these once, with the URL you copied from your store:
 
 ```sh
-muse mcp add woocommerce --url "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1" --user
+muse mcp add woocommerce --url "PASTE-YOUR-STORE-CONNECTION-URL" --user
 muse mcp login woocommerce
 ```
 
-Your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
+Your browser opens the WordPress.com approval page.
 
 ## Self-hosted
 

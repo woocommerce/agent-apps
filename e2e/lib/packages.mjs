@@ -75,20 +75,31 @@ export function connections( config, mode, secrets, options = {} ) {
 	} else {
 		// A platform holds the OAuth token after sign-in and sends it as a bearer header; the run does the same.
 		const headers = { Authorization: `Bearer ${ secrets.token }` };
-		const hostedUrl = config.modes.hosted.server.url;
 		for ( const connection of out ) {
 			connection.server = { ...connection.server, headers };
 		}
 		const openai = Object.values( readJson( `platforms/openai/${ config.app.name }/mcp.json` ).mcpServers )[ 0 ];
+		const template = openai.extensions[ 'com.openai' ].urlTemplates?.[ 0 ];
+		out.push(
+			template
+				? {
+						label: `platforms/openai/${ config.app.name }/mcp.json (per-store URL template)`,
+						covers: [ 'openai', 'dots' ],
+						template,
+						server: { url: secrets.mcp_url, headers },
+				  }
+				: {
+						// One address for every store. Its tools differ from the per-store server's, and a per-store token is not valid on it.
+						label: `platforms/openai/${ config.app.name }/mcp.json (fixed address)`,
+						covers: [ 'openai', 'dots' ],
+						fixed: true,
+						server: { url: openai.url },
+				  }
+		);
 		out.push( {
-			label: `platforms/openai/${ config.app.name }/mcp.json`,
-			covers: [ 'openai', 'dots' ],
-			server: { url: openai.url, headers },
-		} );
-		out.push( {
-			label: 'Fixed hosted address added by hand (connect guides)',
+			label: 'Store connection URL added by hand (connect guides)',
 			covers: [ 'grok-build', 'agent-plugins', 'copilot', 'vscode', 'kiro', 'muse-code', 'skills-cli', 'custom-connector', 'duet', 'mcp-registry' ],
-			server: { url: hostedUrl, headers },
+			server: { url: secrets.mcp_url, headers },
 		} );
 	}
 	return out;

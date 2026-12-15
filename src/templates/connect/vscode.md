@@ -5,21 +5,21 @@
 This adds the WooCommerce skills. The store itself is added in the next step.
 
 <!-- section: hosted -->
-Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace):
+Add this to `.mcp.json` at the root of your workspace (or to `~/.copilot/mcp-config.json` for every workspace), with the URL you copied from your store:
 
 ```json
 {
   "mcpServers": {
     "{{app.name}}": {
       "type": "http",
-      "url": "{{hosted.url}}",
+      "url": "PASTE-YOUR-STORE-CONNECTION-URL",
       "tools": ["*"]
     }
   }
 }
 ```
 
-VS Code opens the WordPress.com approval page the first time WooCommerce is used. Choose which store to work on in conversation.
+VS Code opens the WordPress.com approval page the first time the store is used.
 
 <!-- section: self-hosted -->
 You need Node.js 18 or newer.

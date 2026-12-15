@@ -4,7 +4,7 @@
 
 WooCommerce for AI assistants connects your assistant to your own stores through WordPress.com: sign in once, no passwords to copy. Ask about today's orders, find a product by name or SKU, see what is out of stock, set up a coupon or look up a customer. Your assistant only reads by default. Before it changes anything it names the store, shows you the exact change and waits for you to confirm.
 
-**Hosted has limits today.** Hosted is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet. If it refuses, or you need reports, use Self-hosted in an assistant that offers it.
+**Hosted has limits today.** This connection is in limited testing: WordPress.com may refuse your account, and it has no sales reports yet.
 
 ## Install
 
@@ -25,7 +25,7 @@ This adds the WooCommerce skills. The store itself is added with one more comman
 
 ## Connect: Hosted
 
-For stores connected to WordPress.com. One fixed address, browser sign-in, no passwords to copy.
+For stores connected to WordPress.com. One address for every store, browser sign-in, no passwords or URLs to copy.
 
 **ChatGPT**
 

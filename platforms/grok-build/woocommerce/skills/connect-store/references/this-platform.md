@@ -2,13 +2,13 @@
 
 ## Hosted
 
-Run this once:
+Run this once, with the URL you copied from your store:
 
 ```sh
-grok mcp add --transport http woocommerce "https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1"
+grok mcp add --transport http woocommerce "PASTE-YOUR-STORE-CONNECTION-URL"
 ```
 
-The first time Grok uses WooCommerce, your browser opens the WordPress.com approval page. Choose which store to work on in conversation.
+The first time Grok uses the store, your browser opens the WordPress.com approval page.
 
 ## Self-hosted
 

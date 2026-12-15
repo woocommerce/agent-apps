@@ -55,7 +55,7 @@ test( 'docs/platforms.md lists every target with its status', () => {
 
 test( 'the Hosted limits show in the guides and kits only while they are set', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', label: 'Limited.', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
 	const on = await generateAll( limited );
@@ -66,11 +66,14 @@ test( 'the Hosted limits show in the guides and kits only while they are set', a
 	}
 } );
 
-test( 'a Hosted-only package says it is read-only and claims no write while Hosted is limited to reading', async () => {
+test( 'a Hosted-only package says it is read-only and claims no write while Hosted is limited', async () => {
 	const limited = structuredClone( config );
-	limited.modes.hosted.limited = { since: '2026-01-01', label: 'Limited.', readOnly: true, reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
+	limited.modes.hosted.limited = { since: '2026-01-01', reason: 'Reason.', merchant: 'Merchant note.', description: 'Read copy.', longDescription: 'Long read copy.', shortDescription: 'Short read copy.' };
+	// The ChatGPT package is on the fixed address, so it follows that address's limits.
+	limited.modes.hosted.fixed.limited = { ...limited.modes.hosted.limited, label: 'Limited.' };
 	const lifted = structuredClone( config );
 	delete lifted.modes.hosted.limited;
+	delete lifted.modes.hosted.fixed.limited;
 	const on = await generateAll( limited );
 	const off = await generateAll( lifted );
 	const chatgpt = ( files ) => JSON.parse( files.get( `platforms/openai/${ config.app.name }/plugin.json` ).toString() );
@@ -133,13 +136,31 @@ test( 'no generated file carries a credential, and every launcher is pinned', ()
 	}
 } );
 
+test( 'only the platforms listed for the fixed Hosted address use it, with its own limits', () => {
+	const { fixed, server } = config.modes.hosted;
+	const mcp = Object.values( json( `platforms/openai/${ config.app.name }/mcp.json` ).mcpServers )[ 0 ];
+	assert.equal( mcp.url, fixed.url );
+	assert.equal( mcp.extensions[ 'com.openai' ].urlTemplates, undefined );
+	const ui = json( `platforms/openai/${ config.app.name }/plugin.json` ).extensions[ 'com.openai' ].interface;
+	assert.deepEqual( ui.capabilities, [ 'Read', 'Write' ] );
+	assert.match( ui.longDescription, /limited testing/ );
+	for ( const [ rel, content ] of files ) {
+		const uses = content.toString().includes( fixed.url );
+		const allowed = /^(platforms\/openai\/|docs\/(connect|submission)\/(openai|dots)\.md$|docs\/platforms\.md$)/.test( rel );
+		assert.ok( ! uses || allowed, `${ rel } names the fixed address` );
+	}
+	assert.equal( Object.values( json( 'platforms/mcp-registry/server.json' ).remotes )[ 0 ].url, server.urlTemplate );
+	assert.match( files.get( 'docs/connect/openai.md' ).toString(), /WooCommerce > Settings > AI tools/ );
+	assert.match( files.get( 'docs/platforms.md' ).toString(), /Limited testing\. Plugin with one fixed address/ );
+} );
+
 test( 'both modes point at the same two servers everywhere, never at a fork', () => {
 	const hosted = config.modes.hosted.server;
 	const endpoint = config.modes[ 'self-hosted' ].server.endpointPath;
 	for ( const [ rel, content ] of files ) {
 		const text = content.toString();
 		for ( const url of text.match( /https:\/\/public-api\.wordpress\.com\/wpcom\/v2\/[^\s"'`)]+/g ) ?? [] ) {
-			assert.equal( url, hosted.url, `${ rel }: ${ url }` );
+			assert.ok( url === config.modes.hosted.fixed.url || url.replace( /\/sites\/[^/]+\//, '/sites/{site}/' ).startsWith( hosted.urlTemplate ), `${ rel }: ${ url }` );
 		}
 		for ( const path of text.match( /\/wp-json\/mcp\/[\w-]+/g ) ?? [] ) {
 			assert.equal( path, endpoint, rel );

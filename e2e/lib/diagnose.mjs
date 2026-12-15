@@ -71,13 +71,15 @@ export function diagnose( mode, result ) {
 		}
 	} else {
 		if ( status === 404 ) {
-			return 'endpoint';
+			// WordPress.com does not know the address at all, or it does and the store's MCP server is not running.
+			return code === 'invalid_site' ? 'not-a-connected-store' : 'mcp-server-off';
 		}
 		if ( status === 401 ) {
 			return 'sign-in';
 		}
 		if ( status === 403 ) {
-			return 'account';
+			// `unauthorized` before sign-in: not a connected store. After sign-in: the sign-in was for another store or account.
+			return code === 'unauthorized' ? 'not-a-connected-store' : 'account';
 		}
 	}
 	return 'unknown';

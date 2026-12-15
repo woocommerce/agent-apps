@@ -16,7 +16,7 @@ agy plugin install https://github.com/woocommerce/agent-apps/tree/trunk/platform
 agy plugin install https://github.com/woocommerce/agent-apps/tree/trunk/platforms/antigravity/woocommerce-self-hosted
 ```
 
-The Self-hosted plugin installs switched off until you fill in its connection details. The Hosted plugin installs ready to sign in with no URL to enter.
+The plugin installs switched off until you fill in its connection details.
 
 ## Connect: Self-hosted
 

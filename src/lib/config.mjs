@@ -96,16 +96,27 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
 		}
 	}
 	const limited = config.modes?.hosted?.limited;
-	if ( limited !== undefined && ! [ 'since', 'label', 'reason', 'merchant', 'description', 'longDescription', 'shortDescription' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
-		errors.push( 'modes.hosted.limited needs since, label, reason, merchant, description, longDescription and shortDescription as text; delete the key when Hosted has caught up' );
+	if ( limited !== undefined && ! [ 'since', 'reason', 'merchant', 'description', 'longDescription', 'shortDescription' ].every( ( key ) => typeof limited?.[ key ] === 'string' && limited[ key ].trim() ) ) {
+		errors.push( 'modes.hosted.limited needs since, reason, merchant, description, longDescription and shortDescription as text; delete the key when Hosted has caught up' );
 	}
 	const phases = config.phases;
 	if ( phases !== undefined && ! ( typeof phases?.one === 'string' && typeof phases?.two?.summary === 'string' && Array.isArray( phases.two.waits_on ) && phases.two.waits_on.length ) ) {
 		errors.push( 'phases needs one, two.summary and at least one entry in two.waits_on; delete the key when phase 2 is done' );
 	}
-	const hostedUrl = config.modes?.hosted?.server?.url;
-	if ( typeof hostedUrl !== 'string' || ! /^https:\/\/[^\s{}]+$/.test( hostedUrl ) ) {
-		errors.push( 'modes.hosted.server.url must be a fixed https URL without placeholders' );
+	const fixed = config.modes?.hosted?.fixed;
+	if ( fixed !== undefined ) {
+		if ( typeof fixed.url !== 'string' || ! /^https:\/\/[^\s{}]+$/.test( fixed.url ) ) {
+			errors.push( 'modes.hosted.fixed.url must be a fixed https URL without placeholders' );
+		}
+		if ( ! Array.isArray( fixed.platforms ) || ! fixed.platforms.length || fixed.platforms.some( ( id ) => ! config.platforms?.[ id ] ) ) {
+			errors.push( 'modes.hosted.fixed.platforms must list platform ids' );
+		}
+		if ( ! [ 'summary', 'works' ].every( ( key ) => typeof fixed[ key ] === 'string' && fixed[ key ].trim() ) ) {
+			errors.push( 'modes.hosted.fixed needs summary and works as text' );
+		}
+		if ( fixed.limited !== undefined && ! [ 'since', 'label', 'reason', 'merchant', 'description', 'longDescription', 'shortDescription' ].every( ( key ) => typeof fixed.limited?.[ key ] === 'string' && fixed.limited[ key ].trim() ) ) {
+			errors.push( 'modes.hosted.fixed.limited needs since, label, reason, merchant, description, longDescription and shortDescription as text' );
+		}
 	}
 	const proxy = config.modes?.[ 'self-hosted' ]?.server?.proxy;
 	if ( ! /^\d+\.\d+\.\d+$/.test( proxy?.version ?? '' ) ) {
@@ -149,6 +160,39 @@ export function loadConfig( file = path.join( ROOT, 'app.config.yaml' ) ) {
  * @param {string} mode   Mode key.
  * @return {string} Plugin name.
  */
+/**
+ * The manifest as one platform sees it. Platforms listed under `modes.hosted.fixed.platforms`
+ * reach Hosted through one fixed address, with its own copy and limits; every other platform
+ * gets the manifest unchanged.
+ *
+ * @param {object} config Manifest.
+ * @param {string} id     Platform id.
+ * @return {object} Manifest whose `modes.hosted` is the Hosted mode of that platform.
+ */
+export function forPlatform( config, id ) {
+	const { fixed, ...hosted } = config.modes.hosted;
+	if ( hosted.isFixed || ! fixed?.platforms?.includes( id ) ) {
+		return config;
+	}
+	const { urlTemplate, urlExample, urlPattern, ...server } = hosted.server;
+	return {
+		...config,
+		modes: {
+			...config.modes,
+			hosted: {
+				...hosted,
+				isFixed: true,
+				summary: fixed.summary,
+				works: fixed.works,
+				limited: fixed.limited,
+				unverified: fixed.unverified ?? [],
+				server: { ...server, url: fixed.url },
+				fields: [],
+			},
+		},
+	};
+}
+
 export function pluginName( config, mode ) {
 	return config.app.name + config.modes[ mode ].pluginSuffix;
 }

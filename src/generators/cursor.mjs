@@ -46,12 +46,12 @@ export default function generate( config, id ) {
 				keywords: app.keywords,
 				category: 'productivity',
 				tags: [ 'ecommerce', 'woocommerce' ],
-				...( fields.length ? { variables: { type: 'object', properties, required: fields.map( ( field ) => field.env ) } } : {} ),
+				variables: { type: 'object', properties, required: fields.map( ( field ) => field.env ) },
 			} )
 		);
 		const server =
 			mode === 'hosted'
-				? { url: config.modes.hosted.server.url }
+				? { url: ref( fields[ 0 ] ) }
 				: { command: proxyLauncher( config ).command, args: proxyLauncher( config ).args, env: proxyEnv( config, ref ) };
 		plugin.set( 'mcp.json', json( { mcpServers: { [ config.modes[ mode ].server.name ]: server } } ) );
 		plugin.set( 'README.md', readme( config, id, { title: `${ displayName( config, mode ) } for Cursor and Grok Bot`, modes: [ mode ] } ) );
