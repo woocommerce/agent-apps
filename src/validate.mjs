@@ -7,7 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { ROOT, loadConfig, pluginName } from './lib/config.mjs';
 import { readTree } from './lib/files.mjs';
-import { checkOpenAiLimits, checkOpenAiTemplate, checkPinnedLaunchers, checkPlaceholders, checkSkills, scanSecrets } from './lib/checks.mjs';
+import { checkOpenAiLimits, checkOpenAiServer, checkPinnedLaunchers, checkPlaceholders, checkSkills, scanSecrets } from './lib/checks.mjs';
 import { build } from './build.mjs';
 
 // Exact versions of the validators that are fetched on demand.
@@ -94,7 +94,7 @@ const platformChecks = {
 		}
 		const mcp = readJson( `${ base }/${ config.app.name }/mcp.json` );
 		const servers = Object.values( mcp.mcpServers );
-		record( 'openai', 'one remote server, as a plugin template', servers.length === 1 ? checkOpenAiTemplate( servers[ 0 ] ) : [ 'exactly one MCP server is allowed' ] );
+		record( 'openai', 'one remote OAuth server', servers.length === 1 ? checkOpenAiServer( servers[ 0 ] ) : [ 'exactly one MCP server is allowed' ] );
 		// The published schema has no per-server `extensions`, which OpenAI's own documentation uses; validate the rest.
 		const portable = { ...mcp, mcpServers: Object.fromEntries( Object.entries( mcp.mcpServers ).map( ( [ key, { extensions, ...server } ] ) => [ key, server ] ) ) };
 		schemaCheck( 'openai', 'mcp.json (without OpenAI extensions) against the Agent Plugins schema', 'agent-plugins/mcp.schema.json', portable );

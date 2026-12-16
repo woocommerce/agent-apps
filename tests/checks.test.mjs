@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkOpenAiTemplate, checkPinnedLaunchers, checkPlaceholders, checkSkill, checkSkills, scanSecrets } from '../src/lib/checks.mjs';
+import { checkOpenAiServer, checkOpenAiTemplate, checkPinnedLaunchers, checkPlaceholders, checkSkill, checkSkills, scanSecrets } from '../src/lib/checks.mjs';
 
 const skill = ( frontmatter, body = 'Do the thing.' ) => `---\n${ frontmatter }\n---\n\n${ body }\n`;
 
@@ -48,4 +48,11 @@ test( 'an OpenAI plugin template must be OAuth and match its example URL', () =>
 	assert.equal( checkOpenAiTemplate( { ...server, url: 'https://other.example/mcp' } ).length, 1 );
 	server.extensions[ 'com.openai' ].auth.type = 'api_key';
 	assert.match( checkOpenAiTemplate( server )[ 0 ], /oauth/ );
+} );
+
+test( 'an OpenAI fixed remote server must use OAuth and a concrete https URL', () => {
+	const server = { url: 'https://h.example/mcp/v1', extensions: { 'com.openai': { auth: { type: 'oauth', client: { mode: 'dcr' } } } } };
+	assert.deepEqual( checkOpenAiServer( server ), [] );
+	assert.match( checkOpenAiServer( { ...server, url: 'https://h.example/sites/{site}/mcp' } )[ 0 ], /fixed https URL/ );
+	assert.match( checkOpenAiServer( { ...server, extensions: { 'com.openai': { auth: { type: 'api_key' } } } } )[ 0 ], /oauth/ );
 } );

@@ -49,6 +49,18 @@ test( 'connect-store asks Hosted or Self-hosted, never takes a password in chat,
 	assert.match( text, /Only read/ );
 } );
 
+test( 'connect-store routes a fixed-address app before the per-store question, and store-tools never picks a store or trusts Read only', () => {
+	const text = read( 'connect-store' );
+	const step2 = text.slice( text.indexOf( '## 2.' ), text.indexOf( '## 3.' ) );
+	assert.ok( step2.includes( 'one fixed address' ) && step2.includes( 'WooCommerce > Settings > WooCommerce AI' ) );
+	assert.ok( step2.indexOf( 'one fixed address' ) < step2.indexOf( 'WooCommerce > Settings > WooCommerce AI' ), 'the fixed-address branch comes first' );
+	assert.match( step2, /WooCommerce > Settings > AI tools/ );
+	assert.match( step2, /step 3b/ );
+	const tools = readFileSync( path.join( ROOT, 'src/shared/references/store-tools.md' ), 'utf8' );
+	assert.match( tools, /even when the list has one store/ );
+	assert.match( tools, /has not been verified/ );
+} );
+
 test( 'skills name abilities and never define their own tools', () => {
 	for ( const name of config.skills ) {
 		assert.doesNotMatch( read( name ), /"inputSchema"|register_ability|wp_register_ability/, name );

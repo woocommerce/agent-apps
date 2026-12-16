@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import YAML from 'yaml';
-import { ROOT, loadConfig, pluginName, proxyLauncher } from '../src/lib/config.mjs';
+import { ROOT, forPlatform, loadConfig, pluginName, proxyLauncher } from '../src/lib/config.mjs';
 
 const source = () => YAML.parse( readFileSync( path.join( ROOT, 'app.config.yaml' ), 'utf8' ) );
 
@@ -56,4 +56,17 @@ test( 'listing copy is held to the wording the stores accept', () => {
 	assert.throws( () => loadEdited( ( config ) => ( config.app.shortDescription = 'The best store manager' ) ), /superlative/ );
 	assert.throws( () => loadEdited( ( config ) => ( config.app.starterPrompts[ 0 ] = 'x'.repeat( 129 ) ) ), /starterPrompts\[0\] must be 128 characters/ );
 	assert.throws( () => loadEdited( ( config ) => ( config.app.displayName = 'x'.repeat( 31 ) ) ), /displayName must be 30 characters/ );
+} );
+
+test( 'forPlatform swaps in the fixed Hosted address only for the platforms listed, and its copy is held to the same rules', () => {
+	const config = loadConfig();
+	assert.equal( forPlatform( config, 'claude' ), config );
+	const openai = forPlatform( config, 'openai' );
+	assert.equal( openai.modes.hosted.server.url, config.modes.hosted.fixed.url );
+	assert.equal( openai.modes.hosted.server.urlTemplate, undefined );
+	assert.equal( forPlatform( openai, 'openai' ), openai );
+	assert.equal( config.modes.hosted.server.url, undefined, 'the manifest itself is not changed' );
+	assert.throws( () => loadEdited( ( edited ) => ( edited.modes.hosted.fixed.limited.merchant = 'The best connection.' ) ), /modes\.hosted\.fixed\.limited\.merchant must not contain/ );
+	assert.throws( () => loadEdited( ( edited ) => ( edited.modes.hosted.fixed.limited.shortDescription = 'x'.repeat( 31 ) ) ), /fixed\.limited\.shortDescription must be 30/ );
+	assert.throws( () => loadEdited( ( edited ) => ( edited.modes.hosted.fixed.platforms = [ 'openai' ] ) ), /must list dots/ );
 } );

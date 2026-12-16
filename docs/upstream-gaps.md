@@ -1,6 +1,6 @@
 # Upstream gaps
 
-Last updated: 2026-12-07 19:30
+Last updated: 2026-12-15
 
 Things this repository cannot fix, because they belong to WooCommerce core, the hosted WooCommerce AI service, the MCP Adapter or the stdio bridge. Each is written as a draft issue. Gaps 10 and 11 have been filed; the rest have not.
 
@@ -20,6 +20,8 @@ Gaps 1 to 9 were found on 2026-12-06, and 10 to 12 on 2026-12-07, while building
 **Effect here.** Those listings are blocked or ship without a bundled connection, and the merchant pastes a URL by hand.
 
 **Ask.** One fixed address (for example an account-level endpoint that resolves the store from the signed-in user, with a store picker when there are several), next to the per-store one.
+
+**Update, 2026-12-15.** One fixed address now exists for ChatGPT and Codex, `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1`, and the OpenAI package uses it. It serves the fixed tool list ChatGPT's directory needs, so it is not the address for other assistants: Claude, Copilot, the MCP Registry and the rest still wait for a general one. See gaps 14 to 16 for what the fixed address lacks.
 
 ## 2. Hosted: a mistyped store address looks like a permissions error
 
@@ -135,3 +137,33 @@ The check turned off the wrong setting. With the switch in **WooCommerce AI > Ad
 **Ask.** Serve `poppy.json` from the store (listing the store's MCP endpoint and, where it applies, the protocol's commerce extension), and accept Client ID Metadata Documents on the sign-in that protects that endpoint.
 
 **Not verified.** Whether Instinct reads the file yet; it is named only as a design partner of the protocol.
+
+## 14. Hosted, fixed address: not open to every account
+
+**Where:** the hosted WordPress.com service. Found on 2026-12-15.
+
+**Problem.** The fixed address ChatGPT and Codex use is in limited testing. WordPress.com does not accept every account on it, and its name may change before it opens. A merchant who follows the ChatGPT steps may be refused after signing in, and a directory reviewer's demo account may be refused too.
+
+**Effect here.** The fixed address is marked limited in `app.config.yaml`, the ChatGPT guide and the connect skill say so, and no listing can be submitted for it.
+
+**Ask.** Open the address to every WordPress.com account at its final name, and announce a name change before it happens.
+
+## 15. Hosted, fixed address: the sign-in covers the whole account, and the access level covers every app
+
+**Where:** the hosted WordPress.com service. Found on 2026-12-15.
+
+**Problem.** A connection through the fixed address can reach every store on the merchant's WordPress.com account; the merchant cannot connect one store only. The approval page offers **Full access** or **Read only**, but that choice is stored for the account: it changes what every connected AI app can do, on WordPress.com tools as well as WooCommerce ones.
+
+**Effect here.** The skills list the account's stores, ask which one, name the store before every change, and never switch stores on their own. That is an instruction to the assistant, not a limit the server enforces.
+
+**Ask.** A connection limited to the stores the merchant picks, and an access level stored per connection.
+
+## 16. Hosted, fixed address: no sales or stock reports, and no general variant
+
+**Where:** the hosted WordPress.com service. Found on 2026-12-15.
+
+**Problem.** The fixed address has no report tools (revenue, top products, stock health, coupon performance); the per-store address has them. And the fixed address serves the tool list reviewed for ChatGPT, so there is no fixed address meant for other assistants.
+
+**Effect here.** In ChatGPT and Codex the reports skill adds up orders for short periods and sends the merchant to **Analytics** for anything longer. Every other package stays on the per-store address and its limits (gaps 10 and 11).
+
+**Ask.** The report tools on the fixed address, and a general fixed address for assistants that do not need a reviewed tool list.

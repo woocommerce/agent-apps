@@ -33,6 +33,8 @@ To run against another store, set `E2E_STORE_URL`. The onboarding part needs WP-
 
 ## Hosted
 
+ChatGPT and Codex reach Hosted through one fixed address (`modes.hosted.fixed.url` in `app.config.yaml`). The run checks that address signed out only: it must answer `401` and say where to sign in. This suite has no signed-in scenario for it yet (two reads were run once by hand with a script client); its tools differ from the per-store server's, and a per-store token is not valid on it. The rest of this section is about the per-store address every other package uses.
+
 Hosted is read-only for now (see `docs/platforms.md`): it has no write tools, so the write check is skipped. The signed-in checks need a store whose hosted server offers a product tool and an order tool; Not every WooCommerce and WooCommerce AI version does (gap 10 in `docs/upstream-gaps.md`). Where the product tool is a search tool, the run searches for `a`; set `E2E_PRODUCT_SEARCH` to a term that matches products on your store.
 
 ```sh

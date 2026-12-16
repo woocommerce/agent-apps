@@ -79,12 +79,23 @@ export function connections( config, mode, secrets, options = {} ) {
 			connection.server = { ...connection.server, headers };
 		}
 		const openai = Object.values( readJson( `platforms/openai/${ config.app.name }/mcp.json` ).mcpServers )[ 0 ];
-		out.push( {
-			label: `platforms/openai/${ config.app.name }/mcp.json (per-store URL template)`,
-			covers: [ 'openai', 'dots' ],
-			template: openai.extensions[ 'com.openai' ].urlTemplates[ 0 ],
-			server: { url: secrets.mcp_url, headers },
-		} );
+		const template = openai.extensions[ 'com.openai' ].urlTemplates?.[ 0 ];
+		out.push(
+			template
+				? {
+						label: `platforms/openai/${ config.app.name }/mcp.json (per-store URL template)`,
+						covers: [ 'openai', 'dots' ],
+						template,
+						server: { url: secrets.mcp_url, headers },
+				  }
+				: {
+						// One address for every store. Its tools differ from the per-store server's, and a per-store token is not valid on it.
+						label: `platforms/openai/${ config.app.name }/mcp.json (fixed address)`,
+						covers: [ 'openai', 'dots' ],
+						fixed: true,
+						server: { url: openai.url },
+				  }
+		);
 		out.push( {
 			label: 'Store connection URL added by hand (connect guides)',
 			covers: [ 'grok-build', 'agent-plugins', 'copilot', 'vscode', 'kiro', 'muse-code', 'skills-cli', 'custom-connector', 'duet', 'mcp-registry' ],

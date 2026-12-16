@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, pluginName, proxyLauncher } from './config.mjs';
+import { ROOT, forPlatform, pluginName, proxyLauncher } from './config.mjs';
 import { connectSections } from './templates.mjs';
 
 export const MODES = [ 'hosted', 'self-hosted' ];
@@ -165,6 +165,7 @@ export function proxyEnv( config, ref ) {
  * @return {string} Markdown.
  */
 export function readme( config, id, { title, modes = MODES, note = '' } ) {
+	config = forPlatform( config, id );
 	const platform = config.platforms[ id ];
 	const parts = connectSections( config, id );
 	const hostedLimited = modes.length === 1 && modes[ 0 ] === 'hosted' && config.modes.hosted.limited;
@@ -196,7 +197,7 @@ export function readme( config, id, { title, modes = MODES, note = '' } ) {
 		'',
 		'## What it can reach',
 		'',
-		`${ carriesConnection( config, id ) ? 'This package connects your assistant to your own store' : 'This package holds the skills only. You add the connection to your own store yourself' }, ${ modes.map( ( mode ) => through[ mode ] ).join( ' or ' ) }. It has no analytics and sends nothing to its publisher.`,
+		`${ carriesConnection( config, id ) ? 'This package connects your assistant to your own store' : 'This package holds the skills only. You add the connection to your own store yourself' }, ${ modes.map( ( mode ) => through[ mode ] ).join( ' or ' ) }. ${ modes.includes( 'hosted' ) && config.modes.hosted.isFixed ? 'The Hosted sign-in covers your whole WordPress.com account, so the assistant can reach every store on it. ' : '' }It has no analytics and sends nothing to its publisher.`,
 		'',
 		...( modes.includes( 'self-hosted' ) ? [ `Self-hosted uses a small bridge program, \`${ proxyLauncher( config ).spec }\`. Unless it is already inside the package, the computer that runs the connection downloads it from registry.npmjs.org the first time.`, '' ] : [] ),
 		'What you ask and what your store answers pass through your assistant, under that assistant\'s own data policy.',

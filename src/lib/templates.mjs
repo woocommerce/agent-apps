@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, proxyLauncher } from './config.mjs';
+import { ROOT, forPlatform, proxyLauncher } from './config.mjs';
 
 const TEMPLATES = path.join( ROOT, 'src', 'templates' );
 
@@ -97,5 +97,5 @@ export function connectSections( config, id ) {
 	if ( ! hasTemplate( rel ) ) {
 		throw new Error( `Missing connect template src/templates/${ rel }` );
 	}
-	return sections( render( readTemplate( rel ), context( config, config.platforms[ id ] ) ) );
+	return sections( render( readTemplate( rel ), context( forPlatform( config, id ), config.platforms[ id ] ) ) );
 }

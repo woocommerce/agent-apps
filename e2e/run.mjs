@@ -125,6 +125,12 @@ async function hosted() {
 	await check( mode, 'Every hosted package takes a URL of the documented shape', () => {
 		const sample = connections( config, mode, { mcp_url: server.urlExample, token: 'x' } );
 		for ( const connection of sample ) {
+			if ( connection.fixed ) {
+				if ( connection.server.url !== config.modes.hosted.fixed?.url ) {
+					throw new Error( `${ connection.label } resolves to ${ connection.server.url }` );
+				}
+				continue;
+			}
 			if ( ! pattern.test( connection.server.url ) ) {
 				throw new Error( `${ connection.label } resolves to ${ connection.server.url }` );
 			}
@@ -134,6 +140,20 @@ async function hosted() {
 		}
 		return `${ sample.length } connections`;
 	} );
+
+	const fixed = config.modes.hosted.fixed?.url;
+	if ( fixed ) {
+		console.log( '\n== Hosted, fixed address: what can be checked without signing in ==' );
+		await check( mode, 'Fixed address, not signed in: the server answers 401 and says where to sign in', async () => {
+			const result = await probe( fixed );
+			if ( diagnose( mode, result ) !== 'sign-in' || ! /resource_metadata=/.test( result.challenge ) ) {
+				throw new Error( `HTTP ${ result.status } ${ result.code }, challenge: ${ result.challenge || 'none' }` );
+			}
+			return `HTTP 401 ${ result.code }, WWW-Authenticate points at the protected resource metadata`;
+		} );
+		await expectStep( mode, 'Fixed address, a token that is not valid: diagnosis points at sign-in', fixed, { Authorization: 'Bearer not-a-token' }, 'sign-in' );
+		record( mode, 'Fixed address, signed in: list stores, list products, read an order, dry-run a write', 'NOT RUN', 'This suite has no signed-in scenario for the fixed address yet. See e2e/README.md.' );
+	}
 
 	console.log( '\n== Hosted: onboarding and store checks against a staging store ==' );
 	const url = process.env.E2E_HOSTED_MCP_URL;
@@ -160,7 +180,7 @@ async function hosted() {
 		return;
 	}
 	await expectStep( mode, 'Signed in: connected', url, { Authorization: `Bearer ${ token }` }, 'connected' );
-	for ( const connection of connections( config, mode, { mcp_url: url, token } ) ) {
+	for ( const connection of connections( config, mode, { mcp_url: url, token } ).filter( ( entry ) => ! entry.fixed ) ) {
 		await scenario( mode, connection );
 	}
 }

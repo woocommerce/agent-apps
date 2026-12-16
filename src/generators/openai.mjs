@@ -1,3 +1,4 @@
+import { forPlatform } from '../lib/config.mjs';
 import { addUnder, json } from '../lib/files.mjs';
 import { MODES, describe, describeLong, describeShort, icons, readme } from '../lib/package.mjs';
 import { packageSkills } from '../lib/skills.mjs';
@@ -8,15 +9,17 @@ const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
 /**
  * ChatGPT and Codex plugins.
  *
- * `woocommerce` is the directory plugin: a plugin template with a per-store URL and OAuth.
- * `woocommerce-codex` is skills only, for Codex, where the store is added with `codex mcp add`
- * (Codex has no install-time prompt for a per-store URL or a secret).
+ * `woocommerce` is the directory plugin: one remote server with OAuth at the fixed Hosted address
+ * (`modes.hosted.fixed`, which has to list this platform).
+ * `woocommerce-codex` is skills only, for Codex, where the server is added with `codex mcp add`
+ * (Codex has no install-time prompt for a secret).
  *
  * @param {object} config Manifest.
  * @param {string} id     Platform id.
  * @return {Map<string, Buffer|string>} Files keyed by repository-relative path.
  */
 export default function generate( config, id ) {
+	config = forPlatform( config, id );
 	const { app } = config;
 	const base = config.platforms[ id ].package;
 	const hosted = config.modes.hosted.server;
@@ -42,7 +45,7 @@ export default function generate( config, id ) {
 					longDescription: describeLong( config, { modes: hostedOnly ? [ 'hosted' ] : MODES } ),
 					developerName: app.publisher,
 					category: app.category,
-					capabilities: hostedOnly && config.modes.hosted.limited ? [ 'Read' ] : [ 'Read', 'Write' ],
+					capabilities: hostedOnly && config.modes.hosted.limited && ! config.modes.hosted.limited.writes ? [ 'Read' ] : [ 'Read', 'Write' ],
 					websiteURL: app.homepage,
 					supportURL: app.urls.support,
 					privacyPolicyURL: app.urls.privacy,
@@ -65,11 +68,9 @@ export default function generate( config, id ) {
 			mcpServers: {
 				[ hosted.name ]: {
 					type: 'streamable-http',
-					// A concrete example that matches the template; each merchant supplies their own on activation.
-					url: hosted.urlExample,
+					url: hosted.url,
 					extensions: {
 						'com.openai': {
-							urlTemplates: [ hosted.urlTemplate ],
 							auth: { type: 'oauth', client: { mode: 'dcr' } },
 						},
 					},

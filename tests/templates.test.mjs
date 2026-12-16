@@ -29,7 +29,7 @@ test( 'every platform that is not blocked has install, hosted and self-hosted st
 test( 'connect guides walk the merchant through the store-side steps and a read-only check', () => {
 	for ( const id of guideIds( config ) ) {
 		const guide = connectGuide( config, id );
-		assert.match( guide, /WooCommerce > Settings > WooCommerce AI/, id );
+		assert.match( guide, config.modes.hosted.fixed.platforms.includes( id ) ? /WooCommerce > Settings > AI tools/ : /WooCommerce > Settings > WooCommerce AI/, id );
 		assert.match( guide, /MCP Adapter/, id );
 		assert.match( guide, /Shop manager/, id );
 		assert.match( guide, /Application Passwords/, id );

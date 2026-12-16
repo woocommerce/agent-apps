@@ -14,15 +14,26 @@ Two modes reach the same WooCommerce abilities:
 - **Hosted.** For stores connected to WordPress.com. Sign in once in your browser; no passwords to copy.
 - **Self-hosted.** For any WooCommerce store. Uses your store address and a WordPress application password.
 
-**Hosted mode is limited since 2026-12-07.** The WooCommerce AI hosted server only reads: it offers no tool that changes anything. On WooCommerce 11.3 or newer it also needs the MCP Adapter plugin, and then offers only sales and stock reports (no products, orders, customers or coupons). Both are reported to the WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md. Merchants can connect with Hosted and read. Any listing that mentions Hosted has to say it is read-only for now.
+**Hosted mode is limited since 2026-12-07.** The WooCommerce AI hosted server only reads: it offers no tool that changes anything. On WooCommerce 11.3 or newer it also needs the MCP Adapter plugin, and then offers only sales and stock reports (no products, orders, customers or coupons). Both are reported to the WooCommerce AI team; see gaps 10 and 11 in docs/upstream-gaps.md. Merchants can connect with Hosted and read. Any listing that mentions Hosted through the per-store address has to say it is read-only for now.
+
+**Hosted through one fixed address ([ChatGPT and Codex](#openai), [OpenAI dots](#dots)).** These platforms use `https://public-api.wordpress.com/wpcom/v2/woo-chatgpt-mcp/v1` in place of the per-store address: the merchant signs in, the assistant lists the stores on the account, and the merchant says which one. The fixed address is in limited testing. WordPress.com does not accept every account on it yet, and the address may change before it opens to everyone. It offers no sales or stock report tools.
+
+**Not verified on the fixed address:**
+
+- Any write through the fixed address. Only two reads were run against it (orders and products, on a store with a WooCommerce 11.4 beta, 2026-12-11).
+- Whether choosing **Read only** on the WordPress.com approval page blocks every tool that changes the store.
+- ChatGPT and Codex end to end. The address was checked with a script client only.
+- Whether the list of stores the server returns is complete for an account with many sites.
+- Which store roles (such as Shop manager or Administrator) can call each tool without a 403.
+- Which tools a store on WooCommerce older than 11.4 answers.
 
 ## Phases
 
-**Phase 1, now.** Everything marked Ready, Covered or Guide only. The merchant gives the store's address once, while setting up the app. Self-hosted is complete. Hosted connects and reads, within the limits above. Nothing in this phase waits on another team.
+**Phase 1, now.** Everything marked Ready, Covered or Guide only. The merchant gives the store's address once, while setting up the app. Self-hosted is complete. Hosted connects and reads, within the limits above. Nothing in this phase waits on another team. Hosted in ChatGPT and Codex is the exception: it has no address to give and is in limited testing.
 
 **Phase 2, later.** Listings that need more from the WooCommerce AI hosted service than it offers today. It waits on:
 
-- One fixed hosted address for all stores (gap 1 in docs/upstream-gaps.md).
+- One fixed hosted address for all stores, open to every account and offered to every assistant (gap 1 in docs/upstream-gaps.md). ChatGPT and Codex already use one, in limited testing.
 - One tool per operation, with read and write hints (gap 3).
 - Tools that change the store, and the full tool set on WooCommerce 11.3 or newer (gaps 10 and 11).
 
@@ -30,10 +41,10 @@ What phase 2 adds:
 
 - [Claude](#claude): One-click Hosted connection in chat, Cowork and Desktop, through the connectors directory listing, in place of a custom connector added by hand.
 - [Claude connectors directory](#claude-connector): The listing itself: one address for every store, each operation its own tool. Refund tools still need a policy check.
-- [ChatGPT and Codex](#openai): A directory listing with one address, with no need for plugin-template access from OpenAI.
+- [ChatGPT and Codex](#openai): A directory listing, once the fixed address is open to every account and ChatGPT has been run against it end to end.
 - [Agent Plugins (portable)](#agent-plugins): A bundled Hosted connection in the package, in place of an entry added by hand.
 - [MCP Registry](#mcp-registry): A Hosted entry with no URL variable to fill in.
-- [Microsoft 365 Copilot](#microsoft-365-copilot): A Hosted package becomes possible: the fixed address goes in the app package.
+- [Microsoft 365 Copilot](#microsoft-365-copilot): A Hosted package becomes possible: a general fixed address goes in the app package (the ChatGPT one is not for other assistants).
 - [Docker MCP Catalog](#docker-mcp-catalog): A Hosted remote entry becomes possible. Self-hosted stays blocked by the license rule.
 
 **In neither phase:** [Muse](#muse), [Instinct](#instinct). Their blockers are not part of the hosted work above; see each entry.
@@ -48,8 +59,8 @@ What phase 2 adds:
 | [Claude Duet](#duet) | Covered | Read-only for now. Uses the connectors and plugins of the Claude account. | Uses the connectors and plugins of the Claude account. | Uses Claude | [Guide](connect/duet.md) | [Link](https://claude.ai/directory/manage) |
 | [Cursor and Grok Bot](#cursor) | Ready | Read-only for now. Plugin with a "Store connection URL" setting and browser sign-in. | Plugin with settings for the store URL, username and application password. | `platforms/cursor/woocommerce`<br>`platforms/cursor/woocommerce-self-hosted` | [Guide](connect/cursor.md) | [Link](https://cursor.com/marketplace/publish) |
 | [Grok Build terminal](#grok-build) | Ready | Read-only for now. Plugin with skills. The store is added once with `grok mcp add`; sign-in opens in the browser. | Plugin with skills. The store is added once with `grok mcp add`, with the application password read from an environment variable. | `platforms/grok-build/woocommerce` | [Guide](connect/grok-build.md) | [Link](https://github.com/xai-org/plugin-marketplace) |
-| [ChatGPT and Codex](#openai) | Ready | Read-only for now. Plugin template with a per-store URL and OAuth sign-in. Outside the directory, people add the store with "Add custom MCP server" or `codex mcp add`. | Codex only, through a local marketplace plugin or `codex mcp add`. ChatGPT cannot send an application password. | `platforms/openai/woocommerce`<br>`platforms/openai/woocommerce-codex` | [Guide](connect/openai.md) | [Link](https://platform.openai.com/plugins) |
-| [OpenAI dots](#dots) | Covered | Read-only for now. Uses the plugins installed in ChatGPT. | Not available (same limits as ChatGPT). | Uses ChatGPT and Codex | [Guide](connect/dots.md) | [Link](https://platform.openai.com/plugins) |
+| [ChatGPT and Codex](#openai) | Ready | Limited testing. Plugin with one fixed address and OAuth sign-in; the assistant lists the account's stores and the merchant says which one. Outside the directory, people add the address with "Add custom MCP server" or `codex mcp add`. | Codex only, through a local marketplace plugin or `codex mcp add`. ChatGPT cannot send an application password. | `platforms/openai/woocommerce`<br>`platforms/openai/woocommerce-codex` | [Guide](connect/openai.md) | [Link](https://platform.openai.com/plugins) |
+| [OpenAI dots](#dots) | Covered | Limited testing. Uses the plugins installed in ChatGPT, so the same fixed address as ChatGPT. | Not available (same limits as ChatGPT). | Uses ChatGPT and Codex | [Guide](connect/dots.md) | [Link](https://platform.openai.com/plugins) |
 | [Gemini CLI](#gemini-cli) | Ready | Read-only for now. Extension that asks for the store connection URL at install and signs in through the browser. | Extension that asks for the store URL, username and application password at install; the password goes to the system keychain. | `platforms/gemini-cli/woocommerce`<br>`platforms/gemini-cli/woocommerce-self-hosted` | [Guide](connect/gemini-cli.md) | [Link](https://geminicli.com/extensions/browse/) |
 | [Antigravity](#antigravity) | Ready | Read-only for now. Plugin that asks for the store connection URL and signs in through the browser. | Plugin that asks for the store URL, username and application password. | `platforms/antigravity/woocommerce`<br>`platforms/antigravity/woocommerce-self-hosted` | [Guide](connect/antigravity.md) | [Link](https://forms.gle/2EX5RFYPoJe1UgxR9) |
 | [Agent Plugins (portable)](#agent-plugins) | Ready | Read-only for now. Skills package. The store is added once in the client's own MCP settings; the connect skill gives the exact step. | Skills package. The store is added once in the client's own MCP settings; the connect skill gives the exact step. | `platforms/agent-plugins/woocommerce` | [Guide](connect/agent-plugins.md) | [Link](https://github.com/github/awesome-copilot/issues/new/choose) |
@@ -224,15 +235,15 @@ What phase 2 adds:
 - **Vendor:** OpenAI
 - **Surfaces:** ChatGPT (web, desktop, mobile), Codex CLI, Codex in the ChatGPT desktop app
 - **Package format:** Agent Plugins layout: root `plugin.json` and `mcp.json` with OpenAI settings under `extensions.com.openai`, plus `skills/`; catalog in `.agents/plugins/marketplace.json`.
-- **Auth:** OAuth 2.1 only in the public directory and in ChatGPT custom MCP servers. A per-store URL uses `urlTemplates` ("plugin templates"), which OpenAI offers only to developers it has a relationship with. No install-time prompt for secrets exists.
+- **Auth:** OAuth 2.1 only in the public directory and in ChatGPT custom MCP servers. The package uses one fixed URL, so plugin templates (`urlTemplates`), which OpenAI offers only to developers it has a relationship with, are not needed. No install-time prompt for secrets exists.
 - **Limits:** Name up to 64 characters. Display name and short description up to 30. Long description up to 4,000. Up to 3 starter prompts of 128 characters. Icons square, 48px or more, up to 5 MiB.
 - **Validator:** JSON Schemas from agent-plugins.org (vendored in validators/schemas/agent-plugins), checked with ajv, plus the documented portal limits.
 - **Submission:** https://platform.openai.com/plugins Upload the plugin ZIP from a verified business identity. Needs domain verification of the MCP host, five positive and three negative test cases, a demo recording and a demo account without MFA.
 
 **Blocks a full listing:**
 
-- Public listing of the hosted mode needs OpenAI to enable plugin templates for the publisher (per-store URL), or one fixed hosted URL.
-- Guideline 6.2b bans a generic executor; the hosted server must run in its one-tool-per-operation mode for review.
+- The fixed address is in limited testing and not open to every WordPress.com account, so a reviewer's demo account may be refused.
+- ChatGPT has not been run against the fixed address end to end.
 
 **Not verified:**
 

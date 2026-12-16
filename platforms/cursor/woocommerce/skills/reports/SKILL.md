@@ -25,7 +25,7 @@ Discover what the store offers and prefer a purpose-built report over adding thi
 | Coupon results | A coupon performance tool |
 | Customer totals | A customer overview tool |
 
-Hosted stores usually offer these reports. A self-hosted store may offer only `woocommerce/orders-query`. In that case you can still answer for a short period by reading orders.
+Hosted stores usually offer these reports, except through one fixed address (`remote-woocommerce-` tools), which has none. A self-hosted store may offer only `woocommerce/orders-query`. In that case you can still answer for a short period by reading orders.
 
 ## Reading orders instead of a report
 

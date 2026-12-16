@@ -6,6 +6,7 @@
   "plugins": [ "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip" ],
   "config": {
     "WP_ENVIRONMENT_TYPE": "local",
-    "WP_DEBUG": false
+    "WP_DEBUG": false,
+    "WP_MEMORY_LIMIT": "512M"
   }
 }
