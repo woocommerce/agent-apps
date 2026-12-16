@@ -120,4 +120,8 @@ If nothing matches, show the exact error text and say which step you last confir
 
 ## Disconnecting
 
-If the merchant wants to stop: remove the connection in this app, then in WordPress delete the application password (self-hosted) or turn off the MCP server in **WooCommerce AI** (hosted). With one fixed address, removing the connection in this app does not revoke the sign-in: the merchant also removes this app under **Security > Connected applications** in their WordPress.com account. In Codex, run `codex mcp logout <name>` before `codex mcp remove <name>`, so the stored sign-in is deleted too. Only if they want to cut off every AI app connected to the account: turn off MCP access in WordPress.com under **Preferences > AI and MCP**. Deleting the assistant's user removes its access completely.
+If the merchant wants to stop:
+
+- Self-hosted: remove the connection in this app, then delete the application password in WordPress. Deleting the assistant's user removes its access completely.
+- Hosted with a pasted store URL: remove the connection in this app, then turn off the MCP server in **WooCommerce AI**.
+- Hosted with one fixed address: in Codex, run `codex mcp logout <name>` first, then `codex mcp remove <name>`; in other apps, remove the connection. Then remove this app under **Security > Connected applications** in their WordPress.com account: removing it only from the app does not revoke the sign-in. Only to cut off every AI app connected to the account: turn off MCP access in WordPress.com under **Preferences > AI and MCP**.
